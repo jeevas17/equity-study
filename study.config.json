@@ -12,8 +12,8 @@
     "hardMultiplier": 2,
     "showPotentialEarnings": true,
     "correctness": "analyst_consensus",
-    "ruleEasy": "Task A is correct if the participant's BUY/SELL matches the analyst consensus: BUY if the consensus mean 12-month price target is more than 20% above the price shown (as of the data date), otherwise SELL.",
-    "ruleHard": "Task B is correct if the chosen company has the largest analyst-consensus expected gain (mean 12-month price target vs price shown) of the three.",
+    "ruleEasy": "Task A is correct if the participant's BUY/SELL matches the analysts' consensus rating as of the data date: BUY if the consensus rating is Buy or Strong Buy, SELL if it is Hold, Sell or Strong Sell.",
+    "ruleHard": "Task B is correct if the chosen company has the highest predicted return of the three (analysts' average 12-month price target vs the price shown).",
     "unit": "points",
     "pointValue": 0.5,
     "paymentProbability": 0.1,
@@ -22,8 +22,7 @@
     "floorAtZero": true,
     "penaltyRule": "Every task in the participant's plan that is answered incorrectly OR not completed before time runs out costs 5 points (a task counts as completed only if the participant submitted it before the timer ended). Total points cannot go below 0.",
     "uncompletedPenalty": 5,
-    "analystComparison": "Answers are scored against analyst consensus (mean price targets) as of the data date; consensus is never shown to participants.",
-    "thresholdUpside": 0.2
+    "analystComparison": "Answers are scored against analyst consensus (mean price targets) as of the data date; consensus is never shown to participants."
   },
   "consent": {
     "title": "Consent to Participate",
@@ -48,7 +47,7 @@
       "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
       "You choose Task A or Task B <strong>before you see the company</strong>. Once you choose, the data is revealed and you complete that task. Then the next round begins.",
       "You are paid <strong>for each task you complete correctly</strong>, so choose the task and pace that let you do your best work. You may <strong>finish early</strong> at any round. A task you start but do not finish before time runs out costs 5 points.",
-      "<strong>How answers are scored:</strong> your answers are checked against <strong>professional analysts' consensus forecasts</strong> for each company (the average 12-month price target of the analysts who cover it, as of the data date). For <strong>Task A</strong>, <strong>BUY</strong> is correct if analysts expect the stock to rise <strong>more than 20%</strong> over the next 12 months; otherwise <strong>SELL</strong> is correct. For <strong>Task B</strong>, the correct choice is the company with the <strong>largest expected gain</strong> according to analysts. You will not see the analysts' forecasts — judge from the company data. Your points are calculated <strong>immediately</strong> when you finish.",
+      "<strong>How answers are scored:</strong> your answers are checked against <strong>professional analysts' consensus forecasts</strong> (as of the data date; you will not see them). <strong>Task A:</strong> BUY is correct if the consensus rating is Buy or Strong Buy; SELL if it is Hold, Sell or Strong Sell. <strong>Task B:</strong> the correct choice is the company with the highest predicted return (analysts' average 12-month price target vs the current price).",
       "<strong>Every task you plan counts:</strong> each task in your plan that is answered <strong>incorrectly</strong> or <strong>not finished</strong> before the 30 minutes run out <strong>subtracts 5 points</strong>. So plan only tasks you expect to finish. Your total can never go below 0.",
       "Each point is worth <strong>$0.50</strong>. When you finish, <strong>10% of participants are selected at random</strong> (drawn immediately). If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus shortly after the study. Every participant has the same chance of being selected, so do every task as if it will be paid.",
       "AI_NOTE"
@@ -70,9 +69,9 @@
       "- <strong>−5 points</strong> for every task in your plan that is <strong>wrong</strong> or <strong>not finished</strong> before time runs out. So plan only tasks you expect to finish.",
       "- Your total can never go below 0.",
       "## What counts as correct",
-      "- Answers are checked against <strong>professional analysts' consensus forecasts</strong> (their average 12-month price target, as of the data date). You will <strong>not</strong> see these forecasts.",
-      "- <strong>Task A:</strong> <strong>BUY</strong> is correct if analysts expect the stock to rise <strong>more than 20%</strong> over the next 12 months; otherwise <strong>SELL</strong> is correct.",
-      "- <strong>Task B:</strong> the correct choice is the company with the <strong>largest expected gain</strong> according to analysts.",
+      "- Answers are checked against <strong>professional analysts' consensus forecasts</strong> for each company, as of the data date. You will <strong>not</strong> see these forecasts.",
+      "- <strong>Task A:</strong> <strong>BUY</strong> is correct if the analysts' consensus rating is <strong>Buy</strong> or <strong>Strong Buy</strong>. <strong>SELL</strong> is correct if it is <strong>Hold</strong>, <strong>Sell</strong> or <strong>Strong Sell</strong>.",
+      "- <strong>Task B:</strong> the correct choice is the company with the <strong>highest predicted return</strong> — the biggest gap between the analysts' average 12-month price target and the current price.",
       "## Payment",
       "- Each point is worth <strong>$0.50</strong>.",
       "- When you finish, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus.",
@@ -134,7 +133,7 @@
         "q": "In Task A, when is a BUY recommendation counted as correct?",
         "options": [
           "If the stock price goes up at all",
-          "If analysts' consensus forecast expects the stock to rise more than 20% over the next 12 months",
+          "If the analysts' consensus rating is Buy or Strong Buy",
           "If the company is profitable",
           "If you write a long rationale"
         ],
@@ -186,7 +185,7 @@
       "label": "Task A · Single stock",
       "shortLabel": "Task A",
       "pay": 10,
-      "prompt": "Recommend BUY or SELL for this company: BUY if you think analysts expect it to rise more than 20% over the next 12 months, SELL otherwise. Explain your reasoning.",
+      "prompt": "Recommend BUY or SELL for this company. BUY is correct if the analysts' consensus rating is Buy or Strong Buy; SELL if it is Hold, Sell or Strong Sell. Explain your reasoning.",
       "decisionLabel": "Your recommendation",
       "decisionOptions": [
         "BUY",
@@ -200,7 +199,7 @@
       "label": "Task B · Choose 1 of 3",
       "shortLabel": "Task B",
       "pay": 20,
-      "prompt": "Choose the ONE company above with the largest expected gain according to analysts' consensus forecasts, and explain why you chose it over the other two.",
+      "prompt": "Choose the ONE company above with the highest predicted return (analysts' average 12-month price target compared with the current price), and explain why you chose it over the other two.",
       "decisionLabel": "Your chosen company",
       "rationaleLabel": "Rationale for your choice",
       "rationalePlaceholder": "Explain why you chose this company over the other two (relative valuation, growth, risk, catalysts, etc.)."
@@ -209,7 +208,7 @@
   "assistant": {
     "panelTitle": "AI Research Assistant",
     "inputPlaceholder": "Ask the assistant about the data, valuation, risks…",
-    "systemPrompt": "You are a helpful equity research assistant supporting a participant in a timed research task. The participant is deciding on a stock recommendation. Help them reason about the data they have been given: valuation, growth, profitability, risks, and catalysts. Be concise and analytical. You may discuss the companies shown, but do not fabricate specific numbers that are not plausible from the provided data, and remind the user that you cannot predict future prices with certainty. Do not tell the user which task type to choose or how many tasks to do. The participant's answers are scored against analysts' consensus forecasts (mean 12-month price targets), which neither you nor the participant can see: in single-stock tasks, BUY is correct if analysts expect more than a 20% gain over 12 months, otherwise SELL; in choose-one-of-three tasks, the correct choice is the company with the largest analyst-expected gain. Do not claim to know the analysts' targets. The company names are deliberately hidden; do not try to identify the real company."
+    "systemPrompt": "You are a helpful equity research assistant supporting a participant in a timed research task. The participant is deciding on a stock recommendation. Help them reason about the data they have been given: valuation, growth, profitability, risks, and catalysts. Be concise and analytical. You may discuss the companies shown, but do not fabricate specific numbers that are not plausible from the provided data, and remind the user that you cannot predict future prices with certainty. Do not tell the user which task type to choose or how many tasks to do. The participant's answers are scored against analysts' consensus forecasts (mean 12-month price targets), which neither you nor the participant can see: in single-stock tasks, BUY is correct if the analysts' consensus rating is Buy or Strong Buy, SELL if it is Hold, Sell or Strong Sell; in choose-one-of-three tasks, the correct choice is the company with the highest predicted return (analysts' average 12-month price target vs the current price). Do not claim to know the analysts' targets. The company names are deliberately hidden; do not try to identify the real company."
   },
   "survey": {
     "title": "A few final questions",
