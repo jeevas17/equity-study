@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Equity Research Task</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="screen-loading" class="centered">
+  <div class="card"><p>Loading the study…</p></div>
+</div>
+
+<!-- CONSENT -->
+<div id="screen-consent" class="centered hidden">
+  <div class="card">
+    <div class="kicker">Research study</div>
+    <h1 id="consent-title"></h1>
+    <div id="consent-body"></div>
+    <div class="actions">
+      <button id="btn-agree" class="btn big"></button>
+      <button id="btn-decline" class="btn secondary"></button>
+    </div>
+  </div>
+</div>
+
+<!-- PRE-SURVEY (background) -->
+<div id="screen-presurvey" class="centered hidden">
+  <div class="card">
+    <div class="kicker">About you</div>
+    <h1 id="presurvey-title"></h1>
+    <p id="presurvey-intro"></p>
+    <div id="presurvey-questions"></div>
+    <div class="actions"><button id="btn-presurvey" class="btn big"></button></div>
+  </div>
+</div>
+
+<!-- INSTRUCTIONS -->
+<div id="screen-instructions" class="centered hidden">
+  <div class="card">
+    <div class="kicker">Instructions</div>
+    <h1 id="instr-title"></h1>
+    <div id="instr-body"></div>
+    <div class="actions"><button id="btn-begin" class="btn big"></button></div>
+  </div>
+</div>
+
+<!-- EXAMPLES PREVIEW -->
+<div id="screen-examples" class="centered hidden">
+  <div class="card wide">
+    <div class="kicker">Preview</div>
+    <h1 id="examples-title"></h1>
+    <p id="examples-intro"></p>
+    <div id="examples-content"></div>
+    <div class="actions"><button id="btn-examples" class="btn big"></button></div>
+  </div>
+</div>
+
+<!-- COMPREHENSION -->
+<div id="screen-comprehension" class="centered hidden">
+  <div class="card">
+    <div class="kicker">Comprehension</div>
+    <h1 id="comp-title"></h1>
+    <p id="comp-intro"></p>
+    <div id="comp-questions"></div>
+    <div id="comp-error" class="err hidden"></div>
+    <div class="actions"><button id="btn-comp" class="btn big"></button></div>
+  </div>
+</div>
+
+<!-- PLANNER -->
+<div id="screen-planner" class="centered hidden">
+  <div class="card wide">
+    <div class="kicker">Plan</div>
+    <!-- step 1: how many tasks -->
+    <div id="plan-step-count">
+      <h1 id="count-title"></h1>
+      <p id="count-help"></p>
+      <div id="count-buttons" class="count-buttons"></div>
+      <div id="count-note" class="choose-hint"></div>
+    </div>
+    <!-- step 2: queue Task A / Task B in each slot -->
+    <div id="plan-step-queue" class="hidden">
+      <h1 id="plan-title"></h1>
+      <p id="plan-help"></p>
+      <div id="queue" class="queue"></div>
+      <div id="queue-empty" class="choose-hint"></div>
+      <div class="potential" id="potential"></div>
+      <div class="actions">
+        <button id="btn-change-count" class="btn ghost"></button>
+        <button id="btn-start" class="btn big" disabled></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PREDICTION (after the plan is locked, before the timer starts) -->
+<div id="screen-predict" class="centered hidden">
+  <div class="card">
+    <div class="kicker">Your plan</div>
+    <h1 id="predict-title"></h1>
+    <p id="predict-intro"></p>
+    <div id="predict-plan" class="queue"></div>
+    <div class="sq">
+      <div class="label" id="predict-label"></div>
+      <input type="number" id="predict-input" min="0" step="1">
+      <div class="choose-hint" id="predict-hint"></div>
+    </div>
+    <div class="actions"><button id="btn-predict" class="btn big"></button></div>
+  </div>
+</div>
+
+<!-- WORKSPACE -->
+<div id="screen-workspace">
+  <div class="topbar">
+    <div class="title" id="ws-title">Equity Research Task</div>
+    <div class="progress" id="ws-progress"></div>
+    <div id="timer" class="timer">30:00</div>
+  </div>
+  <div class="workarea" id="workarea">
+    <div class="main">
+      <div class="main-inner">
+        <div id="task-banner" class="task-banner"></div>
+        <div id="task-content"></div>
+      </div>
+    </div>
+    <aside class="ai-panel hidden" id="ai-panel">
+      <div class="ai-head">
+        <span class="dot"></span>
+        <h3 id="ai-title">AI Research Assistant</h3>
+        <span class="sub">logged</span>
+      </div>
+      <div class="ai-log" id="ai-log"></div>
+      <div class="ai-input">
+        <textarea id="ai-text" rows="1" placeholder="Ask the assistant…"></textarea>
+        <button id="ai-send">Send</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- SURVEY -->
+<div id="screen-survey" class="centered hidden">
+  <div class="card">
+    <div class="kicker">Almost done</div>
+    <h1 id="survey-title"></h1>
+    <p id="survey-intro"></p>
+    <div id="survey-questions"></div>
+    <div class="actions"><button id="btn-survey" class="btn big"></button></div>
+  </div>
+</div>
+
+<!-- DONE -->
+<div id="screen-done" class="centered hidden">
+  <div class="card">
+    <div class="kicker">Complete</div>
+    <h1 id="done-title"></h1>
+    <div id="done-body"></div>
+    <div id="done-code" class="fineprint"></div>
+  </div>
+</div>
+
+<!-- MESSAGE -->
+<div id="screen-message" class="centered hidden">
+  <div class="card"><h1 id="msg-title"></h1><p id="msg-body"></p></div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

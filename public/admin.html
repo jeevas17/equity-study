@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Study Admin</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body { padding: 24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; box-shadow:var(--shadow); margin-bottom:20px; }
+  .panel h3 { margin:0 0 12px; }
+  .stat-row { display:flex; gap:16px; flex-wrap:wrap; margin:6px 0 4px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; box-shadow:var(--shadow); min-width:140px; }
+  .stat .n { font-size:24px; font-weight:800; } .stat .l { color:var(--muted); font-size:12.5px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:12.5px; }
+  th,td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { background:#f0f2f6; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .tag { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+  .tag.ai { background:#eaf1ff; color:#2f5bea; } .tag.noai { background:#eef1f4; color:#667085; }
+  .bar { display:flex; height:24px; border-radius:6px; overflow:hidden; border:1px solid var(--line); max-width:520px; }
+  .bar span { display:flex; align-items:center; justify-content:center; color:#fff; font-size:11.5px; font-weight:700; }
+  input, select, textarea { padding:9px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  .assign-row { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; }
+  .assign-col { min-width:240px; }
+  .assign-col .h { font-weight:700; font-size:13px; margin-bottom:8px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:none; background:#fff; padding:9px 14px; font-weight:600; color:var(--muted); border-right:1px solid var(--line); }
+  .seg button:last-child { border-right:none; }
+  .seg button.on { background:var(--accent); color:#fff; }
+  .oneshot { margin-top:6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .armed { font-weight:700; color:var(--warn); }
+  .muted { color:var(--muted); font-size:12.5px; }
+  .savebar { margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Equity Study — Admin</h1>
+  <div id="gate" class="panel">
+    <p>Enter the admin token (the <code>ADMIN_TOKEN</code> from your <code>.env</code>).</p>
+    <input id="tok" type="password" placeholder="admin token" style="width:320px" />
+    <button class="btn" id="go">View</button>
+  </div>
+
+  <div id="dash" class="hidden">
+
+    <div class="panel">
+      <h3>Session assignment &mdash; decide who gets AI</h3>
+      <div class="assign-row">
+        <div class="assign-col">
+          <div class="h">All new sessions</div>
+          <div class="seg" id="seg-sticky">
+            <button data-v="auto">Auto (50/50)</button>
+            <button data-v="ai">Always AI</button>
+            <button data-v="noai">Always No-AI</button>
+          </div>
+          <div class="muted" style="margin-top:8px">Auto keeps the two arms balanced automatically.</div>
+        </div>
+        <div class="assign-col">
+          <div class="h">Next session only (one-shot)</div>
+          <div class="oneshot">
+            <button class="btn secondary" data-os="ai">Next → AI</button>
+            <button class="btn secondary" data-os="noai">Next → No-AI</button>
+            <button class="btn secondary" data-os="clear">Clear</button>
+          </div>
+          <div id="os-state" class="muted" style="margin-top:8px"></div>
+        </div>
+        <div class="assign-col" style="flex:1">
+          <div class="h">Assign specific participant IDs (optional)</div>
+          <textarea id="pidmap" rows="4" style="width:100%" placeholder="One per line:&#10;P001, ai&#10;P002, noai"></textarea>
+          <div class="savebar"><button class="btn" id="save-pid">Save ID assignments</button></div>
+          <div class="muted" style="margin-top:6px">Precedence: participant-ID rule &rarr; one-shot &rarr; all-sessions setting &rarr; auto.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
+        <a class="btn" id="dl-csv">Download summary CSV</a>
+        <a class="btn secondary" id="dl-json">Download full JSON</a>
+        <button class="btn secondary" id="refresh">Refresh</button>
+      </div>
+      <div class="stat-row" id="stats"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Task portfolio by condition (the key result)</h3>
+      <div id="choicebars"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Participants</h3>
+      <div style="overflow-x:auto"><table id="tbl"><thead><tr>
+        <th>Created</th><th>PID</th><th>Cond</th><th>Via</th><th>Consent</th><th>Comp</th>
+        <th>Planned seq</th><th>#Tasks</th><th>Hard share</th><th>Completed</th>
+        <th>AI msgs</th><th>Conf.</th><th>Diff.</th><th>Code</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var TOKEN = "";
+function q(id){return document.getElementById(id);}
+function api(path){ return path + (path.indexOf("?")>-1?"&":"?") + "token=" + encodeURIComponent(TOKEN); }
+q("go").onclick = function(){ TOKEN = q("tok").value.trim(); boot(); };
+q("refresh").onclick = loadData;
+
+async function boot(){
+  try {
+    var s = await fetch(api("/api/stats"));
+    if (s.status === 401) { alert("Invalid token"); return; }
+    q("gate").classList.add("hidden"); q("dash").classList.remove("hidden");
+    q("dl-csv").href = api("/api/export.csv"); q("dl-json").href = api("/api/export.json");
+    await loadControl(); await loadData();
+  } catch(e){ alert("Could not connect"); }
+}
+
+/* ----- assignment control ----- */
+async function loadControl(){
+  var c = await (await fetch(api("/api/admin/control"))).json();
+  q("seg-sticky").querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-v") === (c.sticky||"auto")); });
+  q("os-state").innerHTML = c.oneShot ? ('<span class="armed">Armed: next session &rarr; ' + (c.oneShot==="ai"?"AI":"No-AI") + '</span>') : "No one-shot armed.";
+  var lines = Object.keys(c.pidMap||{}).map(function(k){ return k + ", " + c.pidMap[k]; });
+  q("pidmap").value = lines.join("\n");
+}
+q("seg-sticky").querySelectorAll("button").forEach(function(b){
+  b.onclick = async function(){ await save({ sticky: b.getAttribute("data-v") }); await loadControl(); };
+});
+document.querySelectorAll("[data-os]").forEach(function(b){
+  b.onclick = async function(){ var v = b.getAttribute("data-os"); await save({ oneShot: v==="clear"? null : v }); await loadControl(); };
+});
+q("save-pid").onclick = async function(){
+  var map = {};
+  q("pidmap").value.split("\n").forEach(function(line){
+    var m = line.split(/[,\t]/); if (m.length>=2){ var k=m[0].trim(); var v=m[1].trim().toLowerCase(); if(k && (v==="ai"||v==="noai")) map[k]=v; }
+  });
+  await save({ pidMap: map }); await loadControl(); alert("Saved " + Object.keys(map).length + " ID assignment(s).");
+};
+async function save(body){ body.token = TOKEN; await fetch("/api/admin/control", { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(body) }); }
+
+/* ----- results ----- */
+async function loadData(){
+  var stats = await (await fetch(api("/api/stats"))).json();
+  var rows = await (await fetch(api("/api/export.json"))).json();
+  renderStats(stats); renderBars(stats); renderTable(rows);
+}
+function stat(n,l){ return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>'; }
+function renderStats(s){
+  q("stats").innerHTML = stat(s.totalSessions,"Sessions started") + stat(s.planned,"Committed a plan") +
+    stat(s.ai.n,"AI — planned") + stat(s.noai.n,"No-AI — planned");
+}
+function renderBars(s){ q("choicebars").innerHTML = grp("With AI", s.ai) + grp("Without AI", s.noai); }
+function grp(label, g){
+  if (!g.n) return '<p class="muted">'+label+': no committed plans yet.</p>';
+  var hs = Math.round((g.avgHardShare||0)*100);
+  return '<div style="margin:12px 0">' +
+    '<div style="font-weight:600;margin-bottom:4px">'+label+' <span class="muted">(n='+g.n+', avg '+g.avgTasksPlanned+' tasks/participant)</span></div>' +
+    '<div class="bar"><span style="width:'+hs+'%;background:#12805c">Task B '+hs+'%</span><span style="width:'+(100-hs)+'%;background:#e08a3c">Task A '+(100-hs)+'%</span></div>' +
+    '<div class="muted" style="margin-top:3px">Chosen: '+g.totalHardPlanned+' × Task B, '+g.totalEasyPlanned+' × Task A</div></div>';
+}
+function renderTable(rows){
+  var tb = q("tbl").querySelector("tbody"); tb.innerHTML = "";
+  rows.forEach(function(r){
+    var plan = (r.plan&&r.plan.length) ? r.plan : (r.rounds||[]);
+    var seq = plan.map(function(p){return p.type==="hard"?"B":"A";}).join("-");
+    var hs = plan.length ? Math.round(plan.filter(function(p){return p.type==="hard";}).length/plan.length*100)+"%" : "";
+    var ai = r.events.filter(function(e){return e.type==="ai_exchange";}).length;
+    var ans = (r.survey&&r.survey.answers)||{};
+    var comp = r.comprehension ? (r.comprehension.attempts+(r.comprehension.passed?" ✓":" ✗")) : "";
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      "<td>"+new Date(r.createdAt).toLocaleString()+"</td>"+
+      "<td>"+(r.pid||"")+"</td>"+
+      '<td><span class="tag '+r.condition+'">'+r.condition+"</span></td>"+
+      "<td>"+(r.assignedVia||"")+"</td>"+
+      "<td>"+(r.consent?(r.consent.agreed?"yes":"declined"):"")+"</td>"+
+      "<td>"+comp+"</td>"+
+      "<td><b>"+seq+"</b></td>"+
+      "<td>"+plan.length+"</td>"+
+      "<td>"+hs+"</td>"+
+      "<td>"+(r.submissions?r.submissions.length:0)+"</td>"+
+      "<td>"+ai+"</td>"+
+      "<td>"+(ans.confidence!=null?ans.confidence:"")+"</td>"+
+      "<td>"+(ans.difficulty!=null?ans.difficulty:"")+"</td>"+
+      "<td>"+(r.completionCode||"")+"</td>";
+    tb.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>

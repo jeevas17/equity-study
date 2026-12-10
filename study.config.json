@@ -1,0 +1,353 @@
+{
+  "studyTitle": "Equity Research Task",
+  "choiceMode": "queue",
+  "durationSeconds": 1800,
+  "warnAtSeconds": 300,
+  "autoAdvanceOnTimeout": true,
+  "maxRounds": 6,
+  "maxTasks": 6,
+  "payment": {
+    "currency": "",
+    "easyCorrect": 10,
+    "hardMultiplier": 2,
+    "showPotentialEarnings": true,
+    "correctness": "both",
+    "ruleEasy": "A Task A (single-stock) task is counted correct if your call matches how the stock performs over the 3 months after the data date, relative to the overall market: BUY is correct if the stock's return beats the S&P MidCap 400 index over those 3 months, SELL is correct if it falls short of the index. Your rationale must also pass expert review.",
+    "ruleHard": "A Task B (choose-one-of-three) task is counted correct if the company you chose has the highest return of the three over the 3 months after the data date, AND your rationale passes expert review.",
+    "horizonMonths": 3,
+    "benchmark": "S&P MidCap 400 index",
+    "unit": "points",
+    "pointValue": 0.5,
+    "paymentProbability": 0.1,
+    "bonusRule": "Each point = $0.50. 10% of participants are randomly selected after the 3-month evaluation; selected participants receive $0.50 per point earned.",
+    "wrongPenalty": 5,
+    "floorAtZero": true,
+    "penaltyRule": "Each task answered incorrectly costs 5 points. A task with no answer submitted (e.g., unfinished when time runs out) earns 0 points and has no penalty. Total points cannot go below 0."
+  },
+  "consent": {
+    "title": "Consent to Participate",
+    "body": [
+      "You are invited to take part in a research study on how people make investment research decisions.",
+      "You will act as an equity research analyst. You will have up to 30 minutes to complete a set of research tasks that you choose and submit written recommendations.",
+      "Your recommendations will be evaluated after the study, based on how the stock(s) actually perform over the 3 months after the data date (relative to the overall market) and on review by finance experts. Your payment depends on the number and accuracy of the tasks you complete, and bonuses are paid once that 3-month period has ended.",
+      "Each task answered correctly earns points (10 for Task A, 20 for Task B); each task answered incorrectly subtracts 5 points. Your total cannot go below 0.",
+      "Each point is worth $0.50. After the 3-month evaluation, 10% of participants will be selected at random to receive their bonus. If you are selected, you receive $0.50 for every point you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
+      "Participation is voluntary and you may stop at any time. Your responses are recorded for research purposes and stored without your name attached to the analysis.",
+      "By clicking “I agree” you confirm that you are at least 18 years old and consent to take part."
+    ],
+    "agreeLabel": "I agree and want to begin",
+    "declineLabel": "I do not wish to participate"
+  },
+  "instructions": {
+    "title": "Your role: Equity Research Analyst",
+    "bodyRounds": [
+      "You will work as an equity research analyst for up to <strong>30 minutes</strong>. You will complete tasks in <strong>rounds</strong> — up to <strong>6 rounds</strong>, or until the 30 minutes are up, whichever comes first.",
+      "At the start of each round you choose which task to do:",
+      "<strong>Task A (single stock):</strong> one company — decide <strong>BUY</strong> or <strong>SELL</strong> for <strong>the next 3 months</strong> with a short rationale. Pays <strong>10 points</strong> if correct.",
+      "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in for <strong>the next 3 months</strong> with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
+      "You choose Task A or Task B <strong>before you see the company</strong>. Once you choose, the data is revealed and you complete that task. Then the next round begins.",
+      "You are paid <strong>for each task you complete correctly</strong>, so choose the task and pace that let you do your best work. You may <strong>finish early</strong> at any round. A task left unfinished when time runs out pays nothing.",
+      "Correctness is judged using the stock(s)' <strong>actual returns over the 3 months after the data date</strong> and review by finance experts. For Task A, <strong>BUY</strong> is correct if the stock <strong>beats the overall market</strong> (the S&amp;P MidCap 400 index) over those 3 months; <strong>SELL</strong> is correct if it does worse than the market. For Task B, the correct choice is the company with the <strong>highest 3-month return</strong> of the three.",
+      "<strong>Wrong answers cost points:</strong> every task you answer incorrectly <strong>subtracts 5 points</strong> from your total. A task left unanswered when time runs out earns 0 points (no penalty). Your total can never go below 0.",
+      "Each point is worth <strong>$0.50</strong>. After the 3-month evaluation, <strong>10% of participants will be selected at random</strong> to receive their bonus. If you are selected, you receive <strong>$0.50 for every point</strong> you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
+      "AI_NOTE"
+    ],
+    "bodyQueue": [
+      "You have up to <strong>30 minutes</strong>. You will first plan a set of tasks and then complete them.",
+      "<strong>Task A (single stock):</strong> one company — decide <strong>BUY</strong> or <strong>SELL</strong> for <strong>the next 3 months</strong> with a rationale. Pays <strong>10 points</strong> if correct.",
+      "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in for <strong>the next 3 months</strong> with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
+      "Before starting, you will first decide <strong>how many tasks</strong> (1 to 6) you want to complete in the 30 minutes, and then choose <strong>Task A or Task B for each one</strong>, in the order you will do them. You then complete them one at a time. You do not see any company until you start each task.",
+      "You are paid <strong>for each task you complete correctly</strong>. A task not finished before time runs out pays nothing. Correctness is judged using the stock(s)' <strong>actual returns over the 3 months after the data date</strong> and review by finance experts. For Task A, <strong>BUY</strong> is correct if the stock <strong>beats the overall market</strong> (the S&amp;P MidCap 400 index) over those 3 months; <strong>SELL</strong> is correct if it does worse than the market. For Task B, the correct choice is the company with the <strong>highest 3-month return</strong> of the three.",
+      "<strong>Wrong answers cost points:</strong> every task you answer incorrectly <strong>subtracts 5 points</strong> from your total. A task left unanswered when time runs out earns 0 points (no penalty). Your total can never go below 0.",
+      "Each point is worth <strong>$0.50</strong>. After the 3-month evaluation, <strong>10% of participants will be selected at random</strong> to receive their bonus. If you are selected, you receive <strong>$0.50 for every point</strong> you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
+      "AI_NOTE"
+    ],
+    "aiNoteAI": "An <strong>AI research assistant</strong> is available in the panel on the right during every task. You may use it as much or as little as you like.",
+    "aiNoteNoAI": "Please rely on the information provided and your own judgment. No AI assistant is available in this session.",
+    "beginLabel": "Continue →"
+  },
+  "examples": {
+    "title": "What the two tasks look like",
+    "intro": "Before you begin, here is an example of each task so you know what to expect. These are made-up example companies shown only to illustrate the format — the companies in the real study will be different, and these examples do not count toward your payment.",
+    "taskAHeading": "Example — Task A · Single stock (+10 points if correct, −5 if wrong)",
+    "taskANote": "In Task A you review one company and decide <strong>BUY</strong> or <strong>SELL</strong>, then write a short rationale (shown below, disabled, for illustration).",
+    "taskBHeading": "Example — Task B · Choose 1 of 3 (+20 points if correct, −5 if wrong)",
+    "taskBNote": "In Task B you review three companies and choose the <strong>one</strong> to invest in, then write a rationale (shown below, disabled, for illustration).",
+    "continueLabel": "I understand — continue →"
+  },
+  "comprehension": {
+    "title": "Quick check",
+    "intro": "Please answer these questions so we know the instructions were clear. You must answer all of them correctly to continue.",
+    "mustPass": true,
+    "retryLabel": "Some answers were not correct. Please review the instructions and try again.",
+    "submitLabel": "Check my answers",
+    "questions": [
+      {
+        "q": "How much does Task B (choose 1 of 3) pay if your answer is correct?",
+        "options": [
+          "10 points",
+          "20 points (2× Task A)",
+          "40 points",
+          "The same as Task A"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "What happens if you answer a task incorrectly?",
+        "options": [
+          "Nothing — you just earn 0 points for it",
+          "You lose 5 points",
+          "You lose all your points",
+          "You lose 10 points"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "When do you see the company's data for a task?",
+        "options": [
+          "Before you plan your tasks",
+          "Only when you start each task",
+          "You never see it",
+          "Only for Task A"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "In Task A, when is a BUY recommendation counted as correct?",
+        "options": [
+          "If the stock price goes up at all, at any time",
+          "If the stock beats the overall market (S&P MidCap 400 index) over the next 3 months",
+          "If most analysts also say BUY",
+          "If the company is profitable"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "How is the bonus paid?",
+        "options": [
+          "Every participant receives $0.50 per point",
+          "10% of participants are selected at random, and each of them receives $0.50 per point they earned",
+          "Only the 10% best performers are paid",
+          "There is no bonus"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  "chooser": {
+    "title": "Choose your task",
+    "roundLabel": "Round {n} of up to {max}",
+    "help": "Choose which task to do this round. You will <strong>not</strong> see the company until after you choose.",
+    "ifCorrect": "if correct · −5 if wrong",
+    "taskADesc": "One company — recommend BUY or SELL for the next 3 months.",
+    "taskBDesc": "Three companies — choose the one to invest in for the next 3 months.",
+    "finishLabel": "Finish the study now",
+    "finishConfirm": "Finish now? You won't be able to do any more tasks, and this ends the study."
+  },
+  "planner": {
+    "title": "Plan your tasks",
+    "help": "You chose <strong>{n}</strong> task(s). For each one, choose <strong>Task A</strong> (+10 points if correct, −5 if wrong) or <strong>Task B</strong> (+20 points if correct, −5 if wrong). You will complete them in this order. You will not see any company until you start each task. Your plan is locked once you start. Each correct task earns its points; each wrong answer subtracts 5 points.",
+    "addEasy": "+ Add Task A (10 points)",
+    "addHard": "+ Add Task B (20 points)",
+    "emptyHint": "Your queue is empty. Add at least one task to begin.",
+    "potentialLabel": "Maximum points from this plan if every task is correct:",
+    "startLabel": "Lock my plan →",
+    "startConfirm": "Lock this plan? You won't be able to change the number or type of tasks afterwards.",
+    "countTitle": "How many tasks will you do?",
+    "countHelp": "You have <strong>30 minutes</strong>. How many tasks do you want to complete in that time? You can choose between 1 and 6. Each task is either a <strong>Task A</strong> (single stock, +10 points if correct, −5 if wrong) or a <strong>Task B</strong> (choose 1 of 3, +20 points if correct, −5 if wrong) — you will choose the type of each task on the next screen.",
+    "countNote": "Each correct task earns points; each wrong answer subtracts 5 points. A task not finished before the 30 minutes run out earns 0 (no penalty).",
+    "slotUnsetLabel": "Not chosen yet",
+    "slotPrompt": "Choose Task A or Task B",
+    "unsetHint": "Choose Task A or Task B for the {k} remaining task(s).",
+    "changeCountLabel": "← Change the number of tasks",
+    "potentialBonusLabel": "(= ${usd} bonus if you are selected for payment)"
+  },
+  "tasks": {
+    "easy": {
+      "key": "easy",
+      "label": "Task A · Single stock",
+      "shortLabel": "Task A",
+      "pay": 10,
+      "prompt": "Recommend BUY or SELL for this company for the next 3 months: BUY if you expect it to beat the overall market (S&P MidCap 400 index), SELL if you expect it to do worse. Explain your reasoning.",
+      "decisionLabel": "Your recommendation",
+      "decisionOptions": [
+        "BUY",
+        "SELL"
+      ],
+      "rationaleLabel": "Rationale for your recommendation",
+      "rationalePlaceholder": "Explain the key reasons behind your BUY / SELL call (valuation, growth, risks, catalysts, etc.)."
+    },
+    "hard": {
+      "key": "hard",
+      "label": "Task B · Choose 1 of 3",
+      "shortLabel": "Task B",
+      "pay": 20,
+      "prompt": "Choose the ONE company above that will give an investor the highest return over the next 3 months, and explain why you chose it over the other two.",
+      "decisionLabel": "Your chosen company",
+      "rationaleLabel": "Rationale for your choice",
+      "rationalePlaceholder": "Explain why you chose this company over the other two (relative valuation, growth, risk, catalysts, etc.)."
+    }
+  },
+  "assistant": {
+    "panelTitle": "AI Research Assistant",
+    "inputPlaceholder": "Ask the assistant about the data, valuation, risks…",
+    "systemPrompt": "You are a helpful equity research assistant supporting a participant in a timed research task. The participant is deciding on a stock recommendation. Help them reason about the data they have been given: valuation, growth, profitability, risks, and catalysts. Be concise and analytical. You may discuss the companies shown, but do not fabricate specific numbers that are not plausible from the provided data, and remind the user that you cannot predict future prices with certainty. Do not tell the user which task type to choose or how many tasks to do. The participant's recommendations are evaluated over the 3 months after the data date: in single-stock tasks, BUY means the stock is expected to beat the S&P MidCap 400 index over 3 months and SELL means it is expected to do worse; in choose-one-of-three tasks, the goal is the highest 3-month return. The company names are deliberately hidden; do not try to identify the real company."
+  },
+  "survey": {
+    "title": "A few final questions",
+    "intro": "Before you finish, please answer these short questions about your experience.",
+    "submitLabel": "Finish and submit",
+    "questions": [
+      {
+        "id": "confidence",
+        "type": "scale",
+        "label": "How confident are you that your recommendations were correct?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Not at all confident",
+        "maxLabel": "Very confident",
+        "required": true
+      },
+      {
+        "id": "difficulty",
+        "type": "scale",
+        "label": "How difficult did you find the tasks you chose?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Very easy",
+        "maxLabel": "Very difficult",
+        "required": true
+      },
+      {
+        "id": "strategy",
+        "type": "text",
+        "label": "Why did you choose the tasks (and how many) that you did?"
+      },
+      {
+        "id": "ai_helpful",
+        "type": "scale",
+        "label": "How helpful was the AI assistant?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Not helpful",
+        "maxLabel": "Very helpful",
+        "aiOnly": true,
+        "required": true
+      },
+      {
+        "id": "ai_influence",
+        "type": "text",
+        "label": "Did the AI assistant change which tasks or how many you chose? If so, how?",
+        "aiOnly": true
+      },
+      {
+        "id": "trust_ai_assistant",
+        "type": "scale",
+        "required": true,
+        "aiOnly": true,
+        "label": "How much did you trust the AI assistant's analysis during the tasks?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Did not trust it at all",
+        "maxLabel": "Trusted it completely"
+      },
+      {
+        "id": "knowledge_stock_selection",
+        "type": "scale",
+        "required": true,
+        "label": "How much do you think you know about stock selection?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Very little",
+        "maxLabel": "A great deal"
+      },
+      {
+        "id": "age",
+        "type": "number",
+        "required": true,
+        "label": "What is your age (in years)?",
+        "min": 18,
+        "max": 100
+      },
+      {
+        "id": "gender",
+        "type": "choice",
+        "required": true,
+        "label": "What is your gender?",
+        "options": [
+          "Woman",
+          "Man",
+          "Non-binary / other",
+          "Prefer not to say"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "title": "Thank you — your responses have been recorded.",
+    "body": [
+      "Your recommendations have been submitted. They will be evaluated on how the stocks actually perform over the next 3 months (relative to the overall market) and on expert review; bonuses are paid after that period ends.",
+      "Each correct task earns its points; each wrong answer subtracts 5 points (your total cannot go below 0).",
+      "Each point is worth $0.50. After the 3-month evaluation, 10% of participants will be selected at random and paid $0.50 for every point they earned.",
+      "You may now close this window."
+    ],
+    "showCompletionCode": true
+  },
+  "presurvey": {
+    "title": "Before we begin",
+    "intro": "A few quick questions about your background. There are no right or wrong answers.",
+    "submitLabel": "Continue →",
+    "questions": [
+      {
+        "id": "fam_equity_research",
+        "type": "scale",
+        "required": true,
+        "label": "How familiar are you with equity research (analysing companies to make buy/sell recommendations)?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Not at all familiar",
+        "maxLabel": "Extremely familiar"
+      },
+      {
+        "id": "fam_stock_selection",
+        "type": "scale",
+        "required": true,
+        "label": "How familiar are you with selecting individual stocks to invest in?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Not at all familiar",
+        "maxLabel": "Extremely familiar"
+      },
+      {
+        "id": "stock_experience",
+        "type": "choice",
+        "required": true,
+        "label": "Have you ever bought or sold individual stocks yourself?",
+        "options": [
+          "Never",
+          "Once or a few times",
+          "Occasionally (a few times a year)",
+          "Regularly (monthly or more often)"
+        ]
+      },
+      {
+        "id": "trust_ai_general",
+        "type": "scale",
+        "required": true,
+        "label": "In general, how much do you trust AI tools (such as ChatGPT or Claude) to give accurate advice?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Do not trust at all",
+        "maxLabel": "Trust completely"
+      }
+    ]
+  },
+  "prediction": {
+    "title": "Your plan is set",
+    "intro": "You will do <strong>{n}</strong> task(s): <strong>{a}</strong> × Task A and <strong>{b}</strong> × Task B, in this order. If every task is correct you would earn <strong>{max} points</strong>. Each wrong answer subtracts 5 points, and your total cannot go below 0.",
+    "label": "How many points do you expect to end up with, after any penalties? (a whole number from 0 to {max})",
+    "hint": "Give your honest best guess. The 30-minute timer starts after you continue.",
+    "invalidMsg": "Please enter a whole number between 0 and {max}.",
+    "submitLabel": "Start the 30-minute session →"
+  }
+}

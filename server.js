@@ -1,0 +1,540 @@
+// Equity Research Task-Choice Study — server
+// Serves the participant app, proxies Claude (key stays server-side), logs every
+// event/AI exchange, records each participant's planned task queue + per-task
+// submissions + survey, and lets an admin set each session's AI/no-AI condition.
+
+import express from "express";
+import fs from "fs";
+import fsp from "fs/promises";
+import path from "path";
+import crypto from "crypto";
+import { fileURLToPath } from "url";
+
+// ---- minimal .env loader (no dependency) ----
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+function loadEnv() {
+  const p = path.join(__dirname, ".env");
+  if (!fs.existsSync(p)) return;
+  for (const line of fs.readFileSync(p, "utf8").split("\n")) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+    // Fill from .env when the variable is unset OR present-but-empty in the
+    // ambient environment (an empty ambient var must not silently win).
+    if (m && !process.env[m[1]]) {
+      let v = m[2].trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'")))
+        v = v.slice(1, -1);
+      process.env[m[1]] = v;
+    }
+  }
+}
+loadEnv();
+
+const PORT = parseInt(process.env.PORT || "3000", 10);
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "change-me-to-a-long-random-string";
+const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || "";
+const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5-20250929";
+const ANTHROPIC_MAX_TOKENS = parseInt(process.env.ANTHROPIC_MAX_TOKENS || "1024", 10);
+const FORCE_CONDITION = (process.env.FORCE_CONDITION || "").trim(); // "", "ai", or "noai"
+// DEMO ONLY: when ALLOW_DEMO_CONDITION=1, a link with ?demo=ai or ?demo=noai picks the condition.
+// Leave unset for the real study so participants cannot choose their condition.
+const ALLOW_DEMO_CONDITION = (process.env.ALLOW_DEMO_CONDITION || "").trim() === "1";
+
+const DATA_DIR = path.join(__dirname, "data");
+const ASSIGN_FILE = path.join(DATA_DIR, "_assignments.json");
+const CONTROL_FILE = path.join(DATA_DIR, "_control.json");
+fs.mkdirSync(DATA_DIR, { recursive: true });
+
+const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "study.config.json"), "utf8"));
+const STOCKS = JSON.parse(fs.readFileSync(path.join(__dirname, "stocks.json"), "utf8"));
+
+// stimulus lookup by id
+const STIM = new Map();
+STOCKS.easy.forEach((s) => STIM.set(s.id, { type: "easy", data: s }));
+STOCKS.hard.forEach((s) => STIM.set(s.id, { type: "hard", data: s }));
+
+const app = express();
+app.use(express.json({ limit: "2mb" }));
+
+// ---------- per-session write serialization (avoids lost updates) ----------
+const chains = new Map();
+function withSession(sessionId, fn) {
+  const prev = chains.get(sessionId) || Promise.resolve();
+  const next = prev.then(fn, fn);
+  chains.set(sessionId, next.catch(() => {}));
+  return next;
+}
+function sessionPath(id) {
+  if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new Error("bad session id");
+  return path.join(DATA_DIR, id + ".json");
+}
+async function readSession(id) { return JSON.parse(await fsp.readFile(sessionPath(id), "utf8")); }
+async function writeSession(rec) { await fsp.writeFile(sessionPath(rec.sessionId), JSON.stringify(rec, null, 2)); }
+async function appendEvent(sessionId, type, payload) {
+  return withSession(sessionId, async () => {
+    const rec = await readSession(sessionId);
+    rec.events.push({ t: Date.now(), type, payload: payload ?? null });
+    rec.updatedAt = Date.now();
+    await writeSession(rec);
+    return rec;
+  });
+}
+
+// ---------- admin control (per-session condition) ----------
+async function readControl() {
+  try { return JSON.parse(await fsp.readFile(CONTROL_FILE, "utf8")); }
+  catch { return { mode: "auto", sticky: "auto", oneShot: null, pidMap: {} }; }
+}
+async function writeControl(c) { await fsp.writeFile(CONTROL_FILE, JSON.stringify(c, null, 2)); }
+
+async function balanced() {
+  let a = { ai: 0, noai: 0 };
+  try { a = JSON.parse(await fsp.readFile(ASSIGN_FILE, "utf8")); } catch {}
+  let cond;
+  if (a.ai < a.noai) cond = "ai";
+  else if (a.noai < a.ai) cond = "noai";
+  else cond = Math.random() < 0.5 ? "ai" : "noai";
+  a[cond] = (a[cond] || 0) + 1;
+  await fsp.writeFile(ASSIGN_FILE, JSON.stringify(a, null, 2));
+  return cond;
+}
+
+// Precedence: env FORCE_CONDITION > pid map > one-shot (consumed) > sticky > balanced
+async function assignCondition(pid) {
+  if (FORCE_CONDITION === "ai" || FORCE_CONDITION === "noai") return { condition: FORCE_CONDITION, via: "env" };
+  const c = await readControl();
+  if (pid && c.pidMap && (c.pidMap[pid] === "ai" || c.pidMap[pid] === "noai"))
+    return { condition: c.pidMap[pid], via: "pidMap" };
+  if (c.oneShot === "ai" || c.oneShot === "noai") {
+    const cond = c.oneShot; c.oneShot = null; await writeControl(c);
+    return { condition: cond, via: "oneShot" };
+  }
+  if (c.sticky === "ai" || c.sticky === "noai") return { condition: c.sticky, via: "sticky" };
+  return { condition: await balanced(), via: "balanced" };
+}
+
+function resolvedConfig(condition) {
+  const c = JSON.parse(JSON.stringify(CONFIG));
+  const note = condition === "ai" ? c.instructions.aiNoteAI : c.instructions.aiNoteNoAI;
+  const src = c.choiceMode === "queue" ? c.instructions.bodyQueue : c.instructions.bodyRounds;
+  c.instructions.body = (src || []).map((b) => (b === "AI_NOTE" ? note : b));
+  delete c.instructions.bodyRounds;
+  delete c.instructions.bodyQueue;
+  delete c.instructions.aiNoteAI;
+  delete c.instructions.aiNoteNoAI;
+  // strip AI-only survey items in the no-AI condition
+  if (condition !== "ai" && c.survey && Array.isArray(c.survey.questions))
+    c.survey.questions = c.survey.questions.filter((q) => !q.aiOnly);
+  c.hasAI = condition === "ai";
+  return c;
+}
+
+// Per-session random order of the stimulus pools (seeded by sessionId, so it is reproducible).
+function seededShuffle(arr, seedStr) {
+  let h = 2166136261; for (const ch of seedStr) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  let st = h >>> 0;
+  const rnd = () => { st = (st + 0x6D2B79F5) | 0; let t = Math.imul(st ^ (st >>> 15), 1 | st); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+// ================= participant API =================
+
+app.post("/api/session", async (req, res) => {
+  try {
+    const pid = (req.body && req.body.pid ? String(req.body.pid) : "").slice(0, 200);
+    const demo = req.body && req.body.demo ? String(req.body.demo) : "";
+    const asg = (ALLOW_DEMO_CONDITION && (demo === "ai" || demo === "noai"))
+      ? { condition: demo, via: "demo" }
+      : await assignCondition(pid || null);
+    const sessionId = crypto.randomUUID();
+    const poolEasy = seededShuffle(STOCKS.easy, sessionId + "-easy");
+    const poolHard = seededShuffle(STOCKS.hard, sessionId + "-hard");
+    const rec = {
+      sessionId, pid: pid || null,
+      condition: asg.condition, assignedVia: asg.via,
+      createdAt: Date.now(), updatedAt: Date.now(),
+      consent: null,
+      comprehension: { attempts: 0, passed: false },
+      plan: null, rounds: [], startedAt: null,
+      submissions: [], survey: null, presurvey: null,
+      finishedAt: null, completionCode: null,
+      events: [{ t: Date.now(), type: "session_created", payload: { condition: asg.condition, via: asg.via, pid: pid || null } }],
+      aiMessages: [],
+      poolOrder: { easy: poolEasy.map((x) => x.id), hard: poolHard.map((x) => x.id) },
+      meta: { userAgent: (req.headers["user-agent"] || "").slice(0, 400) }
+    };
+    await writeSession(rec);
+    res.json({
+      sessionId,
+      condition: asg.condition,
+      config: resolvedConfig(asg.condition),
+      pool: { easy: poolEasy, hard: poolHard },
+      examples: STOCKS.example || null
+    });
+  } catch (e) {
+    console.error("session error", e);
+    res.status(500).json({ error: "could not create session" });
+  }
+});
+
+app.post("/api/consent", async (req, res) => {
+  const { sessionId, agreed } = req.body || {};
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      rec.consent = { agreed: !!agreed, at: Date.now() };
+      rec.events.push({ t: Date.now(), type: "consent", payload: { agreed: !!agreed } });
+      await writeSession(rec);
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+// comprehension attempt (records each attempt + whether passed)
+app.post("/api/comprehension", async (req, res) => {
+  const { sessionId, correctCount, total, passed } = req.body || {};
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      rec.comprehension.attempts += 1;
+      if (passed) rec.comprehension.passed = true;
+      rec.events.push({ t: Date.now(), type: "comprehension_attempt", payload: { correctCount, total, passed: !!passed, attempt: rec.comprehension.attempts } });
+      await writeSession(rec);
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+// commit the planned queue and start the timed session
+app.post("/api/plan", async (req, res) => {
+  const { sessionId, plan, plannedCount, countHistory } = req.body || {};
+  if (!sessionId || !Array.isArray(plan) || !plan.length) return res.status(400).json({ error: "plan required" });
+  const max = CONFIG.maxTasks || 4;
+  const clean = plan.slice(0, max)
+    .filter((p) => p && (p.type === "easy" || p.type === "hard") && STIM.has(p.stimulusId) && STIM.get(p.stimulusId).type === p.type)
+    .map((p) => ({ type: p.type, stimulusId: p.stimulusId }));
+  if (!clean.length) return res.status(400).json({ error: "invalid plan" });
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      if (rec.plan) return; // already committed
+      rec.plan = clean;
+      rec.plannedCount = Number(plannedCount) || clean.length;
+      rec.countHistory = Array.isArray(countHistory) ? countHistory.slice(0, 50).map((c) => ({ n: Number(c && c.n) || null, t: Number(c && c.t) || null })) : [];
+      rec.startedAt = Date.now();
+      rec.events.push({ t: Date.now(), type: "plan_committed", payload: { plan: clean, n: clean.length } });
+      rec.events.push({ t: Date.now(), type: "session_start", payload: { durationSeconds: CONFIG.durationSeconds } });
+      await writeSession(rec);
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+// rounds mode: start the timed session
+app.post("/api/session_start", async (req, res) => {
+  const { sessionId } = req.body || {};
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      if (rec.startedAt) return; // already started
+      rec.startedAt = Date.now();
+      rec.events.push({ t: Date.now(), type: "session_start", payload: { durationSeconds: CONFIG.durationSeconds, mode: "rounds" } });
+      await writeSession(rec);
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+// rounds mode: record the participant's choice for a round (before the task is revealed)
+app.post("/api/round_choice", async (req, res) => {
+  const { sessionId, index, type, stimulusId } = req.body || {};
+  if (!sessionId || index == null || !(type === "easy" || type === "hard"))
+    return res.status(400).json({ error: "sessionId, index, valid type required" });
+  if (!stimulusId || !STIM.has(stimulusId) || STIM.get(stimulusId).type !== type)
+    return res.status(400).json({ error: "invalid stimulus for type" });
+  const max = CONFIG.maxRounds || CONFIG.maxTasks || 6;
+  if (Number(index) >= max) return res.status(400).json({ error: "exceeds max rounds" });
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      if (rec.rounds.some((r) => r.index === Number(index))) return; // idempotent per round
+      rec.rounds.push({ index: Number(index), type, stimulusId, at: Date.now() });
+      rec.events.push({ t: Date.now(), type: "round_choice", payload: { index: Number(index), type, stimulusId } });
+      await writeSession(rec);
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+app.post("/api/event", async (req, res) => {
+  const { sessionId, type, payload } = req.body || {};
+  if (!sessionId || !type) return res.status(400).json({ error: "sessionId and type required" });
+  try { await appendEvent(sessionId, String(type).slice(0, 60), payload); res.json({ ok: true }); }
+  catch { res.status(400).json({ error: "bad session" }); }
+});
+
+// per-task submission
+app.post("/api/task_submit", async (req, res) => {
+  const { sessionId, index, type, stimulusId, decision, rationale, auto } = req.body || {};
+  if (!sessionId || index == null || !type) return res.status(400).json({ error: "sessionId, index, type required" });
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      if (rec.submissions.some((s) => s.index === index)) return; // idempotent per slot
+      rec.submissions.push({
+        index: Number(index), type: String(type),
+        stimulusId: stimulusId || null,
+        decision: decision != null ? String(decision).slice(0, 200) : null,
+        rationale: rationale != null ? String(rationale).slice(0, 20000) : null,
+        pay: type === "hard" ? (CONFIG.payment.easyCorrect * CONFIG.payment.hardMultiplier) : CONFIG.payment.easyCorrect,
+        at: Date.now(), auto: !!auto
+      });
+      rec.events.push({ t: Date.now(), type: "task_submitted", payload: { index: Number(index), type, stimulusId: stimulusId || null, auto: !!auto } });
+      await writeSession(rec);
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+app.post("/api/prediction", async (req, res) => {
+  const { sessionId, predictedPoints, maxPoints } = req.body || {};
+  const v = Number(predictedPoints);
+  if (!Number.isFinite(v)) return res.status(400).json({ error: "prediction required" });
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      if (!rec.prediction) {
+        rec.prediction = { predictedPoints: v, maxPoints: Number(maxPoints) || null, at: Date.now() };
+        rec.workStartedAt = Date.now();
+        rec.events.push({ t: Date.now(), type: "prediction_submitted", payload: { predictedPoints: v, maxPoints: Number(maxPoints) || null } });
+        await writeSession(rec);
+      }
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+app.post("/api/presurvey", async (req, res) => {
+  const { sessionId, answers } = req.body || {};
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      if (!rec.presurvey) {
+        rec.presurvey = { answers: answers || {}, at: Date.now() };
+        rec.events.push({ t: Date.now(), type: "presurvey_submitted", payload: null });
+        await writeSession(rec);
+      }
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+app.post("/api/survey", async (req, res) => {
+  const { sessionId, answers } = req.body || {};
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      rec.survey = { answers: answers || {}, at: Date.now() };
+      rec.events.push({ t: Date.now(), type: "survey_submitted", payload: null });
+      await writeSession(rec);
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+app.post("/api/finish", async (req, res) => {
+  const { sessionId, reason } = req.body || {};
+  try {
+    let code;
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      if (!rec.completionCode) rec.completionCode = "EQ-" + crypto.randomBytes(3).toString("hex").toUpperCase();
+      code = rec.completionCode;
+      if (!rec.finishedAt) rec.finishedAt = Date.now();
+      rec.events.push({ t: Date.now(), type: "finish", payload: { reason: reason || null } });
+      await writeSession(rec);
+    });
+    res.json({ ok: true, completionCode: code });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+// Claude proxy (AI condition only). Needs current task's stimulus for context.
+app.post("/api/chat", async (req, res) => {
+  const { sessionId, messages, taskType, stimulusId } = req.body || {};
+  if (!sessionId || !Array.isArray(messages)) return res.status(400).json({ error: "sessionId and messages required" });
+  let rec;
+  try { rec = await readSession(sessionId); } catch { return res.status(400).json({ error: "bad session" }); }
+  if (rec.condition !== "ai") return res.status(403).json({ error: "AI not available in this condition" });
+  if (!ANTHROPIC_API_KEY) return res.status(500).json({ error: "Server is missing ANTHROPIC_API_KEY. Set it in .env." });
+
+  const clean = messages
+    .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .slice(-30).map((m) => ({ role: m.role, content: m.content.slice(0, 8000) }));
+  if (!clean.length || clean[clean.length - 1].role !== "user")
+    return res.status(400).json({ error: "last message must be from user" });
+
+  let context = "";
+  if (stimulusId && STIM.has(stimulusId)) {
+    const s = STIM.get(stimulusId);
+    context = "\n\nThe participant is currently working on a " + (s.type === "hard" ? "CHOOSE-ONE-OF-THREE" : "SINGLE-STOCK") +
+      " task with this data:\n" + JSON.stringify(s.data);
+  }
+  const system = CONFIG.assistant.systemPrompt + context;
+
+  const started = Date.now();
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+      body: JSON.stringify({ model: ANTHROPIC_MODEL, max_tokens: ANTHROPIC_MAX_TOKENS, system, messages: clean })
+    });
+    const data = await r.json();
+    const latencyMs = Date.now() - started;
+    if (!r.ok) {
+      await withSession(sessionId, async () => {
+        const rr = await readSession(sessionId);
+        rr.events.push({ t: Date.now(), type: "ai_error", payload: { status: r.status, error: data } });
+        await writeSession(rr);
+      });
+      return res.status(502).json({ error: "AI request failed", detail: data && data.error ? data.error.message : null });
+    }
+    const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    const userTurn = clean[clean.length - 1].content;
+    await withSession(sessionId, async () => {
+      const rr = await readSession(sessionId);
+      rr.aiMessages.push(
+        { t: started, role: "user", content: userTurn, taskType: taskType || null, stimulusId: stimulusId || null },
+        { t: Date.now(), role: "assistant", content: text, latencyMs, usage: data.usage || null, model: data.model || ANTHROPIC_MODEL }
+      );
+      rr.events.push({ t: Date.now(), type: "ai_exchange", payload: { latencyMs, usage: data.usage || null, stimulusId: stimulusId || null } });
+      await writeSession(rr);
+    });
+    res.json({ text });
+  } catch (e) {
+    console.error("chat error", e);
+    res.status(502).json({ error: "AI request failed" });
+  }
+});
+
+// ================= admin API =================
+function checkToken(req, res) {
+  const t = req.query.token || req.headers["x-admin-token"] || (req.body && req.body.token);
+  if (t !== ADMIN_TOKEN) { res.status(401).json({ error: "unauthorized" }); return false; }
+  return true;
+}
+
+app.get("/api/admin/control", async (req, res) => {
+  if (!checkToken(req, res)) return;
+  res.json(await readControl());
+});
+app.post("/api/admin/control", async (req, res) => {
+  if (!checkToken(req, res)) return;
+  const cur = await readControl();
+  const b = req.body || {};
+  if (b.sticky === "auto" || b.sticky === "ai" || b.sticky === "noai") cur.sticky = b.sticky;
+  if (b.oneShot === null || b.oneShot === "ai" || b.oneShot === "noai") cur.oneShot = b.oneShot;
+  if (b.pidMap && typeof b.pidMap === "object") {
+    const clean = {};
+    for (const k of Object.keys(b.pidMap)) {
+      const v = b.pidMap[k];
+      if ((v === "ai" || v === "noai") && k) clean[String(k).slice(0, 200)] = v;
+    }
+    cur.pidMap = clean;
+  }
+  await writeControl(cur);
+  res.json(cur);
+});
+
+async function loadAllSessions() {
+  const files = (await fsp.readdir(DATA_DIR)).filter((f) => f.endsWith(".json") && !f.startsWith("_"));
+  const out = [];
+  for (const f of files) { try { out.push(JSON.parse(await fsp.readFile(path.join(DATA_DIR, f), "utf8"))); } catch {} }
+  out.sort((a, b) => a.createdAt - b.createdAt);
+  return out;
+}
+
+app.get("/api/export.json", async (req, res) => { if (!checkToken(req, res)) return; res.json(await loadAllSessions()); });
+
+function csvCell(v) { if (v == null) return ""; return '"' + String(v).replace(/"/g, '""') + '"'; }
+
+function summaryRow(r) {
+  const plan = (r.plan && r.plan.length) ? r.plan : (r.rounds || []);
+  const pE = plan.filter((p) => p.type === "easy").length;
+  const pH = plan.filter((p) => p.type === "hard").length;
+  const subs = r.submissions || [];
+  const cE = subs.filter((s) => s.type === "easy").length;
+  const cH = subs.filter((s) => s.type === "hard").length;
+  const easyPay = CONFIG.payment.easyCorrect, hardPay = easyPay * CONFIG.payment.hardMultiplier;
+  const ans = (r.survey && r.survey.answers) || {};
+  return {
+    sessionId: r.sessionId, pid: r.pid, condition: r.condition, assignedVia: r.assignedVia,
+    consent: r.consent ? r.consent.agreed : "",
+    comprehensionAttempts: r.comprehension ? r.comprehension.attempts : "",
+    comprehensionPassed: r.comprehension ? r.comprehension.passed : "",
+    createdAt: new Date(r.createdAt).toISOString(),
+    plannedN: plan.length, plannedEasy: pE, plannedHard: pH,
+    countFirstChoice: (r.countHistory && r.countHistory.length) ? r.countHistory[0].n : "",
+    countChanges: (r.countHistory && r.countHistory.length) ? r.countHistory.length - 1 : "",
+    plannedHardShare: plan.length ? +(pH / plan.length).toFixed(3) : "",
+    plannedSequence: plan.map((p) => (p.type === "hard" ? "B" : "A")).join("-"),
+    maxPotentialPay: pE * easyPay + pH * hardPay,
+    predictedPoints: r.prediction ? r.prediction.predictedPoints : "",
+    predictedShareOfMax: (r.prediction && r.prediction.maxPoints) ? +(r.prediction.predictedPoints / r.prediction.maxPoints).toFixed(3) : "",
+    workStartedAt: r.workStartedAt ? new Date(r.workStartedAt).toISOString() : "",
+    completedN: subs.length, completedEasy: cE, completedHard: cH,
+    firstTaskType: plan.length ? plan[0].type : "",
+    aiExchanges: r.events.filter((e) => e.type === "ai_exchange").length,
+    startedAt: r.startedAt ? new Date(r.startedAt).toISOString() : "",
+    finishedAt: r.finishedAt ? new Date(r.finishedAt).toISOString() : "",
+    sessionDurationMs: r.startedAt && r.finishedAt ? r.finishedAt - r.startedAt : "",
+    ...Object.fromEntries(((CONFIG.presurvey && CONFIG.presurvey.questions) || []).filter((q) => q.type !== "text")
+      .map((q) => ["pre_" + q.id, (r.presurvey && r.presurvey.answers && r.presurvey.answers[q.id] != null) ? r.presurvey.answers[q.id] : ""])),
+    ...Object.fromEntries(((CONFIG.survey && CONFIG.survey.questions) || []).filter((q) => q.type !== "text")
+      .map((q) => ["post_" + q.id, ans[q.id] ?? ""])),
+    completionCode: r.completionCode || ""
+  };
+}
+
+app.get("/api/export.csv", async (req, res) => {
+  if (!checkToken(req, res)) return;
+  const rows = (await loadAllSessions()).map(summaryRow);
+  const header = rows.length ? Object.keys(rows[0]) : Object.keys(summaryRow({ events: [], plan: [], submissions: [], comprehension: {}, createdAt: Date.now() }));
+  const lines = [header.join(",")];
+  for (const r of rows) lines.push(header.map((h) => csvCell(r[h])).join(","));
+  res.setHeader("content-type", "text/csv");
+  res.setHeader("content-disposition", 'attachment; filename="equity_study_summary.csv"');
+  res.send(lines.join("\n"));
+});
+
+const chosenOf = (r) => ((r.plan && r.plan.length) ? r.plan : (r.rounds || []));
+app.get("/api/stats", async (req, res) => {
+  if (!checkToken(req, res)) return;
+  const rows = await loadAllSessions();
+  const planned = rows.filter((r) => chosenOf(r).length);
+  const by = (cond) => {
+    const g = planned.filter((r) => r.condition === cond);
+    const hardShares = g.map((r) => chosenOf(r).filter((p) => p.type === "hard").length / chosenOf(r).length);
+    const counts = g.map((r) => chosenOf(r).length);
+    const avg = (a) => (a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(2) : null);
+    return {
+      n: g.length,
+      avgTasksPlanned: avg(counts),
+      avgHardShare: avg(hardShares),
+      totalEasyPlanned: g.reduce((n, r) => n + chosenOf(r).filter((p) => p.type === "easy").length, 0),
+      totalHardPlanned: g.reduce((n, r) => n + chosenOf(r).filter((p) => p.type === "hard").length, 0)
+    };
+  };
+  res.json({ totalSessions: rows.length, planned: planned.length, ai: by("ai"), noai: by("noai") });
+});
+
+// serve static app
+app.use(express.static(path.join(__dirname, "public")));
+
+app.listen(PORT, () => {
+  console.log(`\nEquity study running:  http://localhost:${PORT}`);
+  console.log(`Admin dashboard:       http://localhost:${PORT}/admin.html  (token: ADMIN_TOKEN in .env)`);
+  console.log(`AI condition ready:    ${ANTHROPIC_API_KEY ? "yes (key set), model=" + ANTHROPIC_MODEL : "NO — set ANTHROPIC_API_KEY in .env"}`);
+  if (FORCE_CONDITION) console.log(`FORCE_CONDITION active: every participant -> "${FORCE_CONDITION}"`);
+  console.log("");
+});

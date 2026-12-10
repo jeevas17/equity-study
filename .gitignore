@@ -1,0 +1,10 @@
+node_modules/
+.env
+data/*.json
+!data/.gitkeep
+*.log
+.DS_Store
+
+# answer key: real tickers behind the anonymized stimuli (keep private)
+stimuli_key.csv
+_to_delete/

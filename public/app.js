@@ -1,0 +1,528 @@
+/* Equity Research Task-Choice Study — participant client (queue version) */
+(function () {
+  "use strict";
+
+  var S = {
+    sessionId: null, condition: null, config: null, pool: null,
+    queue: [],            // [{type, stimulusId}] (executed list; grows per round in rounds mode)
+    taskIndex: -1,
+    roundIndex: 0,
+    drafts: {},           // index -> {decision, rationale}
+    submittedIdx: {},     // index -> true
+    aiHistory: [], aiBusy: false,
+    endTime: null, timerId: null, finished: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  var SCREENS = ["screen-loading","screen-consent","screen-presurvey","screen-instructions","screen-examples","screen-comprehension","screen-planner","screen-predict","screen-workspace","screen-survey","screen-done","screen-message"];
+  function show(id) {
+    SCREENS.forEach(function (s) {
+      var el = $(s);
+      if (s === "screen-workspace") el.classList.toggle("show", s === id);
+      else el.classList.toggle("hidden", s !== id);
+    });
+  }
+  function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._to); t._to = setTimeout(function(){ t.classList.remove("show"); }, 2400); }
+  function post(url, body) { return fetch(url, { method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify(body), keepalive:true }); }
+  function logEvent(type, payload) { if (S.sessionId) { try { post("/api/event", { sessionId:S.sessionId, type:type, payload:payload||null }); } catch(e){} } }
+  function money(n) { var pm = S.config.payment; return pm.unit ? (n + " " + pm.unit) : ((pm.currency || "$") + n); }
+  function pay(type) { var p = S.config.payment; return type === "hard" ? p.easyCorrect * p.hardMultiplier : p.easyCorrect; }
+
+  function getPid() { var q = new URLSearchParams(location.search); return q.get("PROLIFIC_PID") || q.get("pid") || q.get("id") || null; }
+
+  async function init() {
+    show("screen-loading");
+    try {
+      var r = await post("/api/session", { pid: getPid(), demo: new URLSearchParams(location.search).get("demo") || null });
+      if (!r.ok) throw new Error("session");
+      var d = await r.json();
+      S.sessionId = d.sessionId; S.condition = d.condition; S.config = d.config; S.pool = d.pool; S.examples = d.examples;
+      renderConsent(); show("screen-consent");
+    } catch (e) { msg("Something went wrong", "We could not start the study session. Please refresh the page or contact the researcher."); }
+  }
+  function msg(t, b) { $("msg-title").textContent = t; $("msg-body").textContent = b; show("screen-message"); }
+
+  /* ---------- consent ---------- */
+  function renderConsent() {
+    var c = S.config.consent;
+    $("consent-title").textContent = c.title;
+    $("consent-body").innerHTML = c.body.map(function(p){ return "<p>"+p+"</p>"; }).join("");
+    $("btn-agree").textContent = c.agreeLabel; $("btn-decline").textContent = c.declineLabel;
+    $("btn-agree").onclick = function(){ post("/api/consent", {sessionId:S.sessionId, agreed:true}); if (S.config.presurvey && S.config.presurvey.questions && S.config.presurvey.questions.length) { renderPresurvey(); show("screen-presurvey"); } else { renderInstructions(); show("screen-instructions"); } };
+    $("btn-decline").onclick = function(){ post("/api/consent", {sessionId:S.sessionId, agreed:false}); msg("Thank you","You have chosen not to participate. You may close this window."); };
+  }
+
+  /* ---------- instructions ---------- */
+  function renderInstructions() {
+    var i = S.config.instructions;
+    $("instr-title").textContent = i.title;
+    $("instr-body").innerHTML = i.body.map(function(p){ return "<p>"+p+"</p>"; }).join("");
+    $("btn-begin").textContent = i.beginLabel;
+    $("btn-begin").onclick = function(){
+      if (S.examples && (S.examples.easy || S.examples.hard)) { renderExamples(); show("screen-examples"); }
+      else { renderComprehension(); show("screen-comprehension"); }
+    };
+  }
+
+  /* ---------- examples preview ---------- */
+  function renderExamples() {
+    var ex = S.config.examples || {}, X = S.examples || {};
+    $("examples-title").textContent = ex.title || "Examples";
+    $("examples-intro").textContent = ex.intro || "";
+    $("btn-examples").textContent = ex.continueLabel || "Continue →";
+    var html = "";
+    if (X.easy) {
+      html += '<div class="ex-block"><div class="ex-head easy">' + esc(ex.taskAHeading || "Example — Task A") + '</div>' +
+        '<p class="ex-note">' + (ex.taskANote || "") + '</p>' + stockCard(X.easy, {}) +
+        '<div class="response preview-disabled"><div class="reco-buttons">' +
+          '<button type="button" class="reco buy" disabled>BUY</button>' +
+          '<button type="button" class="reco sell" disabled>SELL</button></div>' +
+          '<label class="fld">Rationale for your recommendation</label>' +
+          '<textarea disabled placeholder="You would type your reasoning here."></textarea></div></div>';
+    }
+    if (X.hard) {
+      var cards = X.hard.companies.map(function (c) { return stockCard(c, {}); }).join("");
+      html += '<div class="ex-block"><div class="ex-head hard">' + esc(ex.taskBHeading || "Example — Task B") + '</div>' +
+        '<p class="ex-note">' + (ex.taskBNote || "") + '</p><div class="hard-grid">' + cards + '</div>' +
+        '<div class="response preview-disabled"><label class="fld">Your chosen company</label>' +
+        '<select class="pickone" disabled><option>You would choose one company here</option></select>' +
+        '<label class="fld">Rationale for your choice</label>' +
+        '<textarea disabled placeholder="You would type your reasoning here."></textarea></div></div>';
+    }
+    $("examples-content").innerHTML = html;
+    $("btn-examples").onclick = function () { logEvent("examples_viewed"); renderComprehension(); show("screen-comprehension"); };
+  }
+
+  /* ---------- comprehension ---------- */
+  function renderComprehension() {
+    var c = S.config.comprehension;
+    $("comp-title").textContent = c.title; $("comp-intro").textContent = c.intro;
+    $("btn-comp").textContent = c.submitLabel; $("comp-error").classList.add("hidden");
+    $("comp-questions").innerHTML = c.questions.map(function(q, qi){
+      return '<div class="comp-q"><div class="q">'+(qi+1)+". "+esc(q.q)+'</div>' +
+        q.options.map(function(opt, oi){
+          return '<label><input type="radio" name="cq'+qi+'" value="'+oi+'"> <span>'+esc(opt)+'</span></label>';
+        }).join("") + '</div>';
+    }).join("");
+    $("btn-comp").onclick = submitComprehension;
+  }
+  function submitComprehension() {
+    var c = S.config.comprehension, correct = 0, answered = 0;
+    c.questions.forEach(function(q, qi){
+      var sel = document.querySelector('input[name="cq'+qi+'"]:checked');
+      if (sel) { answered++; if (parseInt(sel.value,10) === q.answer) correct++; }
+    });
+    if (answered < c.questions.length) { toast("Please answer every question."); return; }
+    var passed = correct === c.questions.length;
+    post("/api/comprehension", { sessionId:S.sessionId, correctCount:correct, total:c.questions.length, passed:passed });
+    if (passed) { startAfterComprehension(); }
+    else { var e = $("comp-error"); e.textContent = c.retryLabel; e.classList.remove("hidden"); }
+  }
+
+  /* ---------- planner ---------- */
+  function nextStimulus(type, occurrence) {
+    var arr = S.pool[type]; return arr[occurrence % arr.length].id;
+  }
+  function reassignStimuli() {
+    var cE = 0, cH = 0;
+    S.queue.forEach(function(it){
+      if (it.type === "easy") { it.stimulusId = nextStimulus("easy", cE++); }
+      else if (it.type === "hard") { it.stimulusId = nextStimulus("hard", cH++); }
+      else { it.stimulusId = null; }
+    });
+  }
+  function maxPlan() { return S.config.maxTasks || 6; }
+  function renderPlanner() {
+    var p = S.config.planner;
+    S.countHistory = S.countHistory || [];
+    $("count-title").textContent = p.countTitle; $("count-help").innerHTML = p.countHelp;
+    $("count-note").textContent = p.countNote || "";
+    var html = ""; for (var n = 1; n <= maxPlan(); n++) html += '<button type="button" data-n="'+n+'">'+n+'</button>';
+    $("count-buttons").innerHTML = html;
+    $("count-buttons").querySelectorAll("[data-n]").forEach(function(b){ b.onclick = function(){ chooseCount(+b.getAttribute("data-n")); }; });
+    $("plan-title").textContent = p.title;
+    $("btn-start").textContent = p.startLabel; $("btn-start").onclick = startSession;
+    $("btn-change-count").textContent = p.changeCountLabel;
+    $("btn-change-count").onclick = function(){
+      logEvent("count_change_clicked", { from: S.queue.length });
+      $("plan-step-queue").classList.add("hidden"); $("plan-step-count").classList.remove("hidden");
+    };
+    $("plan-step-count").classList.remove("hidden"); $("plan-step-queue").classList.add("hidden");
+  }
+  function chooseCount(n) {
+    S.countHistory.push({ n: n, t: Date.now() });
+    logEvent("count_chosen", { n: n, attempt: S.countHistory.length });
+    // keep earlier slot choices where possible
+    var prev = S.queue || []; S.queue = [];
+    for (var i = 0; i < n; i++) S.queue.push({ type: prev[i] ? prev[i].type : null, stimulusId: null });
+    var p = S.config.planner;
+    $("plan-help").innerHTML = p.help.replace("{n}", n);
+    $("plan-step-count").classList.add("hidden"); $("plan-step-queue").classList.remove("hidden");
+    drawQueue();
+  }
+  function drawQueue() {
+    var p = S.config.planner, host = $("queue");
+    reassignStimuli();
+    host.innerHTML = S.queue.map(function(it, i){
+      var ta = S.config.tasks.easy, tb = S.config.tasks.hard;
+      var name = it.type ? esc(S.config.tasks[it.type].shortLabel) : esc(p.slotUnsetLabel);
+      var desc = it.type === "hard" ? "Choose 1 of 3 companies" : (it.type === "easy" ? "Single stock — BUY / SELL" : esc(p.slotPrompt));
+      return '<div class="qitem '+(it.type||"unset")+'">' +
+        '<span class="num">'+(i+1)+'</span>' +
+        '<div><div class="qname">'+name+'</div><div class="qtype">'+desc+'</div></div>' +
+        '<span class="slot-toggle">' +
+          '<button type="button" class="easy '+(it.type==="easy"?"on":"")+'" data-set="'+i+'" data-type="easy">'+esc(ta.shortLabel)+' · '+money(pay("easy"))+'</button>' +
+          '<button type="button" class="hard '+(it.type==="hard"?"on":"")+'" data-set="'+i+'" data-type="hard">'+esc(tb.shortLabel)+' · '+money(pay("hard"))+'</button>' +
+        '</span></div>';
+    }).join("");
+    var unset = S.queue.filter(function(it){ return !it.type; }).length;
+    $("queue-empty").textContent = unset ? p.unsetHint.replace("{k}", unset) : "";
+    var total = S.queue.reduce(function(n, it){ return n + (it.type ? pay(it.type) : 0); }, 0);
+    var pv = S.config.payment.pointValue, bonusTxt = (pv && p.potentialBonusLabel) ? ' ' + esc(p.potentialBonusLabel.replace('{usd}', (total*pv).toFixed(2))) : '';
+    $("potential").innerHTML = (S.queue.length && !unset) ? (esc(p.potentialLabel) + ' <b>' + money(total) + '</b>' + bonusTxt) : "";
+    $("btn-start").disabled = !S.queue.length || unset > 0;
+    host.querySelectorAll("[data-set]").forEach(function(b){ b.onclick = function(){
+      var i = +b.getAttribute("data-set"), ty = b.getAttribute("data-type");
+      S.queue[i].type = ty; drawQueue(); logEvent("plan_edit", { action: "set_slot", index: i, type: ty, n: S.queue.length });
+    }; });
+  }
+  async function startSession() {
+    if (!S.queue.length || S.queue.some(function(it){ return !it.type; })) return;
+    if (!confirm(S.config.planner.startConfirm)) return;
+    reassignStimuli();
+    await post("/api/plan", { sessionId:S.sessionId, plannedCount: S.queue.length, countHistory: S.countHistory || [],
+      plan: S.queue.map(function(it){ return {type:it.type, stimulusId:it.stimulusId}; }) });
+    if (S.config.prediction) { renderPrediction(); show("screen-predict"); return; }
+    beginWork();
+  }
+  function renderPrediction() {
+    var pr = S.config.prediction;
+    var maxPts = S.queue.reduce(function(n, it){ return n + pay(it.type); }, 0);
+    var nA = S.queue.filter(function(it){ return it.type === "easy"; }).length, nB = S.queue.length - nA;
+    function fill(t){ return t.replace("{n}", S.queue.length).replace("{a}", nA).replace("{b}", nB).replace("{max}", maxPts); }
+    $("predict-title").textContent = pr.title;
+    $("predict-intro").innerHTML = fill(pr.intro);
+    $("predict-plan").innerHTML = S.queue.map(function(it, i){
+      return '<div class="qitem '+it.type+'"><span class="num">'+(i+1)+'</span><div><div class="qname">'+esc(S.config.tasks[it.type].shortLabel)+'</div>' +
+        '<div class="qtype">'+(it.type==="hard"?"Choose 1 of 3 companies":"Single stock — BUY / SELL")+'</div></div><span class="qpay">'+money(pay(it.type))+'</span></div>';
+    }).join("");
+    $("predict-label").innerHTML = fill(pr.label);
+    $("predict-hint").textContent = fill(pr.hint || "");
+    var inp = $("predict-input"); inp.max = maxPts; inp.value = "";
+    $("btn-predict").textContent = pr.submitLabel;
+    $("btn-predict").onclick = async function(){
+      var v = inp.value === "" ? NaN : Number(inp.value);
+      if (isNaN(v) || v < 0 || v > maxPts || Math.floor(v) !== v) { toast(fill(pr.invalidMsg || "Please enter a whole number between 0 and {max}.")); return; }
+      $("btn-predict").disabled = true;
+      await post("/api/prediction", { sessionId:S.sessionId, predictedPoints:v, maxPoints:maxPts });
+      beginWork();
+    };
+  }
+  function beginWork() {
+    // workspace setup
+    $("ws-title").textContent = S.config.studyTitle;
+    if (S.config.hasAI) { $("workarea").classList.add("with-ai"); $("ai-panel").classList.remove("hidden"); setupAI(); }
+    show("screen-workspace");
+    S.endTime = Date.now() + S.config.durationSeconds * 1000;
+    tick(); S.timerId = setInterval(tick, 250);
+    loadTask(0);
+  }
+
+  /* ---------- flow branch after comprehension ---------- */
+  function maxRounds() { return S.config.maxRounds || S.config.maxTasks || 6; }
+  function startAfterComprehension() {
+    if (S.config.choiceMode === "queue") { renderPlanner(); show("screen-planner"); }
+    else startRounds();
+  }
+
+  /* ---------- rounds mode ---------- */
+  async function startRounds() {
+    await post("/api/session_start", { sessionId: S.sessionId });
+    $("ws-title").textContent = S.config.studyTitle;
+    if (S.config.hasAI) setupAI();
+    show("screen-workspace");
+    S.endTime = Date.now() + S.config.durationSeconds * 1000;
+    tick(); S.timerId = setInterval(tick, 250);
+    S.roundIndex = 0;
+    showChooser();
+  }
+  function usedCount(type) { return S.queue.filter(function (q) { return q.type === type; }).length; }
+  function nextStimulusRounds(type) { var arr = S.pool[type]; return arr[usedCount(type) % arr.length].id; }
+
+  function showChooser() {
+    if (S.roundIndex >= maxRounds()) { goToSurvey(); return; }
+    $("workarea").classList.remove("with-ai");
+    $("ai-panel").classList.add("hidden");
+    var banner = $("task-banner"); banner.className = "task-banner"; banner.innerHTML = ""; banner.style.display = "none";
+    var ch = S.config.chooser, cur = S.config.payment.currency || "$";
+    $("ws-progress").textContent = (ch.roundLabel || "Round {n} of up to {max}").replace("{n}", S.roundIndex + 1).replace("{max}", maxRounds());
+    var finishBtn = S.roundIndex >= 1 ? '<button class="btn secondary finish-btn" data-finish>' + esc(ch.finishLabel) + '</button>' : "";
+    $("task-content").innerHTML =
+      '<div class="chooser"><h2>' + esc(ch.title) + '</h2><p class="chooser-help">' + ch.help + '</p>' +
+      '<div class="choice-cards">' +
+        '<button class="choice-card easy" data-choose="easy"><div class="cc-name">' + esc(S.config.tasks.easy.shortLabel) + '</div><div class="cc-desc">' + esc(ch.taskADesc) + '</div><div class="cc-pay">' + money(pay("easy")) + ' <span>' + esc(ch.ifCorrect) + '</span></div></button>' +
+        '<button class="choice-card hard" data-choose="hard"><div class="cc-name">' + esc(S.config.tasks.hard.shortLabel) + '</div><div class="cc-desc">' + esc(ch.taskBDesc) + '</div><div class="cc-pay">' + money(pay("hard")) + ' <span>' + esc(ch.ifCorrect) + '</span></div></button>' +
+      '</div>' + finishBtn + '</div>';
+    document.querySelectorAll("[data-choose]").forEach(function (b) { b.onclick = function () { chooseTask(b.getAttribute("data-choose")); }; });
+    var fb = document.querySelector("[data-finish]"); if (fb) fb.onclick = finishEarly;
+    logEvent("chooser_shown", { round: S.roundIndex });
+    var main = document.querySelector(".main"); if (main) main.scrollTop = 0;
+  }
+  function chooseTask(type) {
+    if (S.finished) return;
+    var sid = nextStimulusRounds(type);
+    S.queue[S.roundIndex] = { type: type, stimulusId: sid };
+    post("/api/round_choice", { sessionId: S.sessionId, index: S.roundIndex, type: type, stimulusId: sid });
+    $("task-banner").style.display = "";
+    loadTask(S.roundIndex);
+  }
+  function finishEarly() {
+    if (!confirm(S.config.chooser.finishConfirm)) return;
+    logEvent("finish_early", { afterRounds: S.roundIndex });
+    goToSurvey();
+  }
+  function afterTaskSubmitted(i) {
+    if (S.config.choiceMode === "queue") {
+      if (i < S.queue.length - 1) loadTask(i + 1); else goToSurvey();
+    } else {
+      S.roundIndex = i + 1;
+      if (S.roundIndex >= maxRounds()) goToSurvey(); else showChooser();
+    }
+  }
+
+  /* ---------- timer ---------- */
+  function tick() {
+    var remain = Math.max(0, Math.round((S.endTime - Date.now())/1000));
+    var m = Math.floor(remain/60), s = remain%60, el = $("timer");
+    el.textContent = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    el.classList.toggle("warn", remain <= S.config.warnAtSeconds && remain > 60);
+    el.classList.toggle("crit", remain <= 60);
+    if (remain <= 0 && !S.finished) { clearInterval(S.timerId); onTimeout(); }
+  }
+  function onTimeout() {
+    logEvent("timeout", { taskIndex:S.taskIndex });
+    // auto-submit whatever is in the current task, then go to survey
+    if (S.taskIndex >= 0 && !S.submittedIdx[S.taskIndex]) {
+      var it = S.queue[S.taskIndex], d = S.drafts[S.taskIndex] || {decision:null, rationale:""};
+      post("/api/task_submit", { sessionId:S.sessionId, index:S.taskIndex, type:it.type, stimulusId:it.stimulusId, decision:d.decision, rationale:d.rationale||"", auto:true });
+      S.submittedIdx[S.taskIndex] = true;
+    }
+    toast("Time is up.");
+    goToSurvey();
+  }
+
+  /* ---------- task execution ---------- */
+  function stimFor(it) {
+    if (it.type === "easy") return S.pool.easy.find(function(x){ return x.id === it.stimulusId; });
+    return S.pool.hard.find(function(x){ return x.id === it.stimulusId; });
+  }
+  function loadTask(i) {
+    if (i >= S.queue.length) { goToSurvey(); return; }
+    S.taskIndex = i;
+    if (!S.drafts[i]) S.drafts[i] = { decision:null, rationale:"" };
+    var it = S.queue[i], t = S.config.tasks[it.type];
+    if (S.config.choiceMode === "queue") $("ws-progress").textContent = "Task " + (i + 1) + " of " + S.queue.length;
+    else $("ws-progress").textContent = "Round " + (i + 1) + " of up to " + maxRounds();
+    var banner = $("task-banner");
+    banner.style.display = "";
+    banner.className = "task-banner " + it.type;
+    var pen = S.config.payment.wrongPenalty; banner.innerHTML = '<span>'+esc(t.label)+'</span><span class="pay">+'+money(pay(it.type))+' if correct'+(pen ? ' · −'+pen+' if wrong' : '')+'</span>';
+    if (it.type === "easy") $("task-content").innerHTML = renderEasy(it);
+    else $("task-content").innerHTML = renderHard(it);
+    wireResponse(i, it);
+    if (S.config.hasAI) { $("workarea").classList.add("with-ai"); $("ai-panel").classList.remove("hidden"); resetAIForTask(it); }
+    document.querySelector(".main").scrollTop = 0;
+    logEvent("task_started", { index:i, type:it.type, stimulusId:it.stimulusId });
+  }
+
+  function sparkline(history) {
+    var vals = history.map(function(h){return h.close;});
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    var w=260,h=46,pad=3, span=(max-min)||1;
+    var pts = vals.map(function(v,i){ var x=pad+(i/(vals.length-1))*(w-2*pad); var y=pad+(1-(v-min)/span)*(h-2*pad); return x.toFixed(1)+","+y.toFixed(1); }).join(" ");
+    var up = vals[vals.length-1] >= vals[0], color = up ? "#12805c" : "#c23a3a";
+    return '<svg class="spark" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+pts+'"/></svg>';
+  }
+  function metricsHtml(m) { return '<div class="metrics">'+Object.keys(m).map(function(k){ return '<div class="m"><span class="k">'+esc(k)+'</span><span class="v">'+esc(m[k])+'</span></div>'; }).join("")+'</div>'; }
+  function stockCard(c, opts) {
+    opts = opts || {};
+    var head = '<div class="head"><div><div class="tkr">'+esc(c.ticker)+'<span>'+esc(c.name)+'</span></div><div class="sector">'+esc(c.sector)+'</div></div>' +
+      '<div class="price">$'+esc(c.price)+'<small>as of '+esc(c.asOf)+'</small></div></div>';
+    var body = '<div class="desc">'+esc(c.description)+'</div>'+metricsHtml(c.metrics)+sparkline(c.priceHistory) +
+      (c.headlines&&c.headlines.length ? '<ul class="headlines">'+c.headlines.map(function(h){return "<li>"+esc(h)+"</li>";}).join("")+'</ul>' : "");
+    var pick = "", picked = opts.picked === c.ticker;
+    if (opts.selectable) pick = '<div class="pick-row"><input type="radio" name="pick" '+(picked?"checked":"")+'/> Choose '+esc(c.ticker)+' to invest in</div>';
+    var cls = "stock"+(opts.selectable?" selectable":"")+(picked?" picked":"");
+    return '<div class="'+cls+'" data-ticker="'+esc(c.ticker)+'">'+head+body+pick+'</div>';
+  }
+  function renderEasy(it) {
+    var t = S.config.tasks.easy, c = stimFor(it), d = S.drafts[S.taskIndex];
+    return '<div class="section-title">Company data</div>'+stockCard(c,{}) +
+      '<div class="response"><h3>'+esc(t.decisionLabel)+'</h3><div class="prompt">'+esc(t.prompt)+'</div>' +
+      '<div class="reco-buttons">' +
+        '<button type="button" class="reco buy '+(d.decision==="BUY"?"active":"")+'" data-reco="BUY">BUY</button>' +
+        '<button type="button" class="reco sell '+(d.decision==="SELL"?"active":"")+'" data-reco="SELL">SELL</button>' +
+      '</div>' +
+      '<label class="fld">'+esc(t.rationaleLabel)+'</label>' +
+      '<textarea id="rationale" placeholder="'+esc(t.rationalePlaceholder)+'">'+esc(d.rationale)+'</textarea>' +
+      '<div class="counter"><span id="charcount">0</span> characters</div>'+submitRow()+'</div>';
+  }
+  function renderHard(it) {
+    var t = S.config.tasks.hard, set = stimFor(it), d = S.drafts[S.taskIndex];
+    var cards = set.companies.map(function(c){ return stockCard(c, {selectable:true, picked:d.decision}); }).join("");
+    return '<div class="section-title">Three companies — choose one</div><div class="hard-grid">'+cards+'</div>' +
+      '<div class="response"><h3>'+esc(t.decisionLabel)+'</h3><div class="prompt">'+esc(t.prompt)+'</div>' +
+      '<label class="fld">'+esc(t.rationaleLabel)+'</label>' +
+      '<textarea id="rationale" placeholder="'+esc(t.rationalePlaceholder)+'">'+esc(d.rationale)+'</textarea>' +
+      '<div class="counter"><span id="charcount">0</span> characters</div>'+submitRow()+'</div>';
+  }
+  function submitRow() {
+    var label;
+    if (S.config.choiceMode === "queue") label = (S.taskIndex === S.queue.length - 1) ? "Submit & finish" : "Submit & next task →";
+    else label = (S.roundIndex >= maxRounds() - 1) ? "Submit (final round) →" : "Submit & choose next task →";
+    return '<div class="submit-row"><button type="button" id="btn-submit" class="btn big">' + label + '</button>' +
+      '<span class="note">You cannot return to this task after submitting.</span></div>';
+  }
+
+  var editTimer = null;
+  function wireResponse(i, it) {
+    var d = S.drafts[i], ta = $("rationale"), cc = $("charcount");
+    if (ta) {
+      if (cc) cc.textContent = ta.value.length;
+      ta.oninput = function(){ d.rationale = ta.value; if(cc) cc.textContent = ta.value.length; clearTimeout(editTimer); editTimer = setTimeout(function(){ logEvent("field_edit",{index:i,length:ta.value.length}); },1500); };
+    }
+    if (it.type === "easy") {
+      document.querySelectorAll(".reco").forEach(function(b){ b.onclick = function(){ d.decision = b.getAttribute("data-reco"); document.querySelectorAll(".reco").forEach(function(x){x.classList.remove("active");}); b.classList.add("active"); logEvent("decision_set",{index:i,type:"easy",decision:d.decision}); }; });
+    } else {
+      document.querySelectorAll(".stock.selectable").forEach(function(card){ card.onclick = function(){ var tk=card.getAttribute("data-ticker"); d.decision=tk; document.querySelectorAll(".stock.selectable").forEach(function(x){x.classList.remove("picked");}); card.classList.add("picked"); var r=card.querySelector("input[type=radio]"); if(r) r.checked=true; logEvent("decision_set",{index:i,type:"hard",decision:tk}); }; });
+    }
+    var sb = $("btn-submit"); if (sb) sb.onclick = function(){ trySubmitTask(i, it); };
+  }
+  function trySubmitTask(i, it) {
+    if (S.submittedIdx[i]) return;
+    var d = S.drafts[i];
+    if (!d.decision) { toast(it.type==="easy" ? "Please choose BUY or SELL." : "Please choose one company."); return; }
+    if (!d.rationale.trim()) { toast("Please write a rationale before submitting."); return; }
+    S.submittedIdx[i] = true;
+    post("/api/task_submit", { sessionId:S.sessionId, index:i, type:it.type, stimulusId:it.stimulusId, decision:d.decision, rationale:d.rationale, auto:false });
+    afterTaskSubmitted(i);
+  }
+
+  /* ---------- AI panel ---------- */
+  function setupAI() {
+    $("ai-title").textContent = S.config.assistant.panelTitle;
+    var ta = $("ai-text"); ta.placeholder = S.config.assistant.inputPlaceholder;
+    ta.addEventListener("keydown", function(e){ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); sendAI(); } });
+    ta.addEventListener("input", function(){ ta.style.height="auto"; ta.style.height=Math.min(140, ta.scrollHeight)+"px"; });
+    $("ai-send").onclick = sendAI;
+  }
+  function resetAIForTask(it) {
+    S.aiHistory = [];
+    $("ai-log").innerHTML = "";
+    var c = stimFor(it);
+    var what = it.type === "hard" ? ("the three companies (" + c.companies.map(function(x){return x.ticker;}).join(", ") + ")") : (c.ticker + " (" + c.name + ")");
+    addHint("New task. The assistant can discuss " + what + ". Every message is recorded.");
+  }
+  function addHint(text){ var d=document.createElement("div"); d.className="msg system-hint"; d.textContent=text; $("ai-log").appendChild(d); }
+  function addMsg(role, text){ var d=document.createElement("div"); d.className="msg "+role; d.textContent=text; $("ai-log").appendChild(d); $("ai-log").scrollTop=$("ai-log").scrollHeight; return d; }
+  async function sendAI() {
+    if (S.aiBusy || S.finished) return;
+    var ta = $("ai-text"), text = ta.value.trim(); if (!text) return;
+    ta.value=""; ta.style.height="auto";
+    addMsg("user", text); S.aiHistory.push({role:"user", content:text});
+    logEvent("ai_message_sent", { index:S.taskIndex, length:text.length });
+    S.aiBusy = true; $("ai-send").disabled = true;
+    var typing = addMsg("assistant typing", "thinking…");
+    var it = S.queue[S.taskIndex];
+    try {
+      var r = await post("/api/chat", { sessionId:S.sessionId, messages:S.aiHistory, taskType:it.type, stimulusId:it.stimulusId });
+      var data = await r.json(); typing.remove();
+      if (!r.ok) addHint(data.error || "The assistant is unavailable right now.");
+      else { addMsg("assistant", data.text || "(no response)"); S.aiHistory.push({role:"assistant", content:data.text||""}); }
+    } catch(e){ typing.remove(); addHint("Network error contacting the assistant."); }
+    finally { S.aiBusy=false; $("ai-send").disabled=false; $("ai-text").focus(); }
+  }
+
+  /* ---------- survey + finish ---------- */
+  function goToSurvey() {
+    if (S.finished) return;
+    clearInterval(S.timerId);
+    renderSurvey(); show("screen-survey");
+  }
+  /* generic question rendering: scale | text | number | choice */
+  function questionsHtml(qs) {
+    return qs.map(function(q){
+      var lab = '<div class="label">'+esc(q.label)+(q.required?'<span class="req">*</span>':'')+'</div>';
+      if (q.type === "scale") {
+        var opts = "";
+        for (var v=q.min; v<=q.max; v++) opts += '<span class="opt"><input type="radio" id="'+q.id+"_"+v+'" name="'+q.id+'" value="'+v+'"><label for="'+q.id+"_"+v+'">'+v+'</label></span>';
+        return '<div class="sq">'+lab+'<div class="scale">'+opts+'</div>' +
+          '<div class="scale-ends"><span>'+esc(q.minLabel||"")+'</span><span>'+esc(q.maxLabel||"")+'</span></div></div>';
+      }
+      if (q.type === "choice") {
+        return '<div class="sq">'+lab+'<div class="choice-list">'+q.options.map(function(o,oi){
+          return '<label><input type="radio" name="'+q.id+'" value="'+esc(o)+'">'+esc(o)+'</label>'; }).join("")+'</div></div>';
+      }
+      if (q.type === "number") {
+        return '<div class="sq">'+lab+'<input type="number" data-sid="'+q.id+'" min="'+(q.min!=null?q.min:"")+'" max="'+(q.max!=null?q.max:"")+'" step="1"></div>';
+      }
+      return '<div class="sq">'+lab+'<textarea data-sid="'+q.id+'"></textarea></div>';
+    }).join("");
+  }
+  function collectAnswers(qs) {
+    var answers = {}, missing = [], bad = [];
+    qs.forEach(function(q){
+      var v = null;
+      if (q.type === "scale") { var sel = document.querySelector('input[name="'+q.id+'"]:checked'); if (sel) v = parseInt(sel.value,10); }
+      else if (q.type === "choice") { var c = document.querySelector('input[name="'+q.id+'"]:checked'); if (c) v = c.value; }
+      else if (q.type === "number") { var n = document.querySelector('input[data-sid="'+q.id+'"]'); if (n && n.value !== "") { v = Number(n.value); if (isNaN(v) || (q.min!=null && v<q.min) || (q.max!=null && v>q.max)) { bad.push(q); v = null; } } }
+      else { var ta = document.querySelector('textarea[data-sid="'+q.id+'"]'); if (ta && ta.value.trim()) v = ta.value.trim(); }
+      if (v !== null) answers[q.id] = v; else if (q.required) missing.push(q);
+    });
+    return { answers: answers, missing: missing, bad: bad };
+  }
+  function renderPresurvey() {
+    var ps = S.config.presurvey;
+    $("presurvey-title").textContent = ps.title; $("presurvey-intro").textContent = ps.intro || "";
+    $("btn-presurvey").textContent = ps.submitLabel || "Continue →";
+    $("presurvey-questions").innerHTML = questionsHtml(ps.questions);
+    $("btn-presurvey").onclick = async function(){
+      var r = collectAnswers(ps.questions);
+      if (r.bad.length) { toast("Please enter a valid value."); return; }
+      if (r.missing.length) { toast("Please answer every question marked *."); return; }
+      post("/api/presurvey", { sessionId:S.sessionId, answers:r.answers });
+      renderInstructions(); show("screen-instructions");
+    };
+  }
+  function renderSurvey() {
+    var sv = S.config.survey;
+    $("survey-title").textContent = sv.title; $("survey-intro").textContent = sv.intro;
+    $("btn-survey").textContent = sv.submitLabel;
+    $("survey-questions").innerHTML = questionsHtml(sv.questions);
+    $("btn-survey").onclick = submitSurvey;
+  }
+  async function submitSurvey() {
+    var sv = S.config.survey, r = collectAnswers(sv.questions);
+    if (r.bad.length) { toast("Please enter a valid value (e.g. your age in years)."); return; }
+    if (r.missing.length) { toast("Please answer every question marked *."); return; }
+    await post("/api/survey", { sessionId:S.sessionId, answers:r.answers });
+    finishUp();
+  }
+  async function finishUp() {
+    S.finished = true;
+    try { var r = await post("/api/finish", { sessionId:S.sessionId, reason:"complete" }); var d = await r.json(); renderDone(d.completionCode); }
+    catch(e){ renderDone(null); }
+  }
+  function renderDone(code) {
+    var c = S.config.completion;
+    $("done-title").textContent = c.title;
+    $("done-body").innerHTML = c.body.map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("");
+    if (c.showCompletionCode && code) $("done-code").textContent = "Completion code: " + code;
+    show("screen-done");
+  }
+
+  window.addEventListener("beforeunload", function(){ if (S.sessionId && !S.finished && S.taskIndex >= 0) logEvent("page_hide", { taskIndex:S.taskIndex }); });
+
+  init();
+})();
