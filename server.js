@@ -37,7 +37,7 @@ const ANTHROPIC_MAX_TOKENS = parseInt(process.env.ANTHROPIC_MAX_TOKENS || "1024"
 const FORCE_CONDITION = (process.env.FORCE_CONDITION || "").trim(); // "", "ai", or "noai"
 // DEMO ONLY: when ALLOW_DEMO_CONDITION=1, a link with ?demo=ai or ?demo=noai picks the condition.
 // Leave unset for the real study so participants cannot choose their condition.
-const ALLOW_DEMO_CONDITION = (process.env.ALLOW_DEMO_CONDITION || "").trim() === "1";
+const ALLOW_DEMO_CONDITION = ["1", "true", "yes", "on"].includes((process.env.ALLOW_DEMO_CONDITION || "").trim().toLowerCase());
 
 const DATA_DIR = path.join(__dirname, "data");
 const ASSIGN_FILE = path.join(DATA_DIR, "_assignments.json");
@@ -188,6 +188,8 @@ app.post("/api/session", async (req, res) => {
     res.json({
       sessionId,
       condition: asg.condition,
+      demo: asg.via === "demo",
+      demoRequestedButDisabled: !ALLOW_DEMO_CONDITION && !!(req.body && req.body.demo),
       config: resolvedConfig(asg.condition),
       pool: { easy: poolEasy, hard: poolHard },
       examples: STOCKS.example || null
@@ -581,6 +583,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.listen(PORT, () => {
   console.log(`\nEquity study running:  http://localhost:${PORT}`);
   console.log(`Admin dashboard:       http://localhost:${PORT}/admin.html  (token: ADMIN_TOKEN in .env)`);
+  console.log(`Demo links (?demo=ai / ?demo=noai): ${ALLOW_DEMO_CONDITION ? "ENABLED" : "disabled"}`);
   console.log(`AI condition ready:    ${ANTHROPIC_API_KEY ? "yes (key set), model=" + ANTHROPIC_MODEL : "NO — set ANTHROPIC_API_KEY in .env"}`);
   if (FORCE_CONDITION) console.log(`FORCE_CONDITION active: every participant -> "${FORCE_CONDITION}"`);
   console.log("");

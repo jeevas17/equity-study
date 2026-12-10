@@ -38,6 +38,12 @@
       if (!r.ok) throw new Error("session");
       var d = await r.json();
       S.sessionId = d.sessionId; S.condition = d.condition; S.config = d.config; S.pool = d.pool; S.examples = d.examples;
+      if (d.demo || d.demoRequestedButDisabled) {
+        var tag = document.createElement("div");
+        tag.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:9999;padding:6px 10px;border-radius:8px;font:600 12px Arial,sans-serif;color:#fff;background:" + (d.demo ? "#5a2ea6" : "#b3261e");
+        tag.textContent = d.demo ? ("DEMO · " + (d.condition === "ai" ? "AI version" : "No-AI version")) : "Demo links are switched off on the server (ALLOW_DEMO_CONDITION) · randomly assigned: " + (d.condition === "ai" ? "AI" : "No-AI");
+        document.body.appendChild(tag);
+      }
       renderConsent(); show("screen-consent");
     } catch (e) { msg("Something went wrong", "We could not start the study session. Please refresh the page or contact the researcher."); }
   }
