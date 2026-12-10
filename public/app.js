@@ -82,7 +82,8 @@
           '<textarea disabled placeholder="You would type your reasoning here."></textarea></div></div>';
     }
     if (X.hard) {
-      var cards = X.hard.companies.map(function (c) { return stockCard(c, {}); }).join("");
+      var exRng = chartRangeFor(X.hard.companies.map(function (c) { return c.priceHistory; }));
+      var cards = X.hard.companies.map(function (c) { return stockCard(c, {range: exRng}); }).join("");
       html += '<div class="ex-block"><div class="ex-head hard">' + esc(ex.taskBHeading || "Example — Task B") + '</div>' +
         '<p class="ex-note">' + (ex.taskBNote || "") + '</p><div class="hard-grid">' + cards + '</div>' +
         '<div class="response preview-disabled"><label class="fld">Your chosen company</label>' +
@@ -336,20 +337,51 @@
     logEvent("task_started", { index:i, type:it.type, stimulusId:it.stimulusId });
   }
 
-  function sparkline(history) {
-    var vals = history.map(function(h){return h.close;});
-    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    var w=260,h=46,pad=3, span=(max-min)||1;
-    var pts = vals.map(function(v,i){ var x=pad+(i/(vals.length-1))*(w-2*pad); var y=pad+(1-(v-min)/span)*(h-2*pad); return x.toFixed(1)+","+y.toFixed(1); }).join(" ");
-    var up = vals[vals.length-1] >= vals[0], color = up ? "#12805c" : "#c23a3a";
-    return '<svg class="spark" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+pts+'"/></svg>';
+  /* Price chart: one neutral colour, labelled axes, % change since the first month.
+     In Task B all three companies share the same y-axis range (opts.range). */
+  var MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function pctSeries(history) { var v0 = history[0].close; return history.map(function(h){ return (h.close / v0 - 1) * 100; }); }
+  function niceRange(lo, hi) {
+    lo = Math.min(lo, 0); hi = Math.max(hi, 0);
+    var span = hi - lo || 10, step = span > 120 ? 40 : span > 60 ? 20 : span > 30 ? 10 : 5;
+    return [Math.floor(lo / step) * step, Math.ceil(hi / step) * step, step];
+  }
+  function chartRangeFor(histories) {
+    var lo = Infinity, hi = -Infinity;
+    histories.forEach(function(h){ pctSeries(h).forEach(function(v){ lo = Math.min(lo, v); hi = Math.max(hi, v); }); });
+    return niceRange(lo, hi);
+  }
+  function priceChart(history, range) {
+    if (!history || history.length < 2) return "";
+    var pct = pctSeries(history), r = range || chartRangeFor([history]);
+    var W = 560, H = 190, L = 46, R = 14, T = 12, B = 28, iw = W - L - R, ih = H - T - B;
+    var x = function(i){ return L + (i / (pct.length - 1)) * iw; };
+    var y = function(v){ return T + (1 - (v - r[0]) / (r[1] - r[0])) * ih; };
+    var g = "";
+    for (var v = r[0]; v <= r[1] + 1e-9; v += r[2]) {
+      g += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="'+(v===0?"#9aa3b5":"#e6e9f0")+'" stroke-width="'+(v===0?1.2:1)+'"/>' +
+           '<text x="'+(L-6)+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#6b7385">'+(v>0?"+":"")+v+'%</text>';
+    }
+    history.forEach(function(h, i){
+      var m = parseInt(String(h.date).slice(5,7), 10), lab = MONTHS_SHORT[(m||1)-1] || h.date;
+      g += '<text x="'+x(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10.5" fill="#6b7385">'+lab+'</text>';
+    });
+    var pts = pct.map(function(v,i){ return x(i).toFixed(1)+","+y(v).toFixed(1); }).join(" ");
+    var last = pct.length - 1;
+    g += '<polyline fill="none" stroke="#3b5bdb" stroke-width="2.2" stroke-linejoin="round" points="'+pts+'"/>' +
+         '<circle cx="'+x(last).toFixed(1)+'" cy="'+y(pct[last]).toFixed(1)+'" r="3.5" fill="#3b5bdb"/>';
+    var first = history[0], end = history[last];
+    var y0 = String(first.date).slice(0,4), y1 = String(end.date).slice(0,4);
+    var m0 = MONTHS_SHORT[parseInt(String(first.date).slice(5,7),10)-1], m1 = MONTHS_SHORT[parseInt(String(end.date).slice(5,7),10)-1];
+    var cap = 'Monthly closing price, ' + m0 + ' ' + y0 + ' – ' + m1 + ' ' + y1 + ': <b>$' + first.close.toFixed(2) + '</b> → <b>$' + end.close.toFixed(2) + '</b> (' + (pct[last] >= 0 ? "+" : "") + pct[last].toFixed(1) + '%). Axis shows % change since ' + m0 + ' ' + y0 + '.';
+    return '<div class="pchart"><div class="pchart-cap">'+cap+'</div><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Price history chart">'+g+'</svg></div>';
   }
   function metricsHtml(m) { return '<div class="metrics">'+Object.keys(m).map(function(k){ return '<div class="m"><span class="k">'+esc(k)+'</span><span class="v">'+esc(m[k])+'</span></div>'; }).join("")+'</div>'; }
   function stockCard(c, opts) {
     opts = opts || {};
     var head = '<div class="head"><div><div class="tkr">'+esc(c.ticker)+'<span>'+esc(c.name)+'</span></div><div class="sector">'+esc(c.sector)+'</div></div>' +
       '<div class="price">$'+esc(c.price)+'<small>as of '+esc(c.asOf)+'</small></div></div>';
-    var body = '<div class="desc">'+esc(c.description)+'</div>'+metricsHtml(c.metrics)+sparkline(c.priceHistory) +
+    var body = '<div class="desc">'+esc(c.description)+'</div>'+metricsHtml(c.metrics)+priceChart(c.priceHistory, opts.range) +
       (c.headlines&&c.headlines.length ? '<ul class="headlines">'+c.headlines.map(function(h){return "<li>"+esc(h)+"</li>";}).join("")+'</ul>' : "");
     var pick = "", picked = opts.picked === c.ticker;
     if (opts.selectable) pick = '<div class="pick-row"><input type="radio" name="pick" '+(picked?"checked":"")+'/> Choose '+esc(c.ticker)+' to invest in</div>';
@@ -370,7 +402,8 @@
   }
   function renderHard(it) {
     var t = S.config.tasks.hard, set = stimFor(it), d = S.drafts[S.taskIndex];
-    var cards = set.companies.map(function(c){ return stockCard(c, {selectable:true, picked:d.decision}); }).join("");
+    var rng = chartRangeFor(set.companies.map(function(c){ return c.priceHistory; }));
+    var cards = set.companies.map(function(c){ return stockCard(c, {selectable:true, picked:d.decision, range:rng}); }).join("");
     return '<div class="section-title">Three companies — choose one</div><div class="hard-grid">'+cards+'</div>' +
       '<div class="response"><h3>'+esc(t.decisionLabel)+'</h3><div class="prompt">'+esc(t.prompt)+'</div>' +
       '<label class="fld">'+esc(t.rationaleLabel)+'</label>' +

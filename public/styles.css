@@ -263,3 +263,9 @@ textarea:focus, select:focus { outline: 2px solid rgba(47,91,234,.35); border-co
 .choice-list input { margin-right: 8px; }
 .sq input[type=number] { width: 120px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; }
 .sq .req { color: #c23a3a; margin-left: 3px; }
+
+/* price chart */
+.pchart { margin-top: 14px; }
+.pchart svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.pchart-cap { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.hard-grid .pchart svg { max-width: 100%; }
