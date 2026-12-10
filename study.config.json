@@ -22,15 +22,17 @@
     "bonusRule": "Each point = $0.50. 10% of participants are randomly selected after the 3-month evaluation; selected participants receive $0.50 per point earned.",
     "wrongPenalty": 5,
     "floorAtZero": true,
-    "penaltyRule": "Each task answered incorrectly costs 5 points. A task with no answer submitted (e.g., unfinished when time runs out) earns 0 points and has no penalty. Total points cannot go below 0."
+    "penaltyRule": "Every task in the participant's plan that is answered incorrectly OR not completed before time runs out costs 5 points (a task counts as completed only if the participant submitted it before the timer ended). Total points cannot go below 0.",
+    "uncompletedPenalty": 5,
+    "analystComparison": "Recommendations are also compared with professional analysts' forecasts and consensus estimates (I/B/E/S) for the same stocks; this comparison is for research and does not change payment."
   },
   "consent": {
     "title": "Consent to Participate",
     "body": [
       "You are invited to take part in a research study on how people make investment research decisions.",
       "You will act as an equity research analyst. You will have up to 30 minutes to complete a set of research tasks that you choose and submit written recommendations.",
-      "Your recommendations will be evaluated after the study, based on how the stock(s) actually perform over the 3 months after the data date (relative to the overall market) and on review by finance experts. Your payment depends on the number and accuracy of the tasks you complete, and bonuses are paid once that 3-month period has ended.",
-      "Each task answered correctly earns points (10 for Task A, 20 for Task B); each task answered incorrectly subtracts 5 points. Your total cannot go below 0.",
+      "Your recommendations will be evaluated after the study, based on how the stock(s) actually perform over the 3 months after the data date (relative to the overall market) and on review by finance experts. Your recommendations will also be compared with professional analysts' forecasts and consensus estimates for the same stocks. Your payment depends on the number and accuracy of the tasks you complete, and bonuses are paid once that 3-month period has ended.",
+      "Each task answered correctly earns points (10 for Task A, 20 for Task B). Each task in your plan that is answered incorrectly or not finished in time subtracts 5 points. Your total cannot go below 0.",
       "Each point is worth $0.50. After the 3-month evaluation, 10% of participants will be selected at random to receive their bonus. If you are selected, you receive $0.50 for every point you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
       "Participation is voluntary and you may stop at any time. Your responses are recorded for research purposes and stored without your name attached to the analysis.",
       "By clicking “I agree” you confirm that you are at least 18 years old and consent to take part."
@@ -46,9 +48,9 @@
       "<strong>Task A (single stock):</strong> one company — decide <strong>BUY</strong> or <strong>SELL</strong> for <strong>the next 3 months</strong> with a short rationale. Pays <strong>10 points</strong> if correct.",
       "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in for <strong>the next 3 months</strong> with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
       "You choose Task A or Task B <strong>before you see the company</strong>. Once you choose, the data is revealed and you complete that task. Then the next round begins.",
-      "You are paid <strong>for each task you complete correctly</strong>, so choose the task and pace that let you do your best work. You may <strong>finish early</strong> at any round. A task left unfinished when time runs out pays nothing.",
-      "Correctness is judged using the stock(s)' <strong>actual returns over the 3 months after the data date</strong> and review by finance experts. For Task A, <strong>BUY</strong> is correct if the stock <strong>beats the overall market</strong> (the S&amp;P MidCap 400 index) over those 3 months; <strong>SELL</strong> is correct if it does worse than the market. For Task B, the correct choice is the company with the <strong>highest 3-month return</strong> of the three.",
-      "<strong>Wrong answers cost points:</strong> every task you answer incorrectly <strong>subtracts 5 points</strong> from your total. A task left unanswered when time runs out earns 0 points (no penalty). Your total can never go below 0.",
+      "You are paid <strong>for each task you complete correctly</strong>, so choose the task and pace that let you do your best work. You may <strong>finish early</strong> at any round. A task you start but do not finish before time runs out costs 5 points.",
+      "Correctness is judged using the stock(s)' <strong>actual returns over the 3 months after the data date</strong> and review by finance experts. For Task A, <strong>BUY</strong> is correct if the stock <strong>beats the overall market</strong> (the S&amp;P MidCap 400 index) over those 3 months; <strong>SELL</strong> is correct if it does worse than the market. For Task B, the correct choice is the company with the <strong>highest 3-month return</strong> of the three. Your recommendations will also be <strong>compared with professional analysts' forecasts and consensus estimates</strong> for the same stocks.",
+      "<strong>Every task you plan counts:</strong> each task in your plan that is answered <strong>incorrectly</strong> or <strong>not finished</strong> before the 30 minutes run out <strong>subtracts 5 points</strong>. So plan only tasks you expect to finish. Your total can never go below 0.",
       "Each point is worth <strong>$0.50</strong>. After the 3-month evaluation, <strong>10% of participants will be selected at random</strong> to receive their bonus. If you are selected, you receive <strong>$0.50 for every point</strong> you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
       "AI_NOTE"
     ],
@@ -57,8 +59,8 @@
       "<strong>Task A (single stock):</strong> one company — decide <strong>BUY</strong> or <strong>SELL</strong> for <strong>the next 3 months</strong> with a rationale. Pays <strong>10 points</strong> if correct.",
       "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in for <strong>the next 3 months</strong> with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
       "Before starting, you will first decide <strong>how many tasks</strong> (1 to 6) you want to complete in the 30 minutes, and then choose <strong>Task A or Task B for each one</strong>, in the order you will do them. You then complete them one at a time. You do not see any company until you start each task.",
-      "You are paid <strong>for each task you complete correctly</strong>. A task not finished before time runs out pays nothing. Correctness is judged using the stock(s)' <strong>actual returns over the 3 months after the data date</strong> and review by finance experts. For Task A, <strong>BUY</strong> is correct if the stock <strong>beats the overall market</strong> (the S&amp;P MidCap 400 index) over those 3 months; <strong>SELL</strong> is correct if it does worse than the market. For Task B, the correct choice is the company with the <strong>highest 3-month return</strong> of the three.",
-      "<strong>Wrong answers cost points:</strong> every task you answer incorrectly <strong>subtracts 5 points</strong> from your total. A task left unanswered when time runs out earns 0 points (no penalty). Your total can never go below 0.",
+      "You are paid <strong>for each task you complete correctly</strong>. A task you planned but do not finish in time costs 5 points (see below). Correctness is judged using the stock(s)' <strong>actual returns over the 3 months after the data date</strong> and review by finance experts. For Task A, <strong>BUY</strong> is correct if the stock <strong>beats the overall market</strong> (the S&amp;P MidCap 400 index) over those 3 months; <strong>SELL</strong> is correct if it does worse than the market. For Task B, the correct choice is the company with the <strong>highest 3-month return</strong> of the three. Your recommendations will also be <strong>compared with professional analysts' forecasts and consensus estimates</strong> for the same stocks.",
+      "<strong>Every task you plan counts:</strong> each task in your plan that is answered <strong>incorrectly</strong> or <strong>not finished</strong> before the 30 minutes run out <strong>subtracts 5 points</strong>. So plan only tasks you expect to finish. Your total can never go below 0.",
       "Each point is worth <strong>$0.50</strong>. After the 3-month evaluation, <strong>10% of participants will be selected at random</strong> to receive their bonus. If you are selected, you receive <strong>$0.50 for every point</strong> you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
       "AI_NOTE"
     ],
@@ -69,9 +71,9 @@
   "examples": {
     "title": "What the two tasks look like",
     "intro": "Before you begin, here is an example of each task so you know what to expect. These are made-up example companies shown only to illustrate the format — the companies in the real study will be different, and these examples do not count toward your payment.",
-    "taskAHeading": "Example — Task A · Single stock (+10 points if correct, −5 if wrong)",
+    "taskAHeading": "Example — Task A · Single stock (+10 points if correct, −5 if wrong or unfinished)",
     "taskANote": "In Task A you review one company and decide <strong>BUY</strong> or <strong>SELL</strong>, then write a short rationale (shown below, disabled, for illustration).",
-    "taskBHeading": "Example — Task B · Choose 1 of 3 (+20 points if correct, −5 if wrong)",
+    "taskBHeading": "Example — Task B · Choose 1 of 3 (+20 points if correct, −5 if wrong or unfinished)",
     "taskBNote": "In Task B you review three companies and choose the <strong>one</strong> to invest in, then write a rationale (shown below, disabled, for illustration).",
     "continueLabel": "I understand — continue →"
   },
@@ -93,12 +95,12 @@
         "answer": 1
       },
       {
-        "q": "What happens if you answer a task incorrectly?",
+        "q": "What happens if a task in your plan is answered incorrectly or not finished before time runs out?",
         "options": [
           "Nothing — you just earn 0 points for it",
           "You lose 5 points",
-          "You lose all your points",
-          "You lose 10 points"
+          "Only wrong answers lose points; unfinished tasks cost nothing",
+          "You lose all your points"
         ],
         "answer": 1
       },
@@ -138,7 +140,7 @@
     "title": "Choose your task",
     "roundLabel": "Round {n} of up to {max}",
     "help": "Choose which task to do this round. You will <strong>not</strong> see the company until after you choose.",
-    "ifCorrect": "if correct · −5 if wrong",
+    "ifCorrect": "if correct · −5 if wrong or unfinished",
     "taskADesc": "One company — recommend BUY or SELL for the next 3 months.",
     "taskBDesc": "Three companies — choose the one to invest in for the next 3 months.",
     "finishLabel": "Finish the study now",
@@ -146,16 +148,16 @@
   },
   "planner": {
     "title": "Plan your tasks",
-    "help": "You chose <strong>{n}</strong> task(s). For each one, choose <strong>Task A</strong> (+10 points if correct, −5 if wrong) or <strong>Task B</strong> (+20 points if correct, −5 if wrong). You will complete them in this order. You will not see any company until you start each task. Your plan is locked once you start. Each correct task earns its points; each wrong answer subtracts 5 points.",
+    "help": "You chose <strong>{n}</strong> task(s). For each one, choose <strong>Task A</strong> (+10 points if correct, −5 if wrong or unfinished) or <strong>Task B</strong> (+20 points if correct, −5 if wrong or unfinished). You will complete them in this order. You will not see any company until you start each task. Your plan is locked once you start. Each correct task earns its points; each task that is wrong or not finished in time subtracts 5 points.",
     "addEasy": "+ Add Task A (10 points)",
     "addHard": "+ Add Task B (20 points)",
     "emptyHint": "Your queue is empty. Add at least one task to begin.",
     "potentialLabel": "Maximum points from this plan if every task is correct:",
     "startLabel": "Lock my plan →",
-    "startConfirm": "Lock this plan? You won't be able to change the number or type of tasks afterwards.",
+    "startConfirm": "Lock this plan? You won't be able to change the number or type of tasks afterwards. Every task in the plan that is wrong or not finished in time costs 5 points.",
     "countTitle": "How many tasks will you do?",
-    "countHelp": "You have <strong>30 minutes</strong>. How many tasks do you want to complete in that time? You can choose between 1 and 6. Each task is either a <strong>Task A</strong> (single stock, +10 points if correct, −5 if wrong) or a <strong>Task B</strong> (choose 1 of 3, +20 points if correct, −5 if wrong) — you will choose the type of each task on the next screen.",
-    "countNote": "Each correct task earns points; each wrong answer subtracts 5 points. A task not finished before the 30 minutes run out earns 0 (no penalty).",
+    "countHelp": "You have <strong>30 minutes</strong>. How many tasks do you want to complete in that time? You can choose between 1 and 6. Each task is either a <strong>Task A</strong> (single stock, +10 points if correct, −5 if wrong or unfinished) or a <strong>Task B</strong> (choose 1 of 3, +20 points if correct, −5 if wrong or unfinished) — you will choose the type of each task on the next screen.",
+    "countNote": "Every task you plan counts: a wrong answer, or a task not finished within the 30 minutes, subtracts 5 points.",
     "slotUnsetLabel": "Not chosen yet",
     "slotPrompt": "Choose Task A or Task B",
     "unsetHint": "Choose Task A or Task B for the {k} remaining task(s).",
@@ -286,8 +288,8 @@
   "completion": {
     "title": "Thank you — your responses have been recorded.",
     "body": [
-      "Your recommendations have been submitted. They will be evaluated on how the stocks actually perform over the next 3 months (relative to the overall market) and on expert review; bonuses are paid after that period ends.",
-      "Each correct task earns its points; each wrong answer subtracts 5 points (your total cannot go below 0).",
+      "Your recommendations have been submitted. They will be evaluated on how the stocks actually perform over the next 3 months (relative to the overall market) and on expert review, and compared with professional analysts' forecasts and consensus estimates; bonuses are paid after that period ends.",
+      "Each correct task earns its points; each task in your plan that was wrong or not finished in time subtracts 5 points (your total cannot go below 0).",
       "Each point is worth $0.50. After the 3-month evaluation, 10% of participants will be selected at random and paid $0.50 for every point they earned.",
       "You may now close this window."
     ],
@@ -344,7 +346,7 @@
   },
   "prediction": {
     "title": "Your plan is set",
-    "intro": "You will do <strong>{n}</strong> task(s): <strong>{a}</strong> × Task A and <strong>{b}</strong> × Task B, in this order. If every task is correct you would earn <strong>{max} points</strong>. Each wrong answer subtracts 5 points, and your total cannot go below 0.",
+    "intro": "You will do <strong>{n}</strong> task(s): <strong>{a}</strong> × Task A and <strong>{b}</strong> × Task B, in this order. If every task is correct you would earn <strong>{max} points</strong>. Each task that is wrong or not finished in time subtracts 5 points, and your total cannot go below 0.",
     "label": "How many points do you expect to end up with, after any penalties? (a whole number from 0 to {max})",
     "hint": "Give your honest best guess. The 30-minute timer starts after you continue.",
     "invalidMsg": "Please enter a whole number between 0 and {max}.",

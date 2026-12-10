@@ -327,7 +327,7 @@
     var banner = $("task-banner");
     banner.style.display = "";
     banner.className = "task-banner " + it.type;
-    var pen = S.config.payment.wrongPenalty; banner.innerHTML = '<span>'+esc(t.label)+'</span><span class="pay">+'+money(pay(it.type))+' if correct'+(pen ? ' · −'+pen+' if wrong' : '')+'</span>';
+    var pen = S.config.payment.wrongPenalty; banner.innerHTML = '<span>'+esc(t.label)+'</span><span class="pay">+'+money(pay(it.type))+' if correct'+(pen ? ' · −'+pen+' if wrong or unfinished' : '')+'</span>';
     if (it.type === "easy") $("task-content").innerHTML = renderEasy(it);
     else $("task-content").innerHTML = renderHard(it);
     wireResponse(i, it);
