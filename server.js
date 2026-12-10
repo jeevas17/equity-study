@@ -386,6 +386,22 @@ app.post("/api/finish", async (req, res) => {
   } catch { res.status(400).json({ error: "bad session" }); }
 });
 
+// Admin: test the Claude connection (open /api/ai_check?token=ADMIN_TOKEN in a browser)
+app.get("/api/ai_check", async (req, res) => {
+  if ((req.query.token || "") !== ADMIN_TOKEN) return res.status(401).json({ error: "unauthorized" });
+  if (!ANTHROPIC_API_KEY) return res.json({ ok: false, problem: "ANTHROPIC_API_KEY is not set on the server" });
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+      body: JSON.stringify({ model: ANTHROPIC_MODEL, max_tokens: 5, messages: [{ role: "user", content: "Say OK" }] })
+    });
+    const data = await r.json().catch(() => ({}));
+    res.json({ ok: r.ok, httpStatus: r.status, model: ANTHROPIC_MODEL, keyPrefix: ANTHROPIC_API_KEY.slice(0, 10) + "…",
+               error: r.ok ? null : (data && data.error ? data.error : data) });
+  } catch (e) { res.json({ ok: false, model: ANTHROPIC_MODEL, problem: "network error: " + String(e && e.message || e) }); }
+});
+
 // Claude proxy (AI condition only). Needs current task's stimulus for context.
 app.post("/api/chat", async (req, res) => {
   const { sessionId, messages, taskType, stimulusId } = req.body || {};
@@ -422,6 +438,7 @@ app.post("/api/chat", async (req, res) => {
       await withSession(sessionId, async () => {
         const rr = await readSession(sessionId);
         rr.events.push({ t: Date.now(), type: "ai_error", payload: { status: r.status, error: data } });
+        console.error("AI error", r.status, JSON.stringify(data).slice(0, 600));
         await writeSession(rr);
       });
       return res.status(502).json({ error: "AI request failed", detail: data && data.error ? data.error.message : null });
@@ -440,7 +457,7 @@ app.post("/api/chat", async (req, res) => {
     res.json({ text });
   } catch (e) {
     console.error("chat error", e);
-    res.status(502).json({ error: "AI request failed" });
+    res.status(502).json({ error: "AI request failed", detail: String(e && e.message || e).slice(0, 300) });
   }
 });
 

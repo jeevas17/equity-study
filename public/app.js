@@ -57,7 +57,14 @@
   function renderInstructions() {
     var i = S.config.instructions;
     $("instr-title").textContent = i.title;
-    $("instr-body").innerHTML = i.body.map(function(p){ return "<p>"+p+"</p>"; }).join("");
+    var html = "", inList = false;
+    i.body.forEach(function(p){
+      if (p.indexOf("## ") === 0) { if (inList) { html += "</ul>"; inList = false; } html += '<h3 class="instr-h">'+p.slice(3)+'</h3>'; }
+      else if (p.indexOf("- ") === 0) { if (!inList) { html += '<ul class="instr-list">'; inList = true; } html += "<li>"+p.slice(2)+"</li>"; }
+      else { if (inList) { html += "</ul>"; inList = false; } html += "<p>"+p+"</p>"; }
+    });
+    if (inList) html += "</ul>";
+    $("instr-body").innerHTML = html;
     $("btn-begin").textContent = i.beginLabel;
     $("btn-begin").onclick = function(){
       if (S.examples && (S.examples.easy || S.examples.hard)) { renderExamples(); show("screen-examples"); }

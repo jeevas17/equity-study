@@ -269,3 +269,8 @@ textarea:focus, select:focus { outline: 2px solid rgba(47,91,234,.35); border-co
 .pchart svg { width: 100%; max-width: 640px; height: auto; display: block; }
 .pchart-cap { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
 .hard-grid .pchart svg { max-width: 100%; }
+
+/* structured instructions */
+.instr-h { font-size: 16px; margin: 22px 0 8px; color: var(--accent, #2f5bea); }
+.instr-list { margin: 0 0 6px 0; padding-left: 20px; }
+.instr-list li { margin: 6px 0; line-height: 1.5; }
