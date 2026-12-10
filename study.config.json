@@ -11,29 +11,28 @@
     "easyCorrect": 10,
     "hardMultiplier": 2,
     "showPotentialEarnings": true,
-    "correctness": "both",
-    "ruleEasy": "A Task A (single-stock) task is counted correct if your call matches how the stock performs over the 3 months after the data date, relative to the overall market: BUY is correct if the stock's return beats the S&P MidCap 400 index over those 3 months, SELL is correct if it falls short of the index. Your rationale must also pass expert review.",
-    "ruleHard": "A Task B (choose-one-of-three) task is counted correct if the company you chose has the highest return of the three over the 3 months after the data date, AND your rationale passes expert review.",
-    "horizonMonths": 3,
-    "benchmark": "S&P MidCap 400 index",
+    "correctness": "analyst_consensus",
+    "ruleEasy": "Task A is correct if the participant's BUY/SELL matches the analyst consensus: BUY if the consensus mean 12-month price target is more than 20% above the price shown (as of the data date), otherwise SELL.",
+    "ruleHard": "Task B is correct if the chosen company has the largest analyst-consensus expected gain (mean 12-month price target vs price shown) of the three.",
     "unit": "points",
     "pointValue": 0.5,
     "paymentProbability": 0.1,
-    "bonusRule": "Each point = $0.50. 10% of participants are randomly selected after the 3-month evaluation; selected participants receive $0.50 per point earned.",
+    "bonusRule": "Each point = $0.50. Scoring is immediate at the end of the session; 10% of participants are randomly selected (drawn at the end of the session) and receive $0.50 per point earned.",
     "wrongPenalty": 5,
     "floorAtZero": true,
     "penaltyRule": "Every task in the participant's plan that is answered incorrectly OR not completed before time runs out costs 5 points (a task counts as completed only if the participant submitted it before the timer ended). Total points cannot go below 0.",
     "uncompletedPenalty": 5,
-    "analystComparison": "Recommendations are also compared with professional analysts' forecasts and consensus estimates (I/B/E/S) for the same stocks; this comparison is for research and does not change payment."
+    "analystComparison": "Answers are scored against analyst consensus (mean price targets) as of the data date; consensus is never shown to participants.",
+    "thresholdUpside": 0.2
   },
   "consent": {
     "title": "Consent to Participate",
     "body": [
       "You are invited to take part in a research study on how people make investment research decisions.",
       "You will act as an equity research analyst. You will have up to 30 minutes to complete a set of research tasks that you choose and submit written recommendations.",
-      "Your recommendations will be evaluated after the study, based on how the stock(s) actually perform over the 3 months after the data date (relative to the overall market) and on review by finance experts. Your recommendations will also be compared with professional analysts' forecasts and consensus estimates for the same stocks. Your payment depends on the number and accuracy of the tasks you complete, and bonuses are paid once that 3-month period has ended.",
+      "Your answers will be scored against professional analysts' consensus forecasts for each company. Your payment depends on the number and accuracy of the tasks you complete, and your result is calculated as soon as you finish.",
       "Each task answered correctly earns points (10 for Task A, 20 for Task B). Each task in your plan that is answered incorrectly or not finished in time subtracts 5 points. Your total cannot go below 0.",
-      "Each point is worth $0.50. After the 3-month evaluation, 10% of participants will be selected at random to receive their bonus. If you are selected, you receive $0.50 for every point you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
+      "Each point is worth $0.50. When you finish, 10% of participants are selected at random (drawn immediately); if you are selected, you receive $0.50 for every point you earned as a bonus shortly after the study.",
       "Participation is voluntary and you may stop at any time. Your responses are recorded for research purposes and stored without your name attached to the analysis.",
       "By clicking “I agree” you confirm that you are at least 18 years old and consent to take part."
     ],
@@ -45,23 +44,23 @@
     "bodyRounds": [
       "You will work as an equity research analyst for up to <strong>30 minutes</strong>. You will complete tasks in <strong>rounds</strong> — up to <strong>6 rounds</strong>, or until the 30 minutes are up, whichever comes first.",
       "At the start of each round you choose which task to do:",
-      "<strong>Task A (single stock):</strong> one company — decide <strong>BUY</strong> or <strong>SELL</strong> for <strong>the next 3 months</strong> with a short rationale. Pays <strong>10 points</strong> if correct.",
-      "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in for <strong>the next 3 months</strong> with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
+      "<strong>Task A (single stock):</strong> one company — decide <strong>BUY</strong> or <strong>SELL</strong> with a short rationale. Pays <strong>10 points</strong> if correct.",
+      "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
       "You choose Task A or Task B <strong>before you see the company</strong>. Once you choose, the data is revealed and you complete that task. Then the next round begins.",
       "You are paid <strong>for each task you complete correctly</strong>, so choose the task and pace that let you do your best work. You may <strong>finish early</strong> at any round. A task you start but do not finish before time runs out costs 5 points.",
-      "Correctness is judged using the stock(s)' <strong>actual returns over the 3 months after the data date</strong> and review by finance experts. For Task A, <strong>BUY</strong> is correct if the stock <strong>beats the overall market</strong> (the S&amp;P MidCap 400 index) over those 3 months; <strong>SELL</strong> is correct if it does worse than the market. For Task B, the correct choice is the company with the <strong>highest 3-month return</strong> of the three. Your recommendations will also be <strong>compared with professional analysts' forecasts and consensus estimates</strong> for the same stocks.",
+      "<strong>How answers are scored:</strong> your answers are checked against <strong>professional analysts' consensus forecasts</strong> for each company (the average 12-month price target of the analysts who cover it, as of the data date). For <strong>Task A</strong>, <strong>BUY</strong> is correct if analysts expect the stock to rise <strong>more than 20%</strong> over the next 12 months; otherwise <strong>SELL</strong> is correct. For <strong>Task B</strong>, the correct choice is the company with the <strong>largest expected gain</strong> according to analysts. You will not see the analysts' forecasts — judge from the company data. Your points are calculated <strong>immediately</strong> when you finish.",
       "<strong>Every task you plan counts:</strong> each task in your plan that is answered <strong>incorrectly</strong> or <strong>not finished</strong> before the 30 minutes run out <strong>subtracts 5 points</strong>. So plan only tasks you expect to finish. Your total can never go below 0.",
-      "Each point is worth <strong>$0.50</strong>. After the 3-month evaluation, <strong>10% of participants will be selected at random</strong> to receive their bonus. If you are selected, you receive <strong>$0.50 for every point</strong> you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
+      "Each point is worth <strong>$0.50</strong>. When you finish, <strong>10% of participants are selected at random</strong> (drawn immediately). If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus shortly after the study. Every participant has the same chance of being selected, so do every task as if it will be paid.",
       "AI_NOTE"
     ],
     "bodyQueue": [
       "You have up to <strong>30 minutes</strong>. You will first plan a set of tasks and then complete them.",
-      "<strong>Task A (single stock):</strong> one company — decide <strong>BUY</strong> or <strong>SELL</strong> for <strong>the next 3 months</strong> with a rationale. Pays <strong>10 points</strong> if correct.",
-      "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in for <strong>the next 3 months</strong> with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
+      "<strong>Task A (single stock):</strong> one company — decide <strong>BUY</strong> or <strong>SELL</strong> with a rationale. Pays <strong>10 points</strong> if correct.",
+      "<strong>Task B (choose 1 of 3):</strong> three companies — decide which <strong>one</strong> to invest in with a rationale. Pays <strong>2× as much — 20 points</strong> if correct.",
       "Before starting, you will first decide <strong>how many tasks</strong> (1 to 6) you want to complete in the 30 minutes, and then choose <strong>Task A or Task B for each one</strong>, in the order you will do them. You then complete them one at a time. You do not see any company until you start each task.",
-      "You are paid <strong>for each task you complete correctly</strong>. A task you planned but do not finish in time costs 5 points (see below). Correctness is judged using the stock(s)' <strong>actual returns over the 3 months after the data date</strong> and review by finance experts. For Task A, <strong>BUY</strong> is correct if the stock <strong>beats the overall market</strong> (the S&amp;P MidCap 400 index) over those 3 months; <strong>SELL</strong> is correct if it does worse than the market. For Task B, the correct choice is the company with the <strong>highest 3-month return</strong> of the three. Your recommendations will also be <strong>compared with professional analysts' forecasts and consensus estimates</strong> for the same stocks.",
+      "You are paid <strong>for each task you complete correctly</strong>. A task you planned but do not finish in time costs 5 points (see below). <strong>How answers are scored:</strong> your answers are checked against <strong>professional analysts' consensus forecasts</strong> for each company (the average 12-month price target of the analysts who cover it, as of the data date). For <strong>Task A</strong>, <strong>BUY</strong> is correct if analysts expect the stock to rise <strong>more than 20%</strong> over the next 12 months; otherwise <strong>SELL</strong> is correct. For <strong>Task B</strong>, the correct choice is the company with the <strong>largest expected gain</strong> according to analysts. You will not see the analysts' forecasts — judge from the company data. Your points are calculated <strong>immediately</strong> when you finish.",
       "<strong>Every task you plan counts:</strong> each task in your plan that is answered <strong>incorrectly</strong> or <strong>not finished</strong> before the 30 minutes run out <strong>subtracts 5 points</strong>. So plan only tasks you expect to finish. Your total can never go below 0.",
-      "Each point is worth <strong>$0.50</strong>. After the 3-month evaluation, <strong>10% of participants will be selected at random</strong> to receive their bonus. If you are selected, you receive <strong>$0.50 for every point</strong> you earned. Every participant has the same chance of being selected, so do every task as if it will be paid.",
+      "Each point is worth <strong>$0.50</strong>. When you finish, <strong>10% of participants are selected at random</strong> (drawn immediately). If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus shortly after the study. Every participant has the same chance of being selected, so do every task as if it will be paid.",
       "AI_NOTE"
     ],
     "aiNoteAI": "An <strong>AI research assistant</strong> is available in the panel on the right during every task. You may use it as much or as little as you like.",
@@ -117,10 +116,10 @@
       {
         "q": "In Task A, when is a BUY recommendation counted as correct?",
         "options": [
-          "If the stock price goes up at all, at any time",
-          "If the stock beats the overall market (S&P MidCap 400 index) over the next 3 months",
-          "If most analysts also say BUY",
-          "If the company is profitable"
+          "If the stock price goes up at all",
+          "If analysts' consensus forecast expects the stock to rise more than 20% over the next 12 months",
+          "If the company is profitable",
+          "If you write a long rationale"
         ],
         "answer": 1
       },
@@ -141,8 +140,8 @@
     "roundLabel": "Round {n} of up to {max}",
     "help": "Choose which task to do this round. You will <strong>not</strong> see the company until after you choose.",
     "ifCorrect": "if correct · −5 if wrong or unfinished",
-    "taskADesc": "One company — recommend BUY or SELL for the next 3 months.",
-    "taskBDesc": "Three companies — choose the one to invest in for the next 3 months.",
+    "taskADesc": "One company — recommend BUY or SELL.",
+    "taskBDesc": "Three companies — choose the one with the best outlook.",
     "finishLabel": "Finish the study now",
     "finishConfirm": "Finish now? You won't be able to do any more tasks, and this ends the study."
   },
@@ -170,7 +169,7 @@
       "label": "Task A · Single stock",
       "shortLabel": "Task A",
       "pay": 10,
-      "prompt": "Recommend BUY or SELL for this company for the next 3 months: BUY if you expect it to beat the overall market (S&P MidCap 400 index), SELL if you expect it to do worse. Explain your reasoning.",
+      "prompt": "Recommend BUY or SELL for this company: BUY if you think analysts expect it to rise more than 20% over the next 12 months, SELL otherwise. Explain your reasoning.",
       "decisionLabel": "Your recommendation",
       "decisionOptions": [
         "BUY",
@@ -184,7 +183,7 @@
       "label": "Task B · Choose 1 of 3",
       "shortLabel": "Task B",
       "pay": 20,
-      "prompt": "Choose the ONE company above that will give an investor the highest return over the next 3 months, and explain why you chose it over the other two.",
+      "prompt": "Choose the ONE company above with the largest expected gain according to analysts' consensus forecasts, and explain why you chose it over the other two.",
       "decisionLabel": "Your chosen company",
       "rationaleLabel": "Rationale for your choice",
       "rationalePlaceholder": "Explain why you chose this company over the other two (relative valuation, growth, risk, catalysts, etc.)."
@@ -193,7 +192,7 @@
   "assistant": {
     "panelTitle": "AI Research Assistant",
     "inputPlaceholder": "Ask the assistant about the data, valuation, risks…",
-    "systemPrompt": "You are a helpful equity research assistant supporting a participant in a timed research task. The participant is deciding on a stock recommendation. Help them reason about the data they have been given: valuation, growth, profitability, risks, and catalysts. Be concise and analytical. You may discuss the companies shown, but do not fabricate specific numbers that are not plausible from the provided data, and remind the user that you cannot predict future prices with certainty. Do not tell the user which task type to choose or how many tasks to do. The participant's recommendations are evaluated over the 3 months after the data date: in single-stock tasks, BUY means the stock is expected to beat the S&P MidCap 400 index over 3 months and SELL means it is expected to do worse; in choose-one-of-three tasks, the goal is the highest 3-month return. The company names are deliberately hidden; do not try to identify the real company."
+    "systemPrompt": "You are a helpful equity research assistant supporting a participant in a timed research task. The participant is deciding on a stock recommendation. Help them reason about the data they have been given: valuation, growth, profitability, risks, and catalysts. Be concise and analytical. You may discuss the companies shown, but do not fabricate specific numbers that are not plausible from the provided data, and remind the user that you cannot predict future prices with certainty. Do not tell the user which task type to choose or how many tasks to do. The participant's answers are scored against analysts' consensus forecasts (mean 12-month price targets), which neither you nor the participant can see: in single-stock tasks, BUY is correct if analysts expect more than a 20% gain over 12 months, otherwise SELL; in choose-one-of-three tasks, the correct choice is the company with the largest analyst-expected gain. Do not claim to know the analysts' targets. The company names are deliberately hidden; do not try to identify the real company."
   },
   "survey": {
     "title": "A few final questions",
@@ -288,12 +287,15 @@
   "completion": {
     "title": "Thank you — your responses have been recorded.",
     "body": [
-      "Your recommendations have been submitted. They will be evaluated on how the stocks actually perform over the next 3 months (relative to the overall market) and on expert review, and compared with professional analysts' forecasts and consensus estimates; bonuses are paid after that period ends.",
+      "Your recommendations have been submitted and scored against analysts' consensus forecasts.",
       "Each correct task earns its points; each task in your plan that was wrong or not finished in time subtracts 5 points (your total cannot go below 0).",
-      "Each point is worth $0.50. After the 3-month evaluation, 10% of participants will be selected at random and paid $0.50 for every point they earned.",
+      "Each point is worth $0.50. 10% of participants are selected at random for payment; selected participants receive $0.50 for every point they earned as a bonus shortly after the study.",
       "You may now close this window."
     ],
-    "showCompletionCode": true
+    "showCompletionCode": true,
+    "resultTemplate": "Your result: {points} points ({correct} correct, {wrong} wrong, {unfinished} unfinished).",
+    "selectedTemplate": "You were selected for payment: you will receive a bonus of ${usd}.",
+    "notSelectedTemplate": "You were not selected for the bonus payment this time."
   },
   "presurvey": {
     "title": "Before we begin",

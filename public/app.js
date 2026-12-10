@@ -544,13 +544,18 @@
   }
   async function finishUp() {
     S.finished = true;
-    try { var r = await post("/api/finish", { sessionId:S.sessionId, reason:"complete" }); var d = await r.json(); renderDone(d.completionCode); }
+    try { var r = await post("/api/finish", { sessionId:S.sessionId, reason:"complete" }); var d = await r.json(); renderDone(d.completionCode, d.score); }
     catch(e){ renderDone(null); }
   }
-  function renderDone(code) {
+  function renderDone(code, score) {
     var c = S.config.completion;
     $("done-title").textContent = c.title;
     $("done-body").innerHTML = c.body.map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("");
+    if (score && c.resultTemplate) {
+      var t = c.resultTemplate.replace("{points}", score.points).replace("{correct}", score.nCorrect).replace("{wrong}", score.nWrong).replace("{unfinished}", score.nUnfinished);
+      t += " " + (score.selectedForPayment ? (c.selectedTemplate||"").replace("{usd}", Number(score.bonusUSD).toFixed(2)) : (c.notSelectedTemplate||""));
+      $("done-body").innerHTML = "<p><strong>"+esc(t)+"</strong></p>" + $("done-body").innerHTML;
+    }
     if (c.showCompletionCode && code) $("done-code").textContent = "Completion code: " + code;
     show("screen-done");
   }

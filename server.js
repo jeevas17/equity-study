@@ -46,6 +46,26 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "study.config.json"), "utf8"));
 const STOCKS = JSON.parse(fs.readFileSync(path.join(__dirname, "stocks.json"), "utf8"));
+// Server-only answer key (analyst-consensus based) for immediate scoring. Never sent to participants.
+let ANSWERS = { easy: {}, hard: {} };
+try { ANSWERS = JSON.parse(fs.readFileSync(path.join(__dirname, "answers.json"), "utf8")); } catch { console.warn("answers.json not found: tasks will not be scored"); }
+function scoreSession(rec) {
+  const pm = CONFIG.payment, pen = pm.wrongPenalty || 0;
+  const plan = (rec.plan && rec.plan.length) ? rec.plan : (rec.rounds || []);
+  let points = 0, nCorrect = 0, nWrong = 0, nUnfinished = 0;
+  const perTask = plan.map((p, i) => {
+    const sub = (rec.submissions || []).find((s) => s.index === i && !s.auto && s.decision);
+    const pay = p.type === "hard" ? pm.easyCorrect * pm.hardMultiplier : pm.easyCorrect;
+    if (!sub) { nUnfinished++; points -= pen; return { index: i, type: p.type, stimulusId: p.stimulusId, outcome: "unfinished", delta: -pen }; }
+    const key = p.type === "hard" ? ANSWERS.hard[p.stimulusId] : ANSWERS.easy[p.stimulusId];
+    const ok = key ? String(sub.decision) === String(key.correct) : null;
+    if (ok === true) { nCorrect++; points += pay; } else { nWrong++; points -= pen; }
+    return { index: i, type: p.type, stimulusId: p.stimulusId, decision: sub.decision, correctAnswer: key ? key.correct : null, outcome: ok ? "correct" : "wrong", delta: ok ? pay : -pen };
+  });
+  const rawPoints = points;
+  if (pm.floorAtZero !== false) points = Math.max(0, points);
+  return { points, rawPoints, nCorrect, nWrong, nUnfinished, perTask, bonusIfSelectedUSD: +(points * (pm.pointValue || 0)).toFixed(2), scoredAt: Date.now() };
+}
 
 // stimulus lookup by id
 const STIM = new Map();
@@ -346,16 +366,23 @@ app.post("/api/survey", async (req, res) => {
 app.post("/api/finish", async (req, res) => {
   const { sessionId, reason } = req.body || {};
   try {
-    let code;
+    let code, score = null;
     await withSession(sessionId, async () => {
       const rec = await readSession(sessionId);
       if (!rec.completionCode) rec.completionCode = "EQ-" + crypto.randomBytes(3).toString("hex").toUpperCase();
       code = rec.completionCode;
       if (!rec.finishedAt) rec.finishedAt = Date.now();
+      if (!rec.score) {
+        rec.score = scoreSession(rec);
+        // payment lottery: drawn once, immediately, server-side
+        rec.score.selectedForPayment = Math.random() < (CONFIG.payment.paymentProbability || 0);
+        rec.score.bonusUSD = rec.score.selectedForPayment ? rec.score.bonusIfSelectedUSD : 0;
+      }
+      score = rec.score;
       rec.events.push({ t: Date.now(), type: "finish", payload: { reason: reason || null } });
       await writeSession(rec);
     });
-    res.json({ ok: true, completionCode: code });
+    res.json({ ok: true, completionCode: code, score: score ? { points: score.points, nCorrect: score.nCorrect, nWrong: score.nWrong, nUnfinished: score.nUnfinished, selectedForPayment: score.selectedForPayment, bonusUSD: score.bonusUSD } : null });
   } catch { res.status(400).json({ error: "bad session" }); }
 });
 
@@ -492,6 +519,9 @@ function summaryRow(r) {
       .map((q) => ["pre_" + q.id, (r.presurvey && r.presurvey.answers && r.presurvey.answers[q.id] != null) ? r.presurvey.answers[q.id] : ""])),
     ...Object.fromEntries(((CONFIG.survey && CONFIG.survey.questions) || []).filter((q) => q.type !== "text")
       .map((q) => ["post_" + q.id, ans[q.id] ?? ""])),
+    pointsEarned: r.score ? r.score.points : "", pointsRaw: r.score ? r.score.rawPoints : "",
+    nCorrect: r.score ? r.score.nCorrect : "", nWrong: r.score ? r.score.nWrong : "", nUnfinished: r.score ? r.score.nUnfinished : "",
+    selectedForPayment: r.score ? r.score.selectedForPayment : "", bonusUSD: r.score ? r.score.bonusUSD : "",
     completionCode: r.completionCode || ""
   };
 }
