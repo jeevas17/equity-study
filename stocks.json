@@ -3009,75 +3009,75 @@
       "currency": "USD",
       "companies": [
         {
-          "ticker": "CO-681",
-          "name": "Company 681",
-          "sector": "Industrials \u00b7 Environmental & Facilities Services",
+          "ticker": "CO-427",
+          "name": "Company 427",
+          "sector": "Industrials \u00b7 Industrial Machinery & Supplies & Components",
           "currency": "USD",
-          "price": 288.58,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the environmental & facilities services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 255.74,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the industrial machinery & supplies & components industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$15.1B",
-            "P/E (trailing)": "28.81",
-            "Forward P/E": "29.45",
-            "Price / book": "4.86",
-            "Operating margin": "13.37%",
-            "Net margin": "8.05%",
-            "Return on equity": "17.93%",
-            "Debt / equity": "1.08",
-            "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+11.0%",
-            "2026 trading range": "$233.73 \u2013 $335.94",
-            "Beta (5Y)": "0.86"
+            "Market cap": "$13.8B",
+            "P/E (trailing)": "24.52",
+            "Forward P/E": "20.42",
+            "Price / book": "8.91",
+            "Operating margin": "17.70%",
+            "Net margin": "12.40%",
+            "Return on equity": "38.75%",
+            "Debt / equity": "0.78",
+            "Dividend yield": "1.36%",
+            "Price change, Jan\u2013Dec 2026": "-3.6%",
+            "2026 trading range": "$235.43 \u2013 $310.00",
+            "Beta (5Y)": "1.20"
           },
           "priceHistory": [
             {
               "date": "2026-01",
-              "close": 259.91
+              "close": 265.35
             },
             {
               "date": "2026-02",
-              "close": 293.2
+              "close": 287.05
             },
             {
               "date": "2026-03",
-              "close": 286.73
+              "close": 249.08
             },
             {
               "date": "2026-04",
-              "close": 312.68
+              "close": 265.0
             },
             {
               "date": "2026-05",
-              "close": 281.03
+              "close": 258.49
             },
             {
               "date": "2026-06",
-              "close": 298.75
+              "close": 265.51
             },
             {
               "date": "2026-07",
-              "close": 312.88
+              "close": 261.31
             },
             {
               "date": "2026-08",
-              "close": 315.25
+              "close": 281.23
             },
             {
               "date": "2026-09",
-              "close": 310.23
+              "close": 264.58
             },
             {
               "date": "2026-10",
-              "close": 302.12
+              "close": 276.92
             },
             {
               "date": "2026-11",
-              "close": 295.21
+              "close": 261.64
             },
             {
               "date": "2026-12",
-              "close": 288.58
+              "close": 255.74
             }
           ],
           "headlines": []
@@ -5299,75 +5299,75 @@
       "currency": "USD",
       "companies": [
         {
-          "ticker": "CO-573",
-          "name": "Company 573",
-          "sector": "Financials \u00b7 Regional Banks",
+          "ticker": "CO-516",
+          "name": "Company 516",
+          "sector": "Financials \u00b7 Investment Banking & Brokerage",
           "currency": "USD",
-          "price": 22.27,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 275.44,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the investment banking & brokerage industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$8.5B",
-            "P/E (trailing)": "9.16",
-            "Forward P/E": "8.24",
-            "Price / book": "1.05",
-            "Operating margin": "51.33%",
-            "Net margin": "36.00%",
-            "Return on equity": "11.54%",
-            "Debt / equity": "0.95",
-            "Dividend yield": "2.59%",
-            "Price change, Jan\u2013Dec 2026": "-8.8%",
-            "2026 trading range": "$20.80 \u2013 $27.36",
-            "Beta (5Y)": "0.90"
+            "Market cap": "$10.8B",
+            "P/E (trailing)": "15.08",
+            "Forward P/E": "13.91",
+            "Price / book": "5.38",
+            "Operating margin": "22.10%",
+            "Net margin": "15.73%",
+            "Return on equity": "37.97%",
+            "Debt / equity": "0.53",
+            "Dividend yield": "1.29%",
+            "Price change, Jan\u2013Dec 2026": "-22.0%",
+            "2026 trading range": "$245.47 \u2013 $388.71",
+            "Beta (5Y)": "1.44"
           },
           "priceHistory": [
             {
               "date": "2026-01",
-              "close": 24.43
+              "close": 353.27
             },
             {
               "date": "2026-02",
-              "close": 23.1
+              "close": 308.84
             },
             {
               "date": "2026-03",
-              "close": 22.1
+              "close": 298.51
             },
             {
               "date": "2026-04",
-              "close": 23.97
+              "close": 321.29
             },
             {
               "date": "2026-05",
-              "close": 24.01
+              "close": 340.86
             },
             {
               "date": "2026-06",
-              "close": 25.9
+              "close": 341.44
             },
             {
               "date": "2026-07",
-              "close": 26.64
+              "close": 320.56
             },
             {
               "date": "2026-08",
-              "close": 25.58
+              "close": 286.43
             },
             {
               "date": "2026-09",
-              "close": 24.64
+              "close": 257.5
             },
             {
               "date": "2026-10",
-              "close": 25.09
+              "close": 290.5
             },
             {
               "date": "2026-11",
-              "close": 23.84
+              "close": 296.25
             },
             {
               "date": "2026-12",
-              "close": 22.27
+              "close": 275.44
             }
           ],
           "headlines": []
@@ -6592,75 +6592,75 @@
           "headlines": []
         },
         {
-          "ticker": "CO-192",
-          "name": "Company 192",
-          "sector": "Energy \u00b7 Oil & Gas Refining & Marketing",
+          "ticker": "CO-431",
+          "name": "Company 431",
+          "sector": "Energy \u00b7 Oil & Gas Storage & Transportation",
           "currency": "USD",
-          "price": 87.92,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas refining & marketing industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 20.07,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas storage & transportation industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$15.0B",
-            "P/E (trailing)": "4.49",
-            "Forward P/E": "4.24",
-            "Price / book": "1.29",
-            "Operating margin": "13.90%",
-            "Net margin": "10.13%",
-            "Return on equity": "33.21%",
-            "Debt / equity": "0.29",
-            "Dividend yield": "2.40%",
-            "Price change, Jan\u2013Dec 2026": "+69.1%",
-            "2026 trading range": "$45.98 \u2013 $129.37",
-            "Beta (5Y)": "0.79"
+            "Market cap": "$9.5B",
+            "P/E (trailing)": "14.15",
+            "Forward P/E": "16.12",
+            "Price / book": "4.30",
+            "Operating margin": "54.77%",
+            "Net margin": "50.10%",
+            "Return on equity": "31.61%",
+            "Debt / equity": "1.45",
+            "Dividend yield": "4.48%",
+            "Price change, Jan\u2013Dec 2026": "+6.6%",
+            "2026 trading range": "$17.12 \u2013 $23.83",
+            "Beta (5Y)": "0.69"
           },
           "priceHistory": [
             {
               "date": "2026-01",
-              "close": 51.99
+              "close": 18.82
             },
             {
               "date": "2026-02",
-              "close": 50.01
+              "close": 22.48
             },
             {
               "date": "2026-03",
-              "close": 62.39
+              "close": 22.8
             },
             {
               "date": "2026-04",
-              "close": 67.21
+              "close": 21.86
             },
             {
               "date": "2026-05",
-              "close": 69.89
+              "close": 20.96
             },
             {
               "date": "2026-06",
-              "close": 69.65
+              "close": 22.75
             },
             {
               "date": "2026-07",
-              "close": 91.47
+              "close": 21.97
             },
             {
               "date": "2026-08",
-              "close": 101.61
+              "close": 22.42
             },
             {
               "date": "2026-09",
-              "close": 107.32
+              "close": 20.16
             },
             {
               "date": "2026-10",
-              "close": 115.0
+              "close": 21.47
             },
             {
               "date": "2026-11",
-              "close": 89.29
+              "close": 20.75
             },
             {
               "date": "2026-12",
-              "close": 87.92
+              "close": 20.07
             }
           ],
           "headlines": []
