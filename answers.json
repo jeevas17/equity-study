@@ -33,10 +33,10 @@
    "consensusRating": "Buy"
   },
   "easy-a06": {
-   "code": "CO-354",
-   "impliedUpside": 0.3131,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-415",
+   "impliedUpside": 0.1538,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a07": {
    "code": "CO-803",
@@ -45,10 +45,10 @@
    "consensusRating": "Buy"
   },
   "easy-a08": {
-   "code": "CO-250",
-   "impliedUpside": 0.2155,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-457",
+   "impliedUpside": 0.413,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a09": {
    "code": "CO-526",
@@ -63,16 +63,16 @@
    "consensusRating": "Buy"
   },
   "easy-a11": {
-   "code": "CO-391",
-   "impliedUpside": 0.1709,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-433",
+   "impliedUpside": 0.1212,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a12": {
-   "code": "CO-211",
-   "impliedUpside": 0.1495,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-215",
+   "impliedUpside": 0.0589,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a13": {
    "code": "CO-920",
@@ -123,10 +123,10 @@
    "consensusRating": "Buy"
   },
   "easy-a21": {
-   "code": "CO-814",
-   "impliedUpside": 0.5317,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-286",
+   "impliedUpside": 0.1529,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a22": {
    "code": "CO-269",
@@ -153,10 +153,10 @@
    "consensusRating": "Hold"
   },
   "easy-a26": {
-   "code": "CO-689",
-   "impliedUpside": 0.0834,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-897",
+   "impliedUpside": 0.1055,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a27": {
    "code": "CO-159",
@@ -177,10 +177,10 @@
    "consensusRating": "Strong Buy"
   },
   "easy-a30": {
-   "code": "CO-964",
-   "impliedUpside": 0.5781,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-852",
+   "impliedUpside": 0.3482,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a31": {
    "code": "CO-770",
@@ -195,16 +195,16 @@
    "consensusRating": "Hold"
   },
   "easy-a33": {
-   "code": "CO-351",
-   "impliedUpside": 0.6442,
-   "correct": "BUY",
-   "consensusRating": "Strong Buy"
+   "code": "CO-675",
+   "impliedUpside": 0.0471,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a34": {
-   "code": "CO-578",
-   "impliedUpside": 0.1957,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-843",
+   "impliedUpside": -0.1593,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a35": {
    "code": "CO-208",
@@ -231,10 +231,10 @@
    "consensusRating": "Buy"
   },
   "easy-a39": {
-   "code": "CO-106",
-   "impliedUpside": 0.4251,
-   "correct": "BUY",
-   "consensusRating": "Buy"
+   "code": "CO-735",
+   "impliedUpside": 0.3868,
+   "consensusRating": "Hold",
+   "correct": "SELL"
   },
   "easy-a40": {
    "code": "CO-496",
