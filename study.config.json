@@ -31,7 +31,7 @@
       "You will act as an equity research analyst. You will have up to 30 minutes to complete a set of research tasks that you choose and submit written recommendations.",
       "Your answers will be scored against professional analysts' consensus forecasts for each company. Your payment depends on the number and accuracy of the tasks you complete, and your result is calculated as soon as you finish.",
       "Each task answered correctly earns points (10 for Task A, 20 for Task B). Each task in your plan that is answered incorrectly or not finished in time subtracts 5 points. Your total cannot go below 0.",
-      "Each point is worth $0.50. When you finish, 10% of participants are selected at random (drawn immediately); if you are selected, you receive $0.50 for every point you earned as a bonus shortly after the study.",
+      "Each point is worth $0.50. After the study, 10% of participants are selected at random; if you are selected, you receive $0.50 for every point you earned as a bonus.",
       "Participation is voluntary and you may stop at any time. Your responses are recorded for research purposes and stored without your name attached to the analysis.",
       "By clicking “I agree” you confirm that you are at least 18 years old and consent to take part."
     ],
@@ -328,13 +328,14 @@
     "body": [
       "Your recommendations have been submitted and scored against analysts' consensus forecasts.",
       "Each correct task earns its points; each task in your plan that was wrong or not finished in time subtracts 5 points (your total cannot go below 0).",
-      "Each point is worth $0.50. 10% of participants are selected at random for payment; selected participants receive $0.50 for every point they earned as a bonus. Bonuses are calculated and paid within about one week.",
+      "Each point is worth $0.50. 10% of participants will be selected at random for the bonus; selected participants receive $0.50 for every point they earned. We will contact you about bonus payments within about one week.",
       "You may now close this window."
     ],
     "showCompletionCode": true,
     "resultTemplate": "Your result: {points} points ({correct} correct, {wrong} wrong, {unfinished} unfinished).",
     "selectedTemplate": "You were selected for payment: your bonus of ${usd} will be paid within about one week.",
-    "notSelectedTemplate": "You were not selected for the bonus payment this time."
+    "notSelectedTemplate": "You were not selected for the bonus payment this time.",
+    "showSelection": false
   },
   "presurvey": {
     "title": "Before we begin",

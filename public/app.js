@@ -627,7 +627,7 @@
     $("done-body").innerHTML = c.body.map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("");
     if (score && c.resultTemplate) {
       var t = c.resultTemplate.replace("{points}", score.points).replace("{correct}", score.nCorrect).replace("{wrong}", score.nWrong).replace("{unfinished}", score.nUnfinished);
-      t += " " + (score.selectedForPayment ? (c.selectedTemplate||"").replace("{usd}", Number(score.bonusUSD).toFixed(2)) : (c.notSelectedTemplate||""));
+      if (c.showSelection) t += " " + (score.selectedForPayment ? (c.selectedTemplate||"").replace("{usd}", Number(score.bonusUSD).toFixed(2)) : (c.notSelectedTemplate||""));
       $("done-body").innerHTML = "<p><strong>"+esc(t)+"</strong></p>" + $("done-body").innerHTML;
     }
     if (c.showCompletionCode && code) $("done-code").textContent = "Completion code: " + code;
