@@ -83,7 +83,7 @@
       "## Payment",
       "- Each point is worth <strong>$0.50</strong>.",
       "- After the study, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus.",
-      "- You see your result <strong>immediately</strong> at the end. Do every task as if it will be paid.",
+      "- Do every task as if it will be paid.",
       "## Help during the tasks",
       "AI_NOTE"
     ],
@@ -331,7 +331,7 @@
       "Each point is worth $0.50. 10% of participants will be selected at random for the bonus; selected participants receive $0.50 for every point they earned. We will contact you about bonus payments within about one week.",
       "You may now close this window."
     ],
-    "showCompletionCode": true,
+    "showCompletionCode": false,
     "resultTemplate": "Your result: {points} points ({correct} correct, {wrong} wrong, {unfinished} unfinished).",
     "selectedTemplate": "You were selected for payment: your bonus of ${usd} will be paid within about one week.",
     "notSelectedTemplate": "You were not selected for the bonus payment this time.",

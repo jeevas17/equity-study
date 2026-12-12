@@ -119,11 +119,10 @@
     }
     if (X.hard) {
       var exRng = chartRangeFor(X.hard.companies.map(function (c) { return c.priceHistory; }));
-      var cards = X.hard.companies.map(function (c) { return stockCard(c, {range: exRng}); }).join("");
+      var cards = X.hard.companies.map(function (c) { return stockCard(c, {range: exRng, selectable: true}).replace('name="pick"', 'name="ex-pick" disabled').replace(' selectable', ''); }).join("");
       html += '<div class="ex-block"><div class="ex-head hard">' + esc(ex.taskBHeading || "Example — Task B") + '</div>' +
         '<p class="ex-note">' + (ex.taskBNote || "") + '</p><div class="hard-grid">' + cards + '</div>' +
-        '<div class="response preview-disabled"><label class="fld">Your chosen company</label>' +
-        '<select class="pickone" disabled><option>You would choose one company here</option></select>' +
+        '<div class="response preview-disabled">' +
         '<label class="fld">Rationale for your choice</label>' +
         '<textarea disabled placeholder="You would type your reasoning here."></textarea></div></div>';
     }
