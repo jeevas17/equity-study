@@ -50,12 +50,14 @@ const STOCKS = JSON.parse(fs.readFileSync(path.join(__dirname, "stocks.json"), "
 let ANSWERS = { easy: {}, hard: {} };
 try { ANSWERS = JSON.parse(fs.readFileSync(path.join(__dirname, "answers.json"), "utf8")); } catch { console.warn("answers.json not found: tasks will not be scored"); }
 function scoreSession(rec) {
-  const pm = CONFIG.payment, pen = pm.wrongPenalty || 0;
+  const pm = CONFIG.payment;
+  const penFor = (type) => (type === "hard" ? (pm.wrongPenaltyHard ?? pm.wrongPenalty) : (pm.wrongPenaltyEasy ?? pm.wrongPenalty)) || 0;
   const plan = (rec.plan && rec.plan.length) ? rec.plan : (rec.rounds || []);
   let points = 0, nCorrect = 0, nWrong = 0, nUnfinished = 0;
   const perTask = plan.map((p, i) => {
     const sub = (rec.submissions || []).find((s) => s.index === i && !s.auto && s.decision);
     const pay = p.type === "hard" ? pm.easyCorrect * pm.hardMultiplier : pm.easyCorrect;
+    const pen = penFor(p.type);
     if (!sub) { nUnfinished++; points -= pen; return { index: i, type: p.type, stimulusId: p.stimulusId, outcome: "unfinished", delta: -pen }; }
     const key = p.type === "hard" ? ANSWERS.hard[p.stimulusId] : ANSWERS.easy[p.stimulusId];
     const ok = key ? String(sub.decision) === String(key.correct) : null;

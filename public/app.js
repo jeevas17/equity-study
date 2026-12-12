@@ -323,8 +323,8 @@
     $("task-content").innerHTML =
       '<div class="chooser"><h2>' + esc(ch.title) + '</h2><p class="chooser-help">' + ch.help + '</p>' +
       '<div class="choice-cards">' +
-        '<button class="choice-card easy" data-choose="easy"><div class="cc-name">' + esc(S.config.tasks.easy.shortLabel) + '</div><div class="cc-desc">' + esc(ch.taskADesc) + '</div><div class="cc-pay">' + money(pay("easy")) + ' <span>' + esc(ch.ifCorrect) + '</span></div></button>' +
-        '<button class="choice-card hard" data-choose="hard"><div class="cc-name">' + esc(S.config.tasks.hard.shortLabel) + '</div><div class="cc-desc">' + esc(ch.taskBDesc) + '</div><div class="cc-pay">' + money(pay("hard")) + ' <span>' + esc(ch.ifCorrect) + '</span></div></button>' +
+        '<button class="choice-card easy" data-choose="easy"><div class="cc-name">' + esc(S.config.tasks.easy.shortLabel) + '</div><div class="cc-desc">' + esc(ch.taskADesc) + '</div><div class="cc-pay">' + money(pay("easy")) + ' <span>' + esc(ch.ifCorrectEasy || ch.ifCorrect) + '</span></div></button>' +
+        '<button class="choice-card hard" data-choose="hard"><div class="cc-name">' + esc(S.config.tasks.hard.shortLabel) + '</div><div class="cc-desc">' + esc(ch.taskBDesc) + '</div><div class="cc-pay">' + money(pay("hard")) + ' <span>' + esc(ch.ifCorrectHard || ch.ifCorrect) + '</span></div></button>' +
       '</div>' + finishBtn + '</div>';
     document.querySelectorAll("[data-choose]").forEach(function (b) { b.onclick = function () { chooseTask(b.getAttribute("data-choose")); }; });
     var fb = document.querySelector("[data-finish]"); if (fb) fb.onclick = finishEarly;
@@ -389,7 +389,7 @@
     var banner = $("task-banner");
     banner.style.display = "";
     banner.className = "task-banner " + it.type;
-    var pen = S.config.payment.wrongPenalty; banner.innerHTML = '<span>'+esc(t.label)+'</span><span class="pay">+'+money(pay(it.type))+' if correct'+(pen ? ' · −'+pen+' if wrong or unfinished' : '')+'</span>';
+    var pm0 = S.config.payment, pen = (it.type === "hard" ? (pm0.wrongPenaltyHard != null ? pm0.wrongPenaltyHard : pm0.wrongPenalty) : (pm0.wrongPenaltyEasy != null ? pm0.wrongPenaltyEasy : pm0.wrongPenalty)); banner.innerHTML = '<span>'+esc(t.label)+'</span><span class="pay">+'+money(pay(it.type))+' if correct'+(pen ? ' · −'+pen+' if wrong or unfinished' : '')+'</span>';
     if (it.type === "easy") $("task-content").innerHTML = renderEasy(it);
     else $("task-content").innerHTML = renderHard(it);
     wireResponse(i, it);
