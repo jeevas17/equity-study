@@ -6,20 +6,20 @@
       "name": "Company 952",
       "sector": "Materials \u00b7 Diversified Chemicals",
       "currency": "USD",
-      "price": 72.12,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the diversified chemicals industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 67.24,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the diversified chemicals industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$3.7B",
-        "P/E (trailing)": "17.72",
-        "Forward P/E": "10.85",
-        "Price / book": "2.24",
+        "Market cap": "$3.5B",
+        "P/E (trailing)": "16.73",
+        "Forward P/E": "10.24",
+        "Price / book": "2.11",
         "Operating margin": "14.72%",
         "Net margin": "5.69%",
         "Return on equity": "14.21%",
         "Debt / equity": "0.77",
-        "Dividend yield": "2.65%",
-        "Price change, Jan\u2013Dec 2026": "-0.1%",
+        "Dividend yield": "2.81%",
+        "Price change, Jan\u2013Dec 2026": "-6.9%",
         "2026 trading range": "$65.65 \u2013 $94.53",
         "Beta (5Y)": "0.82"
       },
@@ -70,7 +70,7 @@
         },
         {
           "date": "2026-12",
-          "close": 72.12
+          "close": 67.24
         }
       ],
       "headlines": [],
@@ -81,20 +81,20 @@
       "name": "Company 667",
       "sector": "Financials \u00b7 Regional Banks",
       "currency": "USD",
-      "price": 43.54,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 41.7,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$5.9B",
-        "P/E (trailing)": "11.93",
-        "Forward P/E": "11.27",
-        "Price / book": "1.09",
+        "Market cap": "$5.6B",
+        "P/E (trailing)": "11.33",
+        "Forward P/E": "10.70",
+        "Price / book": "1.04",
         "Operating margin": "52.52%",
         "Net margin": "40.78%",
         "Return on equity": "9.45%",
         "Debt / equity": "0.15",
-        "Dividend yield": "3.46%",
-        "Price change, Jan\u2013Dec 2026": "+2.9%",
+        "Dividend yield": "3.65%",
+        "Price change, Jan\u2013Dec 2026": "-1.5%",
         "2026 trading range": "$37.92 \u2013 $50.47",
         "Beta (5Y)": "0.75"
       },
@@ -145,7 +145,7 @@
         },
         {
           "date": "2026-12",
-          "close": 43.54
+          "close": 41.7
         }
       ],
       "headlines": [],
@@ -156,20 +156,20 @@
       "name": "Company 408",
       "sector": "Industrials \u00b7 Passenger Airlines",
       "currency": "USD",
-      "price": 35.76,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the passenger airlines industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 39.09,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the passenger airlines industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$3.9B",
-        "P/E (trailing)": "n/a (loss-making)",
+        "Market cap": "$4.4B",
+        "P/E (trailing)": "n/a",
         "Forward P/E": "n/a",
-        "Price / book": "1.08",
+        "Price / book": "1.24",
         "Operating margin": "-0.85%",
         "Net margin": "-2.58%",
         "Return on equity": "-10.45%",
         "Debt / equity": "2.13",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "-29.6%",
+        "Price change, Jan\u2013Dec 2026": "-23.1%",
         "2026 trading range": "$32.33 \u2013 $60.63",
         "Beta (5Y)": "1.39"
       },
@@ -220,7 +220,7 @@
         },
         {
           "date": "2026-12",
-          "close": 35.76
+          "close": 39.09
         }
       ],
       "headlines": [],
@@ -231,20 +231,20 @@
       "name": "Company 595",
       "sector": "Financials \u00b7 Regional Banks",
       "currency": "USD",
-      "price": 12.96,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 12.17,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$7.3B",
-        "P/E (trailing)": "10.51",
-        "Forward P/E": "8.99",
-        "Price / book": "0.97",
+        "Market cap": "$6.7B",
+        "P/E (trailing)": "9.66",
+        "Forward P/E": "8.26",
+        "Price / book": "0.89",
         "Operating margin": "47.08%",
         "Net margin": "35.84%",
         "Return on equity": "9.45%",
         "Debt / equity": "0.45",
-        "Dividend yield": "3.32%",
-        "Price change, Jan\u2013Dec 2026": "+4.0%",
+        "Dividend yield": "3.62%",
+        "Price change, Jan\u2013Dec 2026": "-2.3%",
         "2026 trading range": "$11.45 \u2013 $15.20",
         "Beta (5Y)": "1.10"
       },
@@ -295,7 +295,7 @@
         },
         {
           "date": "2026-12",
-          "close": 12.96
+          "close": 12.17
         }
       ],
       "headlines": [],
@@ -306,20 +306,20 @@
       "name": "Company 581",
       "sector": "Health Care \u00b7 Biotechnology",
       "currency": "USD",
-      "price": 67.82,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the biotechnology industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 68.09,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the biotechnology industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$12.5B",
-        "P/E (trailing)": "n/a (loss-making)",
-        "Forward P/E": "11.83",
-        "Price / book": "2.00",
+        "Market cap": "$13.2B",
+        "P/E (trailing)": "n/a",
+        "Forward P/E": "12.45",
+        "Price / book": "2.11",
         "Operating margin": "16.35%",
         "Net margin": "-0.52%",
         "Return on equity": "-0.31%",
         "Debt / equity": "0.67",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "+20.0%",
+        "Price change, Jan\u2013Dec 2026": "+20.4%",
         "2026 trading range": "$49.26 \u2013 $70.98",
         "Beta (5Y)": "0.18"
       },
@@ -370,7 +370,7 @@
         },
         {
           "date": "2026-12",
-          "close": 67.82
+          "close": 68.09
         }
       ],
       "headlines": [],
@@ -456,21 +456,21 @@
       "name": "Company 803",
       "sector": "Financials \u00b7 Regional Banks",
       "currency": "USD",
-      "price": 9.57,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 9.13,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$3.9B",
-        "P/E (trailing)": "64.76",
-        "Forward P/E": "20.70",
-        "Price / book": "0.54",
+        "Market cap": "$3.6B",
+        "P/E (trailing)": "60.96",
+        "Forward P/E": "19.49",
+        "Price / book": "0.51",
         "Operating margin": "16.82%",
         "Net margin": "4.79%",
         "Return on equity": "1.22%",
         "Debt / equity": "1.49",
-        "Dividend yield": "0.41%",
-        "Price change, Jan\u2013Dec 2026": "-27.6%",
-        "2026 trading range": "$9.41 \u2013 $15.44",
+        "Dividend yield": "0.44%",
+        "Price change, Jan\u2013Dec 2026": "-30.9%",
+        "2026 trading range": "$9.12 \u2013 $15.44",
         "Beta (5Y)": "1.09"
       },
       "priceHistory": [
@@ -520,7 +520,7 @@
         },
         {
           "date": "2026-12",
-          "close": 9.57
+          "close": 9.13
         }
       ],
       "headlines": [],
@@ -606,20 +606,20 @@
       "name": "Company 526",
       "sector": "Industrials \u00b7 Electrical Components & Equipment",
       "currency": "USD",
-      "price": 328.26,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electrical components & equipment industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 315.4,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electrical components & equipment industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$9.6B",
-        "P/E (trailing)": "19.03",
-        "Forward P/E": "15.16",
-        "Price / book": "3.24",
+        "Market cap": "$9.3B",
+        "P/E (trailing)": "18.50",
+        "Forward P/E": "14.74",
+        "Price / book": "3.15",
         "Operating margin": "14.70%",
         "Net margin": "11.45%",
         "Return on equity": "18.64%",
         "Debt / equity": "0.27",
         "Dividend yield": "0.25%",
-        "Price change, Jan\u2013Dec 2026": "+6.2%",
+        "Price change, Jan\u2013Dec 2026": "+2.0%",
         "2026 trading range": "$257.04 \u2013 $380.17",
         "Beta (5Y)": "1.23"
       },
@@ -670,7 +670,7 @@
         },
         {
           "date": "2026-12",
-          "close": 328.26
+          "close": 315.4
         }
       ],
       "headlines": [],
@@ -681,20 +681,20 @@
       "name": "Company 416",
       "sector": "Consumer Discretionary \u00b7 Motorcycle Manufacturers",
       "currency": "USD",
-      "price": 31.83,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the motorcycle manufacturers industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 29.75,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the motorcycle manufacturers industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$3.2B",
-        "P/E (trailing)": "n/a (loss-making)",
-        "Forward P/E": "16.35",
-        "Price / book": "1.05",
+        "Market cap": "$3.0B",
+        "P/E (trailing)": "n/a",
+        "Forward P/E": "15.42",
+        "Price / book": "0.99",
         "Operating margin": "-4.26%",
         "Net margin": "-3.31%",
         "Return on equity": "-4.19%",
         "Debt / equity": "0.79",
-        "Dividend yield": "2.38%",
-        "Price change, Jan\u2013Dec 2026": "+60.8%",
+        "Dividend yield": "2.52%",
+        "Price change, Jan\u2013Dec 2026": "+50.3%",
         "2026 trading range": "$17.09 \u2013 $35.38",
         "Beta (5Y)": "1.27"
       },
@@ -745,7 +745,7 @@
         },
         {
           "date": "2026-12",
-          "close": 31.83
+          "close": 29.75
         }
       ],
       "headlines": [],
@@ -906,20 +906,20 @@
       "name": "Company 920",
       "sector": "Consumer Discretionary \u00b7 Education Services",
       "currency": "USD",
-      "price": 167.4,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the education services industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 166.38,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the education services industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
         "Market cap": "$7.8B",
-        "P/E (trailing)": "55.88",
-        "Forward P/E": "54.19",
-        "Price / book": "5.27",
+        "P/E (trailing)": "56.13",
+        "Forward P/E": "54.26",
+        "Price / book": "5.29",
         "Operating margin": "12.69%",
         "Net margin": "12.33%",
         "Return on equity": "10.45%",
         "Debt / equity": "0.06",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "+24.9%",
+        "Price change, Jan\u2013Dec 2026": "+24.1%",
         "2026 trading range": "$87.89 \u2013 $192.92",
         "Beta (5Y)": "0.96"
       },
@@ -970,7 +970,7 @@
         },
         {
           "date": "2026-12",
-          "close": 167.4
+          "close": 166.38
         }
       ],
       "headlines": [],
@@ -981,20 +981,20 @@
       "name": "Company 470",
       "sector": "Consumer Discretionary \u00b7 Automotive Parts & Equipment",
       "currency": "USD",
-      "price": 19.84,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the automotive parts & equipment industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 20.06,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the automotive parts & equipment industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$4.0B",
-        "P/E (trailing)": "10.52",
-        "Forward P/E": "10.03",
-        "Price / book": "1.62",
+        "Market cap": "$4.1B",
+        "P/E (trailing)": "10.75",
+        "Forward P/E": "10.25",
+        "Price / book": "1.66",
         "Operating margin": "18.78%",
         "Net margin": "15.15%",
         "Return on equity": "15.92%",
         "Debt / equity": "0.00",
-        "Dividend yield": "2.45%",
-        "Price change, Jan\u2013Dec 2026": "-13.8%",
+        "Dividend yield": "2.39%",
+        "Price change, Jan\u2013Dec 2026": "-12.8%",
         "2026 trading range": "$18.63 \u2013 $26.48",
         "Beta (5Y)": "0.84"
       },
@@ -1045,7 +1045,7 @@
         },
         {
           "date": "2026-12",
-          "close": 19.84
+          "close": 20.06
         }
       ],
       "headlines": [],
@@ -1056,20 +1056,20 @@
       "name": "Company 656",
       "sector": "Financials \u00b7 Commercial & Residential Mortgage Finance",
       "currency": "USD",
-      "price": 63.31,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the commercial & residential mortgage finance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 62.56,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the commercial & residential mortgage finance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$5.7B",
-        "P/E (trailing)": "8.82",
-        "Forward P/E": "8.41",
-        "Price / book": "1.03",
+        "Market cap": "$5.5B",
+        "P/E (trailing)": "8.57",
+        "Forward P/E": "8.16",
+        "Price / book": "1.00",
         "Operating margin": "61.59%",
         "Net margin": "49.08%",
         "Return on equity": "12.04%",
         "Debt / equity": "0.09",
-        "Dividend yield": "2.17%",
-        "Price change, Jan\u2013Dec 2026": "+0.6%",
+        "Dividend yield": "2.24%",
+        "Price change, Jan\u2013Dec 2026": "-0.6%",
         "2026 trading range": "$55.34 \u2013 $71.84",
         "Beta (5Y)": "0.70"
       },
@@ -1120,7 +1120,7 @@
         },
         {
           "date": "2026-12",
-          "close": 63.31
+          "close": 62.56
         }
       ],
       "headlines": [],
@@ -1131,20 +1131,20 @@
       "name": "Company 834",
       "sector": "Financials \u00b7 Property & Casualty Insurance",
       "currency": "USD",
-      "price": 66.07,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the property & casualty insurance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 62.61,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the property & casualty insurance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$6.1B",
-        "P/E (trailing)": "15.47",
-        "Forward P/E": "24.55",
-        "Price / book": "3.58",
+        "Market cap": "$5.7B",
+        "P/E (trailing)": "14.63",
+        "Forward P/E": "23.22",
+        "Price / book": "3.39",
         "Operating margin": "26.42%",
         "Net margin": "20.34%",
         "Return on equity": "22.13%",
         "Debt / equity": "0.19",
-        "Dividend yield": "7.13%",
-        "Price change, Jan\u2013Dec 2026": "+13.1%",
+        "Dividend yield": "7.54%",
+        "Price change, Jan\u2013Dec 2026": "+7.2%",
         "2026 trading range": "$47.26 \u2013 $72.97",
         "Beta (5Y)": "0.24"
       },
@@ -1195,7 +1195,7 @@
         },
         {
           "date": "2026-12",
-          "close": 66.07
+          "close": 62.61
         }
       ],
       "headlines": [],
@@ -1206,20 +1206,20 @@
       "name": "Company 233",
       "sector": "Energy \u00b7 Oil & Gas Exploration & Production",
       "currency": "USD",
-      "price": 61.31,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas exploration & production industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 55.53,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas exploration & production industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$16.4B",
-        "P/E (trailing)": "12.56",
-        "Forward P/E": "7.25",
-        "Price / book": "1.43",
+        "Market cap": "$14.9B",
+        "P/E (trailing)": "11.40",
+        "Forward P/E": "6.81",
+        "Price / book": "1.29",
         "Operating margin": "31.41%",
         "Net margin": "13.13%",
         "Return on equity": "12.10%",
         "Debt / equity": "0.44",
-        "Dividend yield": "1.96%",
-        "Price change, Jan\u2013Dec 2026": "+41.0%",
+        "Dividend yield": "2.16%",
+        "Price change, Jan\u2013Dec 2026": "+27.7%",
         "2026 trading range": "$36.81 \u2013 $73.62",
         "Beta (5Y)": "0.61"
       },
@@ -1270,7 +1270,7 @@
         },
         {
           "date": "2026-12",
-          "close": 61.31
+          "close": 55.53
         }
       ],
       "headlines": [],
@@ -1281,20 +1281,20 @@
       "name": "Company 748",
       "sector": "Consumer Discretionary \u00b7 Homebuilding",
       "currency": "USD",
-      "price": 142.69,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the homebuilding industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 137.76,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the homebuilding industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
         "Market cap": "$12.4B",
-        "P/E (trailing)": "11.45",
-        "Forward P/E": "11.51",
-        "Price / book": "1.43",
+        "P/E (trailing)": "11.54",
+        "Forward P/E": "12.54",
+        "Price / book": "1.45",
         "Operating margin": "14.29%",
         "Net margin": "10.33%",
         "Return on equity": "13.40%",
         "Debt / equity": "0.33",
-        "Dividend yield": "0.76%",
-        "Price change, Jan\u2013Dec 2026": "-1.2%",
+        "Dividend yield": "0.75%",
+        "Price change, Jan\u2013Dec 2026": "-4.7%",
         "2026 trading range": "$123.15 \u2013 $168.36",
         "Beta (5Y)": "1.28"
       },
@@ -1345,7 +1345,7 @@
         },
         {
           "date": "2026-12",
-          "close": 142.69
+          "close": 137.76
         }
       ],
       "headlines": [],
@@ -1356,20 +1356,20 @@
       "name": "Company 778",
       "sector": "Information Technology \u00b7 Electronic Manufacturing Services",
       "currency": "USD",
-      "price": 68.09,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electronic manufacturing services industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 68.75,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electronic manufacturing services industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$2.7B",
-        "P/E (trailing)": "68.23",
-        "Forward P/E": "29.55",
-        "Price / book": "1.26",
+        "Market cap": "$2.9B",
+        "P/E (trailing)": "73.17",
+        "Forward P/E": "31.68",
+        "Price / book": "1.36",
         "Operating margin": "4.16%",
         "Net margin": "3.65%",
         "Return on equity": "1.90%",
         "Debt / equity": "0.01",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "-26.3%",
+        "Price change, Jan\u2013Dec 2026": "-25.6%",
         "2026 trading range": "$56.55 \u2013 $155.82",
         "Beta (5Y)": "1.03"
       },
@@ -1420,7 +1420,7 @@
         },
         {
           "date": "2026-12",
-          "close": 68.09
+          "close": 68.75
         }
       ],
       "headlines": [],
@@ -1431,20 +1431,20 @@
       "name": "Company 835",
       "sector": "Industrials \u00b7 Building Products",
       "currency": "USD",
-      "price": 136.99,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the building products industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 130.6,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the building products industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
         "Market cap": "$10.1B",
-        "P/E (trailing)": "n/a (loss-making)",
-        "Forward P/E": "17.72",
-        "Price / book": "3.20",
+        "P/E (trailing)": "n/a",
+        "Forward P/E": "17.77",
+        "Price / book": "3.18",
         "Operating margin": "11.72%",
         "Net margin": "-4.42%",
         "Return on equity": "-4.69%",
         "Debt / equity": "1.68",
-        "Dividend yield": "2.53%",
-        "Price change, Jan\u2013Dec 2026": "+14.3%",
+        "Dividend yield": "2.54%",
+        "Price change, Jan\u2013Dec 2026": "+9.0%",
         "2026 trading range": "$98.84 \u2013 $159.91",
         "Beta (5Y)": "1.28"
       },
@@ -1495,7 +1495,7 @@
         },
         {
           "date": "2026-12",
-          "close": 136.99
+          "close": 130.6
         }
       ],
       "headlines": [],
@@ -1581,20 +1581,20 @@
       "name": "Company 269",
       "sector": "Industrials \u00b7 Aerospace & Defense",
       "currency": "USD",
-      "price": 29.62,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the aerospace & defense industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 29.08,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the aerospace & defense industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$9.5B",
-        "P/E (trailing)": "27.99",
-        "Forward P/E": "20.63",
-        "Price / book": "3.39",
+        "Market cap": "$9.4B",
+        "P/E (trailing)": "27.70",
+        "Forward P/E": "20.41",
+        "Price / book": "3.35",
         "Operating margin": "9.74%",
         "Net margin": "5.46%",
         "Return on equity": "12.95%",
         "Debt / equity": "0.97",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "-4.1%",
+        "Price change, Jan\u2013Dec 2026": "-5.9%",
         "2026 trading range": "$19.56 \u2013 $34.48",
         "Beta (5Y)": "0.52"
       },
@@ -1645,7 +1645,7 @@
         },
         {
           "date": "2026-12",
-          "close": 29.62
+          "close": 29.08
         }
       ],
       "headlines": [],
@@ -1656,20 +1656,20 @@
       "name": "Company 560",
       "sector": "Energy \u00b7 Oil & Gas Exploration & Production",
       "currency": "USD",
-      "price": 50.28,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas exploration & production industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 48.24,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas exploration & production industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$11.6B",
-        "P/E (trailing)": "13.18",
-        "Forward P/E": "12.66",
-        "Price / book": "2.38",
+        "Market cap": "$11.3B",
+        "P/E (trailing)": "12.82",
+        "Forward P/E": "12.56",
+        "Price / book": "2.31",
         "Operating margin": "37.02%",
         "Net margin": "26.22%",
         "Return on equity": "19.64%",
         "Debt / equity": "0.19",
-        "Dividend yield": "0.81%",
-        "Price change, Jan\u2013Dec 2026": "+32.8%",
+        "Dividend yield": "0.83%",
+        "Price change, Jan\u2013Dec 2026": "+27.5%",
         "2026 trading range": "$32.68 \u2013 $56.90",
         "Beta (5Y)": "0.65"
       },
@@ -1720,7 +1720,7 @@
         },
         {
           "date": "2026-12",
-          "close": 50.28
+          "close": 48.24
         }
       ],
       "headlines": [],
@@ -1731,20 +1731,20 @@
       "name": "Company 659",
       "sector": "Health Care \u00b7 Life Sciences Tools & Services",
       "currency": "USD",
-      "price": 13.71,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the life sciences tools & services industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 13.41,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the life sciences tools & services industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$9.7B",
-        "P/E (trailing)": "28.74",
-        "Forward P/E": "16.38",
-        "Price / book": "1.66",
+        "Market cap": "$9.1B",
+        "P/E (trailing)": "26.91",
+        "Forward P/E": "15.45",
+        "Price / book": "1.56",
         "Operating margin": "7.96%",
         "Net margin": "5.08%",
         "Return on equity": "5.91%",
         "Debt / equity": "0.63",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "+25.5%",
+        "Price change, Jan\u2013Dec 2026": "+22.8%",
         "2026 trading range": "$7.26 \u2013 $17.45",
         "Beta (5Y)": "0.96"
       },
@@ -1795,7 +1795,7 @@
         },
         {
           "date": "2026-12",
-          "close": 13.71
+          "close": 13.41
         }
       ],
       "headlines": [],
@@ -1806,20 +1806,20 @@
       "name": "Company 890",
       "sector": "Industrials \u00b7 Human Resource & Employment Services",
       "currency": "USD",
-      "price": 261.33,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the human resource & employment services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 244.16,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the human resource & employment services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$11.6B",
-        "P/E (trailing)": "25.26",
-        "Forward P/E": "17.62",
-        "Price / book": "16.14",
+        "Market cap": "$10.8B",
+        "P/E (trailing)": "23.55",
+        "Forward P/E": "16.42",
+        "Price / book": "15.04",
         "Operating margin": "33.89%",
         "Net margin": "23.28%",
         "Return on equity": "42.21%",
         "Debt / equity": "1.16",
-        "Dividend yield": "0.57%",
-        "Price change, Jan\u2013Dec 2026": "+93.9%",
+        "Dividend yield": "0.61%",
+        "Price change, Jan\u2013Dec 2026": "+81.2%",
         "2026 trading range": "$104.90 \u2013 $275.22",
         "Beta (5Y)": "0.75"
       },
@@ -1870,7 +1870,7 @@
         },
         {
           "date": "2026-12",
-          "close": 261.33
+          "close": 244.16
         }
       ],
       "headlines": [],
@@ -1956,20 +1956,20 @@
       "name": "Company 159",
       "sector": "Information Technology \u00b7 Systems Software",
       "currency": "USD",
-      "price": 242.1,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the systems software industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 232.44,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the systems software industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$8.8B",
-        "P/E (trailing)": "41.89",
-        "Forward P/E": "29.43",
-        "Price / book": "13.57",
+        "Market cap": "$8.1B",
+        "P/E (trailing)": "38.74",
+        "Forward P/E": "27.21",
+        "Price / book": "12.55",
         "Operating margin": "34.46%",
         "Net margin": "29.59%",
         "Return on equity": "36.28%",
         "Debt / equity": "0.08",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "+83.5%",
+        "Price change, Jan\u2013Dec 2026": "+76.2%",
         "2026 trading range": "$74.51 \u2013 $255.98",
         "Beta (5Y)": "0.56"
       },
@@ -2020,7 +2020,7 @@
         },
         {
           "date": "2026-12",
-          "close": 242.1
+          "close": 232.44
         }
       ],
       "headlines": [],
@@ -2031,20 +2031,20 @@
       "name": "Company 615",
       "sector": "Industrials \u00b7 Aerospace & Defense",
       "currency": "USD",
-      "price": 342.42,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the aerospace & defense industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 331.23,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the aerospace & defense industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$10.8B",
-        "P/E (trailing)": "26.06",
-        "Forward P/E": "25.70",
-        "Price / book": "4.71",
+        "Market cap": "$10.4B",
+        "P/E (trailing)": "25.27",
+        "Forward P/E": "24.92",
+        "Price / book": "4.57",
         "Operating margin": "11.53%",
         "Net margin": "9.28%",
         "Return on equity": "19.63%",
         "Debt / equity": "0.49",
-        "Dividend yield": "0.35%",
-        "Price change, Jan\u2013Dec 2026": "+12.1%",
+        "Dividend yield": "0.36%",
+        "Price change, Jan\u2013Dec 2026": "+8.5%",
         "2026 trading range": "$243.66 \u2013 $448.85",
         "Beta (5Y)": "1.02"
       },
@@ -2095,7 +2095,7 @@
         },
         {
           "date": "2026-12",
-          "close": 342.42
+          "close": 331.23
         }
       ],
       "headlines": [],
@@ -2106,20 +2106,20 @@
       "name": "Company 669",
       "sector": "Industrials \u00b7 Air Freight & Logistics",
       "currency": "USD",
-      "price": 58.29,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the air freight & logistics industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 56.58,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the air freight & logistics industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$6.6B",
-        "P/E (trailing)": "49.22",
-        "Forward P/E": "16.75",
-        "Price / book": "2.19",
+        "Market cap": "$6.4B",
+        "P/E (trailing)": "48.00",
+        "Forward P/E": "16.30",
+        "Price / book": "2.14",
         "Operating margin": "3.35%",
         "Net margin": "0.98%",
         "Return on equity": "4.66%",
         "Debt / equity": "1.92",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "+3.0%",
+        "Price change, Jan\u2013Dec 2026": "-0.0%",
         "2026 trading range": "$43.61 \u2013 $66.85",
         "Beta (5Y)": "1.47"
       },
@@ -2170,7 +2170,7 @@
         },
         {
           "date": "2026-12",
-          "close": 58.29
+          "close": 56.58
         }
       ],
       "headlines": [],
@@ -2256,22 +2256,22 @@
       "name": "Company 770",
       "sector": "Materials \u00b7 Construction Materials",
       "currency": "USD",
-      "price": 26.58,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the construction materials industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 25.85,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the construction materials industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$15.7B",
-        "P/E (trailing)": "44.26",
-        "Forward P/E": "19.32",
-        "Price / book": "2.33",
+        "Market cap": "$14.6B",
+        "P/E (trailing)": "42.71",
+        "Forward P/E": "18.11",
+        "Price / book": "2.18",
         "Operating margin": "16.51%",
         "Net margin": "6.22%",
         "Return on equity": "5.46%",
         "Debt / equity": "0.63",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "+15.6%",
+        "Price change, Jan\u2013Dec 2026": "+12.4%",
         "2026 trading range": "$17.36 \u2013 $31.43",
-        "Beta (5Y)": "1.12"
+        "Beta (5Y)": "1.06"
       },
       "priceHistory": [
         {
@@ -2320,7 +2320,7 @@
         },
         {
           "date": "2026-12",
-          "close": 26.58
+          "close": 25.85
         }
       ],
       "headlines": [],
@@ -2331,20 +2331,20 @@
       "name": "Company 164",
       "sector": "Materials \u00b7 Construction Materials",
       "currency": "USD",
-      "price": 187.84,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the construction materials industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 182.63,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the construction materials industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
         "Market cap": "$5.5B",
-        "P/E (trailing)": "15.14",
-        "Forward P/E": "16.31",
-        "Price / book": "3.62",
+        "P/E (trailing)": "15.20",
+        "Forward P/E": "16.37",
+        "Price / book": "3.63",
         "Operating margin": "21.76%",
         "Net margin": "16.11%",
         "Return on equity": "24.54%",
         "Debt / equity": "1.17",
         "Dividend yield": "0.55%",
-        "Price change, Jan\u2013Dec 2026": "-7.8%",
+        "Price change, Jan\u2013Dec 2026": "-10.4%",
         "2026 trading range": "$160.02 \u2013 $245.53",
         "Beta (5Y)": "1.29"
       },
@@ -2395,7 +2395,7 @@
         },
         {
           "date": "2026-12",
-          "close": 187.84
+          "close": 182.63
         }
       ],
       "headlines": [],
@@ -2556,20 +2556,20 @@
       "name": "Company 208",
       "sector": "Industrials \u00b7 Construction Machinery & Heavy Transportation Equipment",
       "currency": "USD",
-      "price": 138.91,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the construction machinery & heavy transportation equipment industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 132.53,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the construction machinery & heavy transportation equipment industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$8.3B",
-        "P/E (trailing)": "17.25",
-        "Forward P/E": "11.86",
-        "Price / book": "1.84",
+        "Market cap": "$8.1B",
+        "P/E (trailing)": "16.76",
+        "Forward P/E": "11.53",
+        "Price / book": "1.78",
         "Operating margin": "6.89%",
         "Net margin": "4.63%",
         "Return on equity": "10.97%",
         "Debt / equity": "0.24",
-        "Dividend yield": "1.67%",
-        "Price change, Jan\u2013Dec 2026": "-3.4%",
+        "Dividend yield": "1.72%",
+        "Price change, Jan\u2013Dec 2026": "-7.9%",
         "2026 trading range": "$116.77 \u2013 $180.49",
         "Beta (5Y)": "1.24"
       },
@@ -2620,7 +2620,7 @@
         },
         {
           "date": "2026-12",
-          "close": 138.91
+          "close": 132.53
         }
       ],
       "headlines": [],
@@ -2631,20 +2631,20 @@
       "name": "Company 444",
       "sector": "Industrials \u00b7 Construction & Engineering",
       "currency": "USD",
-      "price": 178.0,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the construction & engineering industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 172.73,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the construction & engineering industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
         "Market cap": "$5.2B",
-        "P/E (trailing)": "16.34",
-        "Forward P/E": "9.36",
+        "P/E (trailing)": "16.33",
+        "Forward P/E": "9.35",
         "Price / book": "2.49",
         "Operating margin": "7.62%",
         "Net margin": "4.27%",
         "Return on equity": "17.99%",
         "Debt / equity": "1.48",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "-51.2%",
+        "Price change, Jan\u2013Dec 2026": "-52.6%",
         "2026 trading range": "$164.06 \u2013 $566.47",
         "Beta (5Y)": "1.61"
       },
@@ -2695,7 +2695,7 @@
         },
         {
           "date": "2026-12",
-          "close": 178.0
+          "close": 172.73
         }
       ],
       "headlines": [],
@@ -2706,20 +2706,20 @@
       "name": "Company 493",
       "sector": "Industrials \u00b7 Electrical Components & Equipment",
       "currency": "USD",
-      "price": 137.38,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electrical components & equipment industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 132.67,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electrical components & equipment industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$4.8B",
-        "P/E (trailing)": "13.43",
-        "Forward P/E": "9.83",
-        "Price / book": "2.52",
+        "Market cap": "$4.7B",
+        "P/E (trailing)": "13.31",
+        "Forward P/E": "9.74",
+        "Price / book": "2.49",
         "Operating margin": "13.99%",
         "Net margin": "9.85%",
         "Return on equity": "19.79%",
         "Debt / equity": "0.46",
-        "Dividend yield": "0.86%",
-        "Price change, Jan\u2013Dec 2026": "-23.8%",
+        "Dividend yield": "0.87%",
+        "Price change, Jan\u2013Dec 2026": "-26.4%",
         "2026 trading range": "$122.60 \u2013 $244.30",
         "Beta (5Y)": "1.25"
       },
@@ -2770,7 +2770,7 @@
         },
         {
           "date": "2026-12",
-          "close": 137.38
+          "close": 132.67
         }
       ],
       "headlines": [],
@@ -2781,20 +2781,20 @@
       "name": "Company 587",
       "sector": "Health Care \u00b7 Pharmaceuticals",
       "currency": "USD",
-      "price": 255.33,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the pharmaceuticals industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 245.63,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the pharmaceuticals industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$16.2B",
-        "P/E (trailing)": "81.48",
-        "Forward P/E": "9.61",
-        "Price / book": "3.86",
+        "Market cap": "$15.8B",
+        "P/E (trailing)": "79.28",
+        "Forward P/E": "9.35",
+        "Price / book": "3.76",
         "Operating margin": "27.39%",
         "Net margin": "4.37%",
         "Return on equity": "5.05%",
         "Debt / equity": "1.35",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "+55.2%",
+        "Price change, Jan\u2013Dec 2026": "+49.3%",
         "2026 trading range": "$156.95 \u2013 $266.38",
         "Beta (5Y)": "0.32"
       },
@@ -2845,7 +2845,7 @@
         },
         {
           "date": "2026-12",
-          "close": 255.33
+          "close": 245.63
         }
       ],
       "headlines": [],
@@ -2931,20 +2931,20 @@
       "name": "Company 496",
       "sector": "Communication Services \u00b7 Interactive Media & Services",
       "currency": "USD",
-      "price": 20.16,
-      "asOf": "2026-12-09",
-      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the interactive media & services industry, part of the Communication Services sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+      "price": 20.5,
+      "asOf": "2026-12-11",
+      "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the interactive media & services industry, part of the Communication Services sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
       "metrics": {
-        "Market cap": "$11.6B",
-        "P/E (trailing)": "68.89",
-        "Forward P/E": "9.49",
-        "Price / book": "3.72",
+        "Market cap": "$11.8B",
+        "P/E (trailing)": "69.94",
+        "Forward P/E": "9.65",
+        "Price / book": "3.78",
         "Operating margin": "5.59%",
         "Net margin": "3.81%",
         "Return on equity": "4.50%",
         "Debt / equity": "0.39",
         "Dividend yield": "n/a",
-        "Price change, Jan\u2013Dec 2026": "-8.9%",
+        "Price change, Jan\u2013Dec 2026": "-7.4%",
         "2026 trading range": "$13.84 \u2013 $27.74",
         "Beta (5Y)": "0.93"
       },
@@ -2995,7 +2995,7 @@
         },
         {
           "date": "2026-12",
-          "close": 20.16
+          "close": 20.5
         }
       ],
       "headlines": [],
@@ -3087,20 +3087,20 @@
           "name": "Company 494",
           "sector": "Industrials \u00b7 Research & Consulting Services",
           "currency": "USD",
-          "price": 76.24,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the research & consulting services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 73.92,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the research & consulting services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$14.9B",
-            "P/E (trailing)": "18.98",
-            "Forward P/E": "15.23",
-            "Price / book": "3.07",
+            "Market cap": "$14.1B",
+            "P/E (trailing)": "18.00",
+            "Forward P/E": "14.48",
+            "Price / book": "2.91",
             "Operating margin": "19.35%",
             "Net margin": "15.83%",
             "Return on equity": "16.96%",
             "Debt / equity": "1.10",
-            "Dividend yield": "0.69%",
-            "Price change, Jan\u2013Dec 2026": "-3.5%",
+            "Dividend yield": "0.73%",
+            "Price change, Jan\u2013Dec 2026": "-6.5%",
             "2026 trading range": "$60.96 \u2013 $89.12",
             "Beta (5Y)": "1.54"
           },
@@ -3151,7 +3151,7 @@
             },
             {
               "date": "2026-12",
-              "close": 76.24
+              "close": 73.92
             }
           ],
           "headlines": []
@@ -3161,20 +3161,20 @@
           "name": "Company 429",
           "sector": "Industrials \u00b7 Trading Companies & Distributors",
           "currency": "USD",
-          "price": 321.44,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the trading companies & distributors industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 297.39,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the trading companies & distributors industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$15.2B",
-            "P/E (trailing)": "19.34",
-            "Forward P/E": "14.76",
-            "Price / book": "2.79",
+            "Market cap": "$14.5B",
+            "P/E (trailing)": "18.46",
+            "Forward P/E": "14.09",
+            "Price / book": "2.66",
             "Operating margin": "5.89%",
             "Net margin": "3.04%",
             "Return on equity": "15.44%",
             "Debt / equity": "1.25",
-            "Dividend yield": "0.64%",
-            "Price change, Jan\u2013Dec 2026": "+11.1%",
+            "Dividend yield": "0.67%",
+            "Price change, Jan\u2013Dec 2026": "+2.8%",
             "2026 trading range": "$244.08 \u2013 $388.64",
             "Beta (5Y)": "1.57"
           },
@@ -3225,7 +3225,7 @@
             },
             {
               "date": "2026-12",
-              "close": 321.44
+              "close": 297.39
             }
           ],
           "headlines": []
@@ -3242,20 +3242,20 @@
           "name": "Company 539",
           "sector": "Financials \u00b7 Reinsurance",
           "currency": "USD",
-          "price": 329.59,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the reinsurance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 319.36,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the reinsurance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$13.4B",
-            "P/E (trailing)": "9.28",
-            "Forward P/E": "7.85",
-            "Price / book": "1.27",
+            "Market cap": "$12.9B",
+            "P/E (trailing)": "8.96",
+            "Forward P/E": "7.58",
+            "Price / book": "1.23",
             "Operating margin": "31.64%",
             "Net margin": "16.20%",
             "Return on equity": "13.98%",
             "Debt / equity": "0.12",
-            "Dividend yield": "0.50%",
-            "Price change, Jan\u2013Dec 2026": "+17.0%",
+            "Dividend yield": "0.51%",
+            "Price change, Jan\u2013Dec 2026": "+13.4%",
             "2026 trading range": "$268.46 \u2013 $363.84",
             "Beta (5Y)": "0.13"
           },
@@ -3306,7 +3306,7 @@
             },
             {
               "date": "2026-12",
-              "close": 329.59
+              "close": 319.36
             }
           ],
           "headlines": []
@@ -3316,20 +3316,20 @@
           "name": "Company 384",
           "sector": "Financials \u00b7 Asset Management & Custody Banks",
           "currency": "USD",
-          "price": 106.28,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the asset management & custody banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 101.58,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the asset management & custody banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$12.8B",
-            "P/E (trailing)": "18.70",
-            "Forward P/E": "15.62",
-            "Price / book": "5.09",
+            "Market cap": "$12.1B",
+            "P/E (trailing)": "17.67",
+            "Forward P/E": "14.76",
+            "Price / book": "4.81",
             "Operating margin": "29.23%",
             "Net margin": "28.06%",
             "Return on equity": "27.26%",
             "Debt / equity": "0.02",
-            "Dividend yield": "0.97%",
-            "Price change, Jan\u2013Dec 2026": "+21.0%",
+            "Dividend yield": "1.02%",
+            "Price change, Jan\u2013Dec 2026": "+15.6%",
             "2026 trading range": "$75.08 \u2013 $112.15",
             "Beta (5Y)": "0.95"
           },
@@ -3380,7 +3380,7 @@
             },
             {
               "date": "2026-12",
-              "close": 106.28
+              "close": 101.58
             }
           ],
           "headlines": []
@@ -3390,20 +3390,20 @@
           "name": "Company 523",
           "sector": "Financials \u00b7 Regional Banks",
           "currency": "USD",
-          "price": 89.07,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 84.65,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$13.8B",
-            "P/E (trailing)": "12.45",
-            "Forward P/E": "8.09",
-            "Price / book": "0.99",
+            "Market cap": "$12.7B",
+            "P/E (trailing)": "11.54",
+            "Forward P/E": "7.50",
+            "Price / book": "0.92",
             "Operating margin": "46.33%",
             "Net margin": "25.54%",
             "Return on equity": "9.56%",
             "Debt / equity": "0.75",
-            "Dividend yield": "2.19%",
-            "Price change, Jan\u2013Dec 2026": "-6.3%",
+            "Dividend yield": "2.36%",
+            "Price change, Jan\u2013Dec 2026": "-11.0%",
             "2026 trading range": "$81.08 \u2013 $110.33",
             "Beta (5Y)": "1.04"
           },
@@ -3454,7 +3454,7 @@
             },
             {
               "date": "2026-12",
-              "close": 89.07
+              "close": 84.65
             }
           ],
           "headlines": []
@@ -3471,20 +3471,20 @@
           "name": "Company 430",
           "sector": "Consumer Discretionary \u00b7 Specialized Consumer Services",
           "currency": "USD",
-          "price": 73.79,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the specialized consumer services industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 72.76,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the specialized consumer services industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$10.0B",
-            "P/E (trailing)": "18.35",
-            "Forward P/E": "17.47",
-            "Price / book": "6.38",
+            "Market cap": "$9.9B",
+            "P/E (trailing)": "18.08",
+            "Forward P/E": "17.22",
+            "Price / book": "6.29",
             "Operating margin": "22.48%",
             "Net margin": "12.70%",
             "Return on equity": "35.74%",
             "Debt / equity": "3.28",
-            "Dividend yield": "1.95%",
-            "Price change, Jan\u2013Dec 2026": "-8.3%",
+            "Dividend yield": "1.98%",
+            "Price change, Jan\u2013Dec 2026": "-9.5%",
             "2026 trading range": "$68.41 \u2013 $90.99",
             "Beta (5Y)": "0.78"
           },
@@ -3535,7 +3535,7 @@
             },
             {
               "date": "2026-12",
-              "close": 73.79
+              "close": 72.76
             }
           ],
           "headlines": []
@@ -3545,20 +3545,20 @@
           "name": "Company 691",
           "sector": "Consumer Discretionary \u00b7 Other Specialty Retail",
           "currency": "USD",
-          "price": 196.55,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the other specialty retail industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 192.58,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the other specialty retail industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$10.4B",
-            "P/E (trailing)": "16.15",
-            "Forward P/E": "17.79",
-            "Price / book": "4.80",
+            "Market cap": "$10.3B",
+            "P/E (trailing)": "15.97",
+            "Forward P/E": "17.59",
+            "Price / book": "4.75",
             "Operating margin": "12.21%",
             "Net margin": "11.96%",
             "Return on equity": "32.44%",
             "Debt / equity": "0.95",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+2.6%",
+            "Price change, Jan\u2013Dec 2026": "+0.5%",
             "2026 trading range": "$173.10 \u2013 $263.88",
             "Beta (5Y)": "0.93"
           },
@@ -3609,7 +3609,7 @@
             },
             {
               "date": "2026-12",
-              "close": 196.55
+              "close": 192.58
             }
           ],
           "headlines": []
@@ -3619,20 +3619,20 @@
           "name": "Company 512",
           "sector": "Consumer Discretionary \u00b7 Other Specialty Retail",
           "currency": "USD",
-          "price": 139.67,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the other specialty retail industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 133.66,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the other specialty retail industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$11.8B",
-            "P/E (trailing)": "13.68",
-            "Forward P/E": "11.24",
-            "Price / book": "2.38",
+            "Market cap": "$11.1B",
+            "P/E (trailing)": "12.92",
+            "Forward P/E": "10.53",
+            "Price / book": "2.25",
             "Operating margin": "7.41%",
             "Net margin": "4.18%",
             "Return on equity": "17.75%",
             "Debt / equity": "1.83",
-            "Dividend yield": "3.53%",
-            "Price change, Jan\u2013Dec 2026": "-30.9%",
+            "Dividend yield": "3.74%",
+            "Price change, Jan\u2013Dec 2026": "-33.8%",
             "2026 trading range": "$120.15 \u2013 $244.38",
             "Beta (5Y)": "1.07"
           },
@@ -3683,7 +3683,7 @@
             },
             {
               "date": "2026-12",
-              "close": 139.67
+              "close": 133.66
             }
           ],
           "headlines": []
@@ -3700,20 +3700,20 @@
           "name": "Company 135",
           "sector": "Information Technology \u00b7 Semiconductor Materials & Equipment",
           "currency": "USD",
-          "price": 78.0,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the semiconductor materials & equipment industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 76.67,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the semiconductor materials & equipment industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$6.0B",
-            "P/E (trailing)": "35.22",
-            "Forward P/E": "18.91",
-            "Price / book": "5.08",
+            "P/E (trailing)": "35.27",
+            "Forward P/E": "18.94",
+            "Price / book": "5.09",
             "Operating margin": "22.03%",
             "Net margin": "17.72%",
             "Return on equity": "15.85%",
             "Debt / equity": "0.02",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+10.7%",
+            "Price change, Jan\u2013Dec 2026": "+8.8%",
             "2026 trading range": "$57.85 \u2013 $160.27",
             "Beta (5Y)": "1.30"
           },
@@ -3764,7 +3764,7 @@
             },
             {
               "date": "2026-12",
-              "close": 78.0
+              "close": 76.67
             }
           ],
           "headlines": []
@@ -3774,20 +3774,20 @@
           "name": "Company 458",
           "sector": "Information Technology \u00b7 Electronic Equipment & Instruments",
           "currency": "USD",
-          "price": 45.0,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electronic equipment & instruments industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 43.89,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electronic equipment & instruments industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$6.0B",
-            "P/E (trailing)": "18.57",
-            "Forward P/E": "11.81",
-            "Price / book": "5.05",
+            "Market cap": "$5.8B",
+            "P/E (trailing)": "17.89",
+            "Forward P/E": "11.37",
+            "Price / book": "4.86",
             "Operating margin": "19.36%",
             "Net margin": "11.28%",
             "Return on equity": "28.04%",
             "Debt / equity": "1.59",
-            "Dividend yield": "0.22%",
-            "Price change, Jan\u2013Dec 2026": "+20.0%",
+            "Dividend yield": "0.23%",
+            "Price change, Jan\u2013Dec 2026": "+17.0%",
             "2026 trading range": "$27.25 \u2013 $48.20",
             "Beta (5Y)": "1.02"
           },
@@ -3838,7 +3838,7 @@
             },
             {
               "date": "2026-12",
-              "close": 45.0
+              "close": 43.89
             }
           ],
           "headlines": []
@@ -3848,20 +3848,20 @@
           "name": "Company 912",
           "sector": "Information Technology \u00b7 Semiconductors",
           "currency": "USD",
-          "price": 30.04,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the semiconductors industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 29.83,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the semiconductors industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.5B",
-            "P/E (trailing)": "176.09",
-            "Forward P/E": "23.05",
-            "Price / book": "5.46",
+            "Market cap": "$5.6B",
+            "P/E (trailing)": "179.03",
+            "Forward P/E": "23.44",
+            "Price / book": "5.55",
             "Operating margin": "9.50%",
             "Net margin": "3.07%",
             "Return on equity": "3.20%",
             "Debt / equity": "0.30",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-18.6%",
+            "Price change, Jan\u2013Dec 2026": "-19.2%",
             "2026 trading range": "$25.03 \u2013 $71.77",
             "Beta (5Y)": "2.04"
           },
@@ -3912,7 +3912,7 @@
             },
             {
               "date": "2026-12",
-              "close": 30.04
+              "close": 29.83
             }
           ],
           "headlines": []
@@ -3929,20 +3929,20 @@
           "name": "Company 485",
           "sector": "Health Care \u00b7 Biotechnology",
           "currency": "USD",
-          "price": 360.8,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the biotechnology industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 353.03,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the biotechnology industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$10.5B",
-            "P/E (trailing)": "48.33",
-            "Forward P/E": "40.45",
-            "Price / book": "7.34",
+            "P/E (trailing)": "47.95",
+            "Forward P/E": "40.13",
+            "Price / book": "7.29",
             "Operating margin": "48.41%",
             "Net margin": "47.91%",
             "Return on equity": "17.50%",
             "Debt / equity": "0.01",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+29.2%",
+            "Price change, Jan\u2013Dec 2026": "+26.4%",
             "2026 trading range": "$235.60 \u2013 $382.54",
             "Beta (5Y)": "0.63"
           },
@@ -3993,7 +3993,7 @@
             },
             {
               "date": "2026-12",
-              "close": 360.8
+              "close": 353.03
             }
           ],
           "headlines": []
@@ -4003,20 +4003,20 @@
           "name": "Company 709",
           "sector": "Health Care \u00b7 Managed Health Care",
           "currency": "USD",
-          "price": 220.08,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the managed health care industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 209.83,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the managed health care industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$10.8B",
-            "P/E (trailing)": "n/a (loss-making)",
-            "Forward P/E": "25.26",
-            "Price / book": "2.60",
+            "Market cap": "$10.9B",
+            "P/E (trailing)": "n/a",
+            "Forward P/E": "25.48",
+            "Price / book": "2.63",
             "Operating margin": "0.64%",
             "Net margin": "-0.11%",
             "Return on equity": "-1.15%",
             "Debt / equity": "0.95",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+22.5%",
+            "Price change, Jan\u2013Dec 2026": "+16.8%",
             "2026 trading range": "$121.06 \u2013 $244.89",
             "Beta (5Y)": "0.73"
           },
@@ -4067,7 +4067,7 @@
             },
             {
               "date": "2026-12",
-              "close": 220.08
+              "close": 209.83
             }
           ],
           "headlines": []
@@ -4077,20 +4077,20 @@
           "name": "Company 329",
           "sector": "Health Care \u00b7 Health Care Equipment",
           "currency": "USD",
-          "price": 75.63,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the health care equipment industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 78.14,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the health care equipment industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$10.0B",
-            "P/E (trailing)": "18.55",
-            "Forward P/E": "14.59",
-            "Price / book": "2.08",
+            "Market cap": "$10.3B",
+            "P/E (trailing)": "19.25",
+            "Forward P/E": "15.14",
+            "Price / book": "2.16",
             "Operating margin": "23.76%",
             "Net margin": "17.76%",
             "Return on equity": "12.13%",
             "Debt / equity": "0.02",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-16.6%",
+            "Price change, Jan\u2013Dec 2026": "-13.8%",
             "2026 trading range": "$66.63 \u2013 $101.40",
             "Beta (5Y)": "0.96"
           },
@@ -4141,7 +4141,7 @@
             },
             {
               "date": "2026-12",
-              "close": 75.63
+              "close": 78.14
             }
           ],
           "headlines": []
@@ -4158,20 +4158,20 @@
           "name": "Company 931",
           "sector": "Materials \u00b7 Specialty Chemicals",
           "currency": "USD",
-          "price": 106.6,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the specialty chemicals industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 105.94,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the specialty chemicals industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$13.4B",
-            "P/E (trailing)": "19.46",
-            "Forward P/E": "17.21",
-            "Price / book": "3.85",
+            "Market cap": "$13.5B",
+            "P/E (trailing)": "19.63",
+            "Forward P/E": "17.35",
+            "Price / book": "3.88",
             "Operating margin": "12.81%",
             "Net margin": "8.66%",
             "Return on equity": "21.15%",
             "Debt / equity": "0.79",
-            "Dividend yield": "2.17%",
-            "Price change, Jan\u2013Dec 2026": "-0.3%",
+            "Dividend yield": "2.15%",
+            "Price change, Jan\u2013Dec 2026": "-1.0%",
             "2026 trading range": "$92.92 \u2013 $121.78",
             "Beta (5Y)": "0.99"
           },
@@ -4222,7 +4222,7 @@
             },
             {
               "date": "2026-12",
-              "close": 106.6
+              "close": 105.94
             }
           ],
           "headlines": []
@@ -4232,20 +4232,20 @@
           "name": "Company 303",
           "sector": "Materials \u00b7 Gold Mining",
           "currency": "USD",
-          "price": 13.66,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the gold mining industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 12.67,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the gold mining industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$13.6B",
-            "P/E (trailing)": "16.29",
-            "Forward P/E": "9.11",
-            "Price / book": "1.30",
+            "Market cap": "$12.9B",
+            "P/E (trailing)": "15.55",
+            "Forward P/E": "8.70",
+            "Price / book": "1.24",
             "Operating margin": "30.18%",
             "Net margin": "19.25%",
             "Return on equity": "10.26%",
             "Debt / equity": "0.07",
-            "Dividend yield": "0.30%",
-            "Price change, Jan\u2013Dec 2026": "-33.2%",
+            "Dividend yield": "0.32%",
+            "Price change, Jan\u2013Dec 2026": "-38.0%",
             "2026 trading range": "$10.39 \u2013 $27.77",
             "Beta (5Y)": "1.44"
           },
@@ -4296,7 +4296,7 @@
             },
             {
               "date": "2026-12",
-              "close": 13.66
+              "close": 12.67
             }
           ],
           "headlines": []
@@ -4306,20 +4306,20 @@
           "name": "Company 219",
           "sector": "Materials \u00b7 Paper & Plastic Packaging Products & Materials",
           "currency": "USD",
-          "price": 123.61,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the paper & plastic packaging products & materials industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 123.38,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the paper & plastic packaging products & materials industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$13.3B",
-            "P/E (trailing)": "17.47",
-            "Forward P/E": "14.28",
-            "Price / book": "4.54",
+            "Market cap": "$13.2B",
+            "P/E (trailing)": "17.26",
+            "Forward P/E": "14.11",
+            "Price / book": "4.49",
             "Operating margin": "11.95%",
             "Net margin": "5.78%",
             "Return on equity": "27.13%",
             "Debt / equity": "1.75",
-            "Dividend yield": "1.12%",
-            "Price change, Jan\u2013Dec 2026": "+18.1%",
+            "Dividend yield": "1.14%",
+            "Price change, Jan\u2013Dec 2026": "+17.9%",
             "2026 trading range": "$91.31 \u2013 $126.36",
             "Beta (5Y)": "0.53"
           },
@@ -4370,7 +4370,7 @@
             },
             {
               "date": "2026-12",
-              "close": 123.61
+              "close": 123.38
             }
           ],
           "headlines": []
@@ -4387,20 +4387,20 @@
           "name": "Company 582",
           "sector": "Energy \u00b7 Oil & Gas Exploration & Production",
           "currency": "USD",
-          "price": 35.97,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas exploration & production industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 33.47,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas exploration & production industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.1B",
-            "P/E (trailing)": "5.72",
-            "Forward P/E": "9.78",
-            "Price / book": "1.07",
+            "Market cap": "$4.8B",
+            "P/E (trailing)": "5.34",
+            "Forward P/E": "9.59",
+            "Price / book": "1.00",
             "Operating margin": "60.73%",
             "Net margin": "43.35%",
             "Return on equity": "20.39%",
             "Debt / equity": "0.50",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-7.3%",
+            "Price change, Jan\u2013Dec 2026": "-13.7%",
             "2026 trading range": "$30.78 \u2013 $43.62",
             "Beta (5Y)": "0.60"
           },
@@ -4451,7 +4451,7 @@
             },
             {
               "date": "2026-12",
-              "close": 35.97
+              "close": 33.47
             }
           ],
           "headlines": []
@@ -4461,20 +4461,20 @@
           "name": "Company 374",
           "sector": "Energy \u00b7 Oil & Gas Exploration & Production",
           "currency": "USD",
-          "price": 47.85,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas exploration & production industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 42.61,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas exploration & production industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$6.0B",
-            "P/E (trailing)": "8.38",
-            "Forward P/E": "4.90",
-            "Price / book": "0.99",
+            "Market cap": "$5.3B",
+            "P/E (trailing)": "7.36",
+            "Forward P/E": "4.36",
+            "Price / book": "0.87",
             "Operating margin": "28.29%",
             "Net margin": "16.67%",
             "Return on equity": "13.18%",
             "Debt / equity": "0.79",
-            "Dividend yield": "3.61%",
-            "Price change, Jan\u2013Dec 2026": "+5.8%",
+            "Dividend yield": "4.11%",
+            "Price change, Jan\u2013Dec 2026": "-5.8%",
             "2026 trading range": "$39.72 \u2013 $66.84",
             "Beta (5Y)": "0.98"
           },
@@ -4525,7 +4525,7 @@
             },
             {
               "date": "2026-12",
-              "close": 47.85
+              "close": 42.61
             }
           ],
           "headlines": []
@@ -4535,20 +4535,20 @@
           "name": "Company 454",
           "sector": "Energy \u00b7 Oil & Gas Equipment & Services",
           "currency": "USD",
-          "price": 81.98,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas equipment & services industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 74.5,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas equipment & services industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$6.0B",
-            "P/E (trailing)": "14.64",
-            "Forward P/E": "13.15",
-            "Price / book": "3.05",
+            "Market cap": "$5.4B",
+            "P/E (trailing)": "13.27",
+            "Forward P/E": "11.63",
+            "Price / book": "2.76",
             "Operating margin": "13.16%",
             "Net margin": "8.64%",
             "Return on equity": "23.32%",
             "Debt / equity": "0.82",
-            "Dividend yield": "1.34%",
-            "Price change, Jan\u2013Dec 2026": "-12.9%",
+            "Dividend yield": "1.48%",
+            "Price change, Jan\u2013Dec 2026": "-20.8%",
             "2026 trading range": "$72.40 \u2013 $113.15",
             "Beta (5Y)": "0.87"
           },
@@ -4599,7 +4599,7 @@
             },
             {
               "date": "2026-12",
-              "close": 81.98
+              "close": 74.5
             }
           ],
           "headlines": []
@@ -4616,20 +4616,20 @@
           "name": "Company 204",
           "sector": "Consumer Staples \u00b7 Food Retail",
           "currency": "USD",
-          "price": 12.46,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the food retail industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 11.84,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the food retail industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.8B",
-            "P/E (trailing)": "n/a (loss-making)",
-            "Forward P/E": "7.46",
-            "Price / book": "4.11",
+            "Market cap": "$5.6B",
+            "P/E (trailing)": "n/a",
+            "Forward P/E": "7.13",
+            "Price / book": "3.93",
             "Operating margin": "1.89%",
             "Net margin": "-0.06%",
             "Return on equity": "-2.27%",
             "Debt / equity": "11.11",
-            "Dividend yield": "5.49%",
-            "Price change, Jan\u2013Dec 2026": "-25.2%",
+            "Dividend yield": "5.74%",
+            "Price change, Jan\u2013Dec 2026": "-28.9%",
             "2026 trading range": "$10.86 \u2013 $18.83",
             "Beta (5Y)": "0.24"
           },
@@ -4680,7 +4680,7 @@
             },
             {
               "date": "2026-12",
-              "close": 12.46
+              "close": 11.84
             }
           ],
           "headlines": []
@@ -4690,20 +4690,20 @@
           "name": "Company 371",
           "sector": "Consumer Staples \u00b7 Packaged Foods & Meats",
           "currency": "USD",
-          "price": 28.66,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the packaged foods & meats industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 27.51,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the packaged foods & meats industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$7.0B",
-            "P/E (trailing)": "22.08",
-            "Forward P/E": "14.32",
-            "Price / book": "1.82",
+            "Market cap": "$6.5B",
+            "P/E (trailing)": "20.52",
+            "Forward P/E": "13.31",
+            "Price / book": "1.69",
             "Operating margin": "5.27%",
             "Net margin": "1.75%",
             "Return on equity": "8.57%",
             "Debt / equity": "0.96",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-33.9%",
+            "Price change, Jan\u2013Dec 2026": "-36.6%",
             "2026 trading range": "$25.00 \u2013 $44.84",
             "Beta (5Y)": "0.34"
           },
@@ -4754,7 +4754,7 @@
             },
             {
               "date": "2026-12",
-              "close": 28.66
+              "close": 27.51
             }
           ],
           "headlines": []
@@ -4764,21 +4764,21 @@
           "name": "Company 249",
           "sector": "Consumer Staples \u00b7 Agricultural Products & Services",
           "currency": "USD",
-          "price": 87.72,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the agricultural products & services industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 85.66,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the agricultural products & services industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.4B",
-            "P/E (trailing)": "9.91",
-            "Forward P/E": "9.25",
-            "Price / book": "1.19",
+            "Market cap": "$5.3B",
+            "P/E (trailing)": "9.72",
+            "Forward P/E": "9.10",
+            "Price / book": "1.17",
             "Operating margin": "12.04%",
             "Net margin": "7.83%",
             "Return on equity": "12.90%",
             "Debt / equity": "0.39",
-            "Dividend yield": "3.80%",
-            "Price change, Jan\u2013Dec 2026": "-25.7%",
-            "2026 trading range": "$86.28 \u2013 $123.49",
+            "Dividend yield": "3.88%",
+            "Price change, Jan\u2013Dec 2026": "-27.5%",
+            "2026 trading range": "$85.15 \u2013 $123.49",
             "Beta (5Y)": "0.64"
           },
           "priceHistory": [
@@ -4828,7 +4828,7 @@
             },
             {
               "date": "2026-12",
-              "close": 87.72
+              "close": 85.66
             }
           ],
           "headlines": []
@@ -4845,20 +4845,20 @@
           "name": "Company 549",
           "sector": "Utilities \u00b7 Gas Utilities",
           "currency": "USD",
-          "price": 55.25,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the gas utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 53.72,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the gas utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.6B",
-            "P/E (trailing)": "15.29",
-            "Forward P/E": "16.49",
-            "Price / book": "2.14",
+            "Market cap": "$5.5B",
+            "P/E (trailing)": "14.84",
+            "Forward P/E": "16.01",
+            "Price / book": "2.08",
             "Operating margin": "24.67%",
             "Net margin": "16.24%",
             "Return on equity": "14.69%",
             "Debt / equity": "1.53",
-            "Dividend yield": "3.61%",
-            "Price change, Jan\u2013Dec 2026": "+11.7%",
+            "Dividend yield": "3.72%",
+            "Price change, Jan\u2013Dec 2026": "+8.6%",
             "2026 trading range": "$44.64 \u2013 $60.86",
             "Beta (5Y)": "0.45"
           },
@@ -4909,7 +4909,7 @@
             },
             {
               "date": "2026-12",
-              "close": 55.25
+              "close": 53.72
             }
           ],
           "headlines": []
@@ -4919,20 +4919,20 @@
           "name": "Company 116",
           "sector": "Utilities \u00b7 Gas Utilities",
           "currency": "USD",
-          "price": 88.63,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the gas utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 83.03,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the gas utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$6.4B",
-            "P/E (trailing)": "21.57",
-            "Forward P/E": "18.04",
-            "Price / book": "1.56",
+            "Market cap": "$6.0B",
+            "P/E (trailing)": "20.30",
+            "Forward P/E": "16.99",
+            "Price / book": "1.47",
             "Operating margin": "29.55%",
             "Net margin": "17.23%",
             "Return on equity": "7.43%",
             "Debt / equity": "0.86",
-            "Dividend yield": "2.93%",
-            "Price change, Jan\u2013Dec 2026": "+7.0%",
+            "Dividend yield": "3.11%",
+            "Price change, Jan\u2013Dec 2026": "+0.3%",
             "2026 trading range": "$78.37 \u2013 $94.47",
             "Beta (5Y)": "0.54"
           },
@@ -4983,7 +4983,7 @@
             },
             {
               "date": "2026-12",
-              "close": 88.63
+              "close": 83.03
             }
           ],
           "headlines": []
@@ -4993,20 +4993,20 @@
           "name": "Company 503",
           "sector": "Utilities \u00b7 Electric Utilities",
           "currency": "USD",
-          "price": 59.46,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electric utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 59.13,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electric utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$6.5B",
-            "P/E (trailing)": "28.81",
-            "Forward P/E": "19.02",
+            "P/E (trailing)": "28.79",
+            "Forward P/E": "19.01",
             "Price / book": "1.79",
             "Operating margin": "21.82%",
             "Net margin": "9.85%",
             "Return on equity": "6.85%",
             "Debt / equity": "1.64",
-            "Dividend yield": "2.86%",
-            "Price change, Jan\u2013Dec 2026": "+0.9%",
+            "Dividend yield": "2.94%",
+            "Price change, Jan\u2013Dec 2026": "+0.4%",
             "2026 trading range": "$55.64 \u2013 $59.59",
             "Beta (5Y)": "0.17"
           },
@@ -5057,7 +5057,7 @@
             },
             {
               "date": "2026-12",
-              "close": 59.46
+              "close": 59.13
             }
           ],
           "headlines": []
@@ -5074,20 +5074,20 @@
           "name": "Company 583",
           "sector": "Industrials \u00b7 Diversified Support Services",
           "currency": "USD",
-          "price": 162.58,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the diversified support services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 159.94,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the diversified support services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$7.0B",
-            "P/E (trailing)": "18.30",
-            "Forward P/E": "15.12",
-            "Price / book": "4.59",
+            "Market cap": "$6.7B",
+            "P/E (trailing)": "17.52",
+            "Forward P/E": "14.42",
+            "Price / book": "4.40",
             "Operating margin": "8.50%",
             "Net margin": "5.34%",
             "Return on equity": "26.25%",
             "Debt / equity": "1.77",
-            "Dividend yield": "0.89%",
-            "Price change, Jan\u2013Dec 2026": "+59.8%",
+            "Dividend yield": "0.93%",
+            "Price change, Jan\u2013Dec 2026": "+57.2%",
             "2026 trading range": "$81.08 \u2013 $176.57",
             "Beta (5Y)": "0.27"
           },
@@ -5138,7 +5138,7 @@
             },
             {
               "date": "2026-12",
-              "close": 162.58
+              "close": 159.94
             }
           ],
           "headlines": []
@@ -5148,20 +5148,20 @@
           "name": "Company 543",
           "sector": "Industrials \u00b7 Industrial Machinery & Components",
           "currency": "USD",
-          "price": 146.38,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the industrial machinery & components industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 141.63,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the industrial machinery & components industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$7.1B",
-            "P/E (trailing)": "24.12",
-            "Forward P/E": "15.15",
-            "Price / book": "2.91",
+            "P/E (trailing)": "24.03",
+            "Forward P/E": "15.10",
+            "Price / book": "2.90",
             "Operating margin": "15.80%",
             "Net margin": "11.48%",
             "Return on equity": "13.24%",
             "Debt / equity": "0.55",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-29.8%",
+            "Price change, Jan\u2013Dec 2026": "-32.0%",
             "2026 trading range": "$135.55 \u2013 $251.08",
             "Beta (5Y)": "1.27"
           },
@@ -5212,7 +5212,7 @@
             },
             {
               "date": "2026-12",
-              "close": 146.38
+              "close": 141.63
             }
           ],
           "headlines": []
@@ -5222,20 +5222,20 @@
           "name": "Company 521",
           "sector": "Industrials \u00b7 Building Products",
           "currency": "USD",
-          "price": 89.95,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the building products industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 85.62,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the building products industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$7.1B",
-            "P/E (trailing)": "35.43",
-            "Forward P/E": "24.29",
-            "Price / book": "6.57",
+            "P/E (trailing)": "35.07",
+            "Forward P/E": "24.05",
+            "Price / book": "6.51",
             "Operating margin": "12.33%",
             "Net margin": "9.03%",
             "Return on equity": "21.00%",
             "Debt / equity": "0.37",
-            "Dividend yield": "0.46%",
-            "Price change, Jan\u2013Dec 2026": "-1.2%",
+            "Dividend yield": "0.47%",
+            "Price change, Jan\u2013Dec 2026": "-6.0%",
             "2026 trading range": "$53.13 \u2013 $150.46",
             "Beta (5Y)": "1.38"
           },
@@ -5286,7 +5286,7 @@
             },
             {
               "date": "2026-12",
-              "close": 89.95
+              "close": 85.62
             }
           ],
           "headlines": []
@@ -5377,20 +5377,20 @@
           "name": "Company 300",
           "sector": "Financials \u00b7 Property & Casualty Insurance",
           "currency": "USD",
-          "price": 239.59,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the property & casualty insurance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 225.06,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the property & casualty insurance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$8.3B",
-            "P/E (trailing)": "11.59",
-            "Forward P/E": "12.24",
-            "Price / book": "2.43",
+            "Market cap": "$7.7B",
+            "P/E (trailing)": "10.77",
+            "Forward P/E": "11.32",
+            "Price / book": "2.26",
             "Operating margin": "14.71%",
             "Net margin": "10.97%",
             "Return on equity": "21.77%",
             "Debt / equity": "0.25",
-            "Dividend yield": "1.74%",
-            "Price change, Jan\u2013Dec 2026": "+37.6%",
+            "Dividend yield": "1.87%",
+            "Price change, Jan\u2013Dec 2026": "+29.2%",
             "2026 trading range": "$166.54 \u2013 $256.74",
             "Beta (5Y)": "0.24"
           },
@@ -5441,7 +5441,7 @@
             },
             {
               "date": "2026-12",
-              "close": 239.59
+              "close": 225.06
             }
           ],
           "headlines": []
@@ -5451,20 +5451,20 @@
           "name": "Company 282",
           "sector": "Financials \u00b7 Regional Banks",
           "currency": "USD",
-          "price": 132.09,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 127.42,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$8.4B",
-            "P/E (trailing)": "12.62",
-            "Forward P/E": "11.35",
-            "Price / book": "2.20",
+            "Market cap": "$7.9B",
+            "P/E (trailing)": "11.86",
+            "Forward P/E": "10.68",
+            "Price / book": "2.07",
             "Operating margin": "36.53%",
             "Net margin": "30.03%",
             "Return on equity": "16.35%",
             "Debt / equity": "1.48",
-            "Dividend yield": "3.04%",
-            "Price change, Jan\u2013Dec 2026": "-4.2%",
+            "Dividend yield": "3.23%",
+            "Price change, Jan\u2013Dec 2026": "-7.5%",
             "2026 trading range": "$125.03 \u2013 $170.80",
             "Beta (5Y)": "0.54"
           },
@@ -5515,7 +5515,7 @@
             },
             {
               "date": "2026-12",
-              "close": 132.09
+              "close": 127.42
             }
           ],
           "headlines": []
@@ -5532,20 +5532,20 @@
           "name": "Company 119",
           "sector": "Consumer Discretionary \u00b7 Leisure Products",
           "currency": "USD",
-          "price": 73.6,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the leisure products industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 70.09,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the leisure products industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$4.7B",
-            "P/E (trailing)": "22.85",
-            "Forward P/E": "14.30",
-            "Price / book": "2.81",
+            "Market cap": "$4.5B",
+            "P/E (trailing)": "21.77",
+            "Forward P/E": "13.63",
+            "Price / book": "2.67",
             "Operating margin": "5.88%",
             "Net margin": "3.69%",
             "Return on equity": "12.84%",
             "Debt / equity": "1.30",
-            "Dividend yield": "2.39%",
-            "Price change, Jan\u2013Dec 2026": "-8.3%",
+            "Dividend yield": "2.51%",
+            "Price change, Jan\u2013Dec 2026": "-12.6%",
             "2026 trading range": "$61.20 \u2013 $90.25",
             "Beta (5Y)": "1.39"
           },
@@ -5596,7 +5596,7 @@
             },
             {
               "date": "2026-12",
-              "close": 73.6
+              "close": 70.09
             }
           ],
           "headlines": []
@@ -5606,21 +5606,21 @@
           "name": "Company 231",
           "sector": "Consumer Discretionary \u00b7 Automotive Parts & Equipment",
           "currency": "USD",
-          "price": 100.68,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the automotive parts & equipment industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 102.02,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the automotive parts & equipment industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$4.8B",
-            "P/E (trailing)": "8.77",
-            "Forward P/E": "6.39",
-            "Price / book": "0.97",
+            "Market cap": "$4.9B",
+            "P/E (trailing)": "8.93",
+            "Forward P/E": "6.58",
+            "Price / book": "0.98",
             "Operating margin": "4.57%",
             "Net margin": "2.46%",
             "Return on equity": "12.72%",
             "Debt / equity": "0.68",
-            "Dividend yield": "3.07%",
-            "Price change, Jan\u2013Dec 2026": "-14.0%",
-            "2026 trading range": "$98.97 \u2013 $150.33",
+            "Dividend yield": "3.02%",
+            "Price change, Jan\u2013Dec 2026": "-12.9%",
+            "2026 trading range": "$98.93 \u2013 $150.33",
             "Beta (5Y)": "1.31"
           },
           "priceHistory": [
@@ -5670,7 +5670,7 @@
             },
             {
               "date": "2026-12",
-              "close": 100.68
+              "close": 102.02
             }
           ],
           "headlines": []
@@ -5680,20 +5680,20 @@
           "name": "Company 854",
           "sector": "Consumer Discretionary \u00b7 Hotels, Resorts & Leisure",
           "currency": "USD",
-          "price": 137.15,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the hotels, resorts & leisure industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 132.21,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the hotels, resorts & leisure industry, part of the Consumer Discretionary sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$4.9B",
-            "P/E (trailing)": "33.41",
-            "Forward P/E": "24.32",
-            "Price / book": "20.39",
-            "Operating margin": "15.27%",
-            "Net margin": "5.20%",
-            "Return on equity": "26.04%",
-            "Debt / equity": "6.12",
-            "Dividend yield": "6.45%",
-            "Price change, Jan\u2013Dec 2026": "+3.1%",
+            "Market cap": "$4.7B",
+            "P/E (trailing)": "37.41",
+            "Forward P/E": "23.58",
+            "Price / book": "n/a",
+            "Operating margin": "14.89%",
+            "Net margin": "4.44%",
+            "Return on equity": "41.14%",
+            "Debt / equity": "13.20",
+            "Dividend yield": "6.72%",
+            "Price change, Jan\u2013Dec 2026": "-0.6%",
             "2026 trading range": "$118.51 \u2013 $163.99",
             "Beta (5Y)": "0.76"
           },
@@ -5744,7 +5744,7 @@
             },
             {
               "date": "2026-12",
-              "close": 137.15
+              "close": 132.21
             }
           ],
           "headlines": []
@@ -5761,20 +5761,20 @@
           "name": "Company 247",
           "sector": "Information Technology \u00b7 Communications Equipment",
           "currency": "USD",
-          "price": 32.46,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the communications equipment industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 31.38,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the communications equipment industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$7.8B",
-            "P/E (trailing)": "111.31",
-            "Forward P/E": "15.04",
-            "Price / book": "5.88",
+            "Market cap": "$7.7B",
+            "P/E (trailing)": "110.25",
+            "Forward P/E": "14.90",
+            "Price / book": "5.83",
             "Operating margin": "14.88%",
             "Net margin": "3.97%",
             "Return on equity": "6.54%",
             "Debt / equity": "0.53",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+32.7%",
+            "Price change, Jan\u2013Dec 2026": "+28.3%",
             "2026 trading range": "$16.98 \u2013 $60.43",
             "Beta (5Y)": "1.30"
           },
@@ -5825,7 +5825,7 @@
             },
             {
               "date": "2026-12",
-              "close": 32.46
+              "close": 31.38
             }
           ],
           "headlines": []
@@ -5835,21 +5835,21 @@
           "name": "Company 605",
           "sector": "Information Technology \u00b7 Semiconductors",
           "currency": "USD",
-          "price": 105.78,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the semiconductors industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 106.61,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the semiconductors industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.2B",
-            "P/E (trailing)": "13.16",
-            "Forward P/E": "15.54",
-            "Price / book": "2.36",
+            "Market cap": "$5.3B",
+            "P/E (trailing)": "13.43",
+            "Forward P/E": "15.86",
+            "Price / book": "2.41",
             "Operating margin": "22.46%",
             "Net margin": "20.20%",
             "Return on equity": "19.54%",
             "Debt / equity": "0.06",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-18.8%",
-            "2026 trading range": "$102.50 \u2013 $180.42",
+            "Price change, Jan\u2013Dec 2026": "-18.2%",
+            "2026 trading range": "$102.32 \u2013 $180.42",
             "Beta (5Y)": "1.19"
           },
           "priceHistory": [
@@ -5899,7 +5899,7 @@
             },
             {
               "date": "2026-12",
-              "close": 105.78
+              "close": 106.61
             }
           ],
           "headlines": []
@@ -5909,20 +5909,20 @@
           "name": "Company 372",
           "sector": "Information Technology \u00b7 Application Software",
           "currency": "USD",
-          "price": 213.77,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the application software industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 204.67,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the application software industry, part of the Information Technology sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$7.8B",
-            "P/E (trailing)": "46.17",
-            "Forward P/E": "27.47",
-            "Price / book": "13.35",
+            "Market cap": "$7.3B",
+            "P/E (trailing)": "43.10",
+            "Forward P/E": "25.64",
+            "Price / book": "12.46",
             "Operating margin": "18.83%",
             "Net margin": "15.62%",
             "Return on equity": "31.42%",
             "Debt / equity": "0.05",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+12.6%",
+            "Price change, Jan\u2013Dec 2026": "+7.8%",
             "2026 trading range": "$142.56 \u2013 $241.49",
             "Beta (5Y)": "0.85"
           },
@@ -5973,7 +5973,7 @@
             },
             {
               "date": "2026-12",
-              "close": 213.77
+              "close": 204.67
             }
           ],
           "headlines": []
@@ -5990,20 +5990,20 @@
           "name": "Company 202",
           "sector": "Health Care \u00b7 Health Care Equipment",
           "currency": "USD",
-          "price": 99.95,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the health care equipment industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 98.61,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the health care equipment industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$5.4B",
-            "P/E (trailing)": "28.14",
-            "Forward P/E": "21.43",
-            "Price / book": "3.95",
+            "P/E (trailing)": "28.20",
+            "Forward P/E": "21.49",
+            "Price / book": "3.96",
             "Operating margin": "14.30%",
             "Net margin": "13.01%",
             "Return on equity": "15.50%",
             "Debt / equity": "0.26",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+52.1%",
+            "Price change, Jan\u2013Dec 2026": "+50.1%",
             "2026 trading range": "$56.44 \u2013 $100.36",
             "Beta (5Y)": "0.84"
           },
@@ -6054,7 +6054,7 @@
             },
             {
               "date": "2026-12",
-              "close": 99.95
+              "close": 98.61
             }
           ],
           "headlines": []
@@ -6064,20 +6064,20 @@
           "name": "Company 610",
           "sector": "Health Care \u00b7 Health Care Supplies",
           "currency": "USD",
-          "price": 125.73,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the health care supplies industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 125.48,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the health care supplies industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.8B",
-            "P/E (trailing)": "56.98",
-            "Forward P/E": "21.48",
-            "Price / book": "6.46",
+            "Market cap": "$5.7B",
+            "P/E (trailing)": "56.06",
+            "Forward P/E": "21.13",
+            "Price / book": "6.36",
             "Operating margin": "18.84%",
             "Net margin": "7.52%",
             "Return on equity": "11.89%",
             "Debt / equity": "1.25",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "+88.6%",
+            "Price change, Jan\u2013Dec 2026": "+88.2%",
             "2026 trading range": "$51.00 \u2013 $132.00",
             "Beta (5Y)": "0.58"
           },
@@ -6128,7 +6128,7 @@
             },
             {
               "date": "2026-12",
-              "close": 125.73
+              "close": 125.48
             }
           ],
           "headlines": []
@@ -6138,20 +6138,20 @@
           "name": "Company 217",
           "sector": "Health Care \u00b7 Health Care Technology",
           "currency": "USD",
-          "price": 29.75,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the health care technology industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 30.37,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the health care technology industry, part of the Health Care sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$5.4B",
-            "P/E (trailing)": "41.87",
-            "Forward P/E": "20.84",
-            "Price / book": "5.79",
+            "P/E (trailing)": "42.16",
+            "Forward P/E": "20.99",
+            "Price / book": "5.83",
             "Operating margin": "27.12%",
             "Net margin": "21.12%",
             "Return on equity": "13.81%",
             "Debt / equity": "0.01",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-20.6%",
+            "Price change, Jan\u2013Dec 2026": "-18.9%",
             "2026 trading range": "$17.15 \u2013 $46.75",
             "Beta (5Y)": "1.31"
           },
@@ -6202,7 +6202,7 @@
             },
             {
               "date": "2026-12",
-              "close": 29.75
+              "close": 30.37
             }
           ],
           "headlines": []
@@ -6219,20 +6219,20 @@
           "name": "Company 434",
           "sector": "Materials \u00b7 Paper & Plastic Packaging Products & Materials",
           "currency": "USD",
-          "price": 11.18,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the paper & plastic packaging products & materials industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 10.85,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the paper & plastic packaging products & materials industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$3.3B",
-            "P/E (trailing)": "44.37",
-            "Forward P/E": "12.23",
-            "Price / book": "1.02",
+            "Market cap": "$3.2B",
+            "P/E (trailing)": "43.73",
+            "Forward P/E": "12.06",
+            "Price / book": "1.00",
             "Operating margin": "5.42%",
             "Net margin": "0.86%",
             "Return on equity": "2.28%",
             "Debt / equity": "1.73",
-            "Dividend yield": "4.00%",
-            "Price change, Jan\u2013Dec 2026": "-23.7%",
+            "Dividend yield": "4.06%",
+            "Price change, Jan\u2013Dec 2026": "-25.9%",
             "2026 trading range": "$8.15 \u2013 $16.11",
             "Beta (5Y)": "0.54"
           },
@@ -6283,7 +6283,7 @@
             },
             {
               "date": "2026-12",
-              "close": 11.18
+              "close": 10.85
             }
           ],
           "headlines": []
@@ -6293,20 +6293,20 @@
           "name": "Company 152",
           "sector": "Materials \u00b7 Diversified Chemicals",
           "currency": "USD",
-          "price": 72.74,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the diversified chemicals industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 71.7,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the diversified chemicals industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$3.3B",
-            "P/E (trailing)": "823.17",
-            "Forward P/E": "16.78",
+            "P/E (trailing)": "824.55",
+            "Forward P/E": "16.94",
             "Price / book": "1.78",
             "Operating margin": "9.50%",
             "Net margin": "0.21%",
             "Return on equity": "1.33%",
             "Debt / equity": "0.80",
-            "Dividend yield": "2.35%",
-            "Price change, Jan\u2013Dec 2026": "+18.9%",
+            "Dividend yield": "2.34%",
+            "Price change, Jan\u2013Dec 2026": "+17.2%",
             "2026 trading range": "$48.19 \u2013 $79.50",
             "Beta (5Y)": "0.37"
           },
@@ -6357,7 +6357,7 @@
             },
             {
               "date": "2026-12",
-              "close": 72.74
+              "close": 71.7
             }
           ],
           "headlines": []
@@ -6367,20 +6367,20 @@
           "name": "Company 941",
           "sector": "Materials \u00b7 Metal, Glass & Plastic Containers",
           "currency": "USD",
-          "price": 65.58,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the metal, glass & plastic containers industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 62.6,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the metal, glass & plastic containers industry, part of the Materials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$3.6B",
-            "P/E (trailing)": "14.61",
-            "Forward P/E": "14.73",
-            "Price / book": "1.28",
+            "Market cap": "$3.5B",
+            "P/E (trailing)": "13.95",
+            "Forward P/E": "14.07",
+            "Price / book": "1.22",
             "Operating margin": "7.77%",
             "Net margin": "5.91%",
             "Return on equity": "9.22%",
             "Debt / equity": "0.45",
-            "Dividend yield": "3.79%",
-            "Price change, Jan\u2013Dec 2026": "-7.1%",
+            "Dividend yield": "3.96%",
+            "Price change, Jan\u2013Dec 2026": "-11.4%",
             "2026 trading range": "$60.55 \u2013 $90.57",
             "Beta (5Y)": "0.84"
           },
@@ -6431,7 +6431,7 @@
             },
             {
               "date": "2026-12",
-              "close": 65.58
+              "close": 62.6
             }
           ],
           "headlines": []
@@ -6448,20 +6448,20 @@
           "name": "Company 157",
           "sector": "Energy \u00b7 Oil & Gas Storage & Transportation",
           "currency": "USD",
-          "price": 42.35,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas storage & transportation industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 38.93,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas storage & transportation industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$15.2B",
-            "P/E (trailing)": "28.32",
-            "Forward P/E": "15.03",
-            "Price / book": "1.59",
+            "Market cap": "$14.1B",
+            "P/E (trailing)": "26.12",
+            "Forward P/E": "13.93",
+            "Price / book": "1.47",
             "Operating margin": "57.57%",
             "Net margin": "12.77%",
             "Return on equity": "5.60%",
             "Debt / equity": "0.23",
-            "Dividend yield": "5.92%",
-            "Price change, Jan\u2013Dec 2026": "+0.0%",
+            "Dividend yield": "6.42%",
+            "Price change, Jan\u2013Dec 2026": "-8.1%",
             "2026 trading range": "$35.45 \u2013 $51.13",
             "Beta (5Y)": "0.33"
           },
@@ -6512,7 +6512,7 @@
             },
             {
               "date": "2026-12",
-              "close": 42.35
+              "close": 38.93
             }
           ],
           "headlines": []
@@ -6522,20 +6522,20 @@
           "name": "Company 617",
           "sector": "Energy \u00b7 Oil & Gas Storage & Transportation",
           "currency": "USD",
-          "price": 121.11,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas storage & transportation industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 114.08,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the oil & gas storage & transportation industry, part of the Energy sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$12.5B",
-            "P/E (trailing)": "26.64",
-            "Forward P/E": "24.97",
-            "Price / book": "2.59",
+            "Market cap": "$11.6B",
+            "P/E (trailing)": "24.85",
+            "Forward P/E": "23.30",
+            "Price / book": "2.42",
             "Operating margin": "49.62%",
             "Net margin": "35.36%",
             "Return on equity": "9.92%",
             "Debt / equity": "0.67",
-            "Dividend yield": "2.88%",
-            "Price change, Jan\u2013Dec 2026": "-3.9%",
+            "Dividend yield": "3.09%",
+            "Price change, Jan\u2013Dec 2026": "-9.5%",
             "2026 trading range": "$110.46 \u2013 $152.88",
             "Beta (5Y)": "0.75"
           },
@@ -6586,7 +6586,7 @@
             },
             {
               "date": "2026-12",
-              "close": 121.11
+              "close": 114.08
             }
           ],
           "headlines": []
@@ -6677,20 +6677,20 @@
           "name": "Company 741",
           "sector": "Consumer Staples \u00b7 Packaged Foods & Meats",
           "currency": "USD",
-          "price": 78.71,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the packaged foods & meats industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 78.32,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the packaged foods & meats industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
             "Market cap": "$3.4B",
-            "P/E (trailing)": "12.99",
-            "Forward P/E": "11.71",
-            "Price / book": "1.10",
+            "P/E (trailing)": "12.87",
+            "Forward P/E": "11.61",
+            "Price / book": "1.09",
             "Operating margin": "10.59%",
             "Net margin": "3.90%",
             "Return on equity": "9.25%",
             "Debt / equity": "2.57",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-23.1%",
+            "Price change, Jan\u2013Dec 2026": "-23.4%",
             "2026 trading range": "$71.45 \u2013 $117.28",
             "Beta (5Y)": "0.33"
           },
@@ -6741,7 +6741,7 @@
             },
             {
               "date": "2026-12",
-              "close": 78.71
+              "close": 78.32
             }
           ],
           "headlines": []
@@ -6751,20 +6751,20 @@
           "name": "Company 767",
           "sector": "Consumer Staples \u00b7 Packaged Foods & Meats",
           "currency": "USD",
-          "price": 114.52,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the packaged foods & meats industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 113.82,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the packaged foods & meats industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$3.2B",
-            "P/E (trailing)": "18.34",
-            "Forward P/E": "17.34",
-            "Price / book": "3.01",
+            "Market cap": "$3.1B",
+            "P/E (trailing)": "17.95",
+            "Forward P/E": "16.96",
+            "Price / book": "2.95",
             "Operating margin": "11.38%",
             "Net margin": "9.06%",
             "Return on equity": "16.78%",
             "Debt / equity": "0.22",
-            "Dividend yield": "3.61%",
-            "Price change, Jan\u2013Dec 2026": "-33.3%",
+            "Dividend yield": "3.69%",
+            "Price change, Jan\u2013Dec 2026": "-33.7%",
             "2026 trading range": "$97.00 \u2013 $176.26",
             "Beta (5Y)": "0.32"
           },
@@ -6815,7 +6815,7 @@
             },
             {
               "date": "2026-12",
-              "close": 114.52
+              "close": 113.82
             }
           ],
           "headlines": []
@@ -6825,20 +6825,20 @@
           "name": "Company 312",
           "sector": "Consumer Staples \u00b7 Food Retail",
           "currency": "USD",
-          "price": 51.69,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the food retail industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 49.04,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the food retail industry, part of the Consumer Staples sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$4.7B",
-            "P/E (trailing)": "9.83",
-            "Forward P/E": "11.84",
-            "Price / book": "3.10",
+            "Market cap": "$4.5B",
+            "P/E (trailing)": "9.41",
+            "Forward P/E": "11.34",
+            "Price / book": "2.97",
             "Operating margin": "7.30%",
             "Net margin": "5.45%",
             "Return on equity": "33.48%",
             "Debt / equity": "1.46",
             "Dividend yield": "n/a",
-            "Price change, Jan\u2013Dec 2026": "-27.1%",
+            "Price change, Jan\u2013Dec 2026": "-30.8%",
             "2026 trading range": "$46.38 \u2013 $94.89",
             "Beta (5Y)": "0.79"
           },
@@ -6889,7 +6889,7 @@
             },
             {
               "date": "2026-12",
-              "close": 51.69
+              "close": 49.04
             }
           ],
           "headlines": []
@@ -6906,21 +6906,21 @@
           "name": "Company 450",
           "sector": "Utilities \u00b7 Renewable Electricity",
           "currency": "USD",
-          "price": 81.85,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the renewable electricity industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 81.46,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the renewable electricity industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.6B",
-            "P/E (trailing)": "41.95",
-            "Forward P/E": "40.69",
-            "Price / book": "2.12",
+            "Market cap": "$5.0B",
+            "P/E (trailing)": "37.71",
+            "Forward P/E": "36.58",
+            "Price / book": "1.90",
             "Operating margin": "17.89%",
             "Net margin": "11.07%",
             "Return on equity": "4.92%",
             "Debt / equity": "1.21",
-            "Dividend yield": "0.53%",
-            "Price change, Jan\u2013Dec 2026": "-34.5%",
-            "2026 trading range": "$80.16 \u2013 $146.39",
+            "Dividend yield": "0.59%",
+            "Price change, Jan\u2013Dec 2026": "-34.8%",
+            "2026 trading range": "$79.09 \u2013 $146.39",
             "Beta (5Y)": "0.90"
           },
           "priceHistory": [
@@ -6970,7 +6970,7 @@
             },
             {
               "date": "2026-12",
-              "close": 81.85
+              "close": 81.46
             }
           ],
           "headlines": []
@@ -6980,20 +6980,20 @@
           "name": "Company 971",
           "sector": "Utilities \u00b7 Electric Utilities",
           "currency": "USD",
-          "price": 140.65,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electric utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 134.34,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electric utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$8.3B",
-            "P/E (trailing)": "21.52",
-            "Forward P/E": "20.94",
-            "Price / book": "2.01",
+            "Market cap": "$7.9B",
+            "P/E (trailing)": "20.45",
+            "Forward P/E": "19.90",
+            "Price / book": "1.91",
             "Operating margin": "23.22%",
             "Net margin": "19.85%",
             "Return on equity": "9.91%",
             "Debt / equity": "1.00",
-            "Dividend yield": "2.55%",
-            "Price change, Jan\u2013Dec 2026": "+5.9%",
+            "Dividend yield": "2.68%",
+            "Price change, Jan\u2013Dec 2026": "+1.2%",
             "2026 trading range": "$124.81 \u2013 $154.91",
             "Beta (5Y)": "0.47"
           },
@@ -7044,7 +7044,7 @@
             },
             {
               "date": "2026-12",
-              "close": 140.65
+              "close": 134.34
             }
           ],
           "headlines": []
@@ -7054,20 +7054,20 @@
           "name": "Company 239",
           "sector": "Utilities \u00b7 Electric Utilities",
           "currency": "USD",
-          "price": 45.74,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electric utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 43.97,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the electric utilities industry, part of the Utilities sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$5.5B",
-            "P/E (trailing)": "19.44",
-            "Forward P/E": "12.50",
-            "Price / book": "1.26",
+            "Market cap": "$5.2B",
+            "P/E (trailing)": "18.66",
+            "Forward P/E": "12.00",
+            "Price / book": "1.21",
             "Operating margin": "14.66%",
             "Net margin": "7.68%",
             "Return on equity": "6.59%",
             "Debt / equity": "1.32",
-            "Dividend yield": "4.81%",
-            "Price change, Jan\u2013Dec 2026": "-9.0%",
+            "Dividend yield": "5.02%",
+            "Price change, Jan\u2013Dec 2026": "-12.5%",
             "2026 trading range": "$43.26 \u2013 $54.62",
             "Beta (5Y)": "0.48"
           },
@@ -7118,7 +7118,7 @@
             },
             {
               "date": "2026-12",
-              "close": 45.74
+              "close": 43.97
             }
           ],
           "headlines": []
@@ -7135,20 +7135,20 @@
           "name": "Company 924",
           "sector": "Industrials \u00b7 Building Products",
           "currency": "USD",
-          "price": 195.2,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the building products industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 190.21,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the building products industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$7.9B",
-            "P/E (trailing)": "21.05",
-            "Forward P/E": "20.71",
-            "Price / book": "3.66",
+            "Market cap": "$7.7B",
+            "P/E (trailing)": "20.60",
+            "Forward P/E": "20.27",
+            "Price / book": "3.59",
             "Operating margin": "20.25%",
             "Net margin": "15.62%",
             "Return on equity": "18.33%",
             "Debt / equity": "0.19",
-            "Dividend yield": "0.62%",
-            "Price change, Jan\u2013Dec 2026": "+10.4%",
+            "Dividend yield": "0.63%",
+            "Price change, Jan\u2013Dec 2026": "+7.6%",
             "2026 trading range": "$161.43 \u2013 $213.49",
             "Beta (5Y)": "1.34"
           },
@@ -7199,7 +7199,7 @@
             },
             {
               "date": "2026-12",
-              "close": 195.2
+              "close": 190.21
             }
           ],
           "headlines": []
@@ -7209,20 +7209,20 @@
           "name": "Company 558",
           "sector": "Industrials \u00b7 Data Processing & Outsourced Services",
           "currency": "USD",
-          "price": 45.36,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the data processing & outsourced services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 43.99,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the data processing & outsourced services industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$7.7B",
-            "P/E (trailing)": "13.50",
-            "Forward P/E": "10.50",
-            "Price / book": "2.86",
+            "Market cap": "$7.4B",
+            "P/E (trailing)": "12.83",
+            "Forward P/E": "9.98",
+            "Price / book": "2.72",
             "Operating margin": "14.86%",
             "Net margin": "11.01%",
             "Return on equity": "22.41%",
             "Debt / equity": "0.52",
-            "Dividend yield": "1.62%",
-            "Price change, Jan\u2013Dec 2026": "+2.9%",
+            "Dividend yield": "1.71%",
+            "Price change, Jan\u2013Dec 2026": "-0.2%",
             "2026 trading range": "$26.85 \u2013 $48.42",
             "Beta (5Y)": "0.48"
           },
@@ -7273,7 +7273,7 @@
             },
             {
               "date": "2026-12",
-              "close": 45.36
+              "close": 43.99
             }
           ],
           "headlines": []
@@ -7283,20 +7283,20 @@
           "name": "Company 118",
           "sector": "Industrials \u00b7 Industrial Machinery & Components",
           "currency": "USD",
-          "price": 419.92,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the industrial machinery & components industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 401.56,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the industrial machinery & components industry, part of the Industrials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$7.9B",
-            "P/E (trailing)": "15.36",
-            "Forward P/E": "15.78",
-            "Price / book": "4.50",
+            "Market cap": "$7.7B",
+            "P/E (trailing)": "14.90",
+            "Forward P/E": "15.30",
+            "Price / book": "4.37",
             "Operating margin": "14.40%",
             "Net margin": "12.05%",
             "Return on equity": "30.21%",
             "Debt / equity": "0.51",
-            "Dividend yield": "0.74%",
-            "Price change, Jan\u2013Dec 2026": "-5.8%",
+            "Dividend yield": "0.77%",
+            "Price change, Jan\u2013Dec 2026": "-9.9%",
             "2026 trading range": "$379.28 \u2013 $585.71",
             "Beta (5Y)": "1.39"
           },
@@ -7347,7 +7347,7 @@
             },
             {
               "date": "2026-12",
-              "close": 419.92
+              "close": 401.56
             }
           ],
           "headlines": []
@@ -7364,20 +7364,20 @@
           "name": "Company 349",
           "sector": "Financials \u00b7 Regional Banks",
           "currency": "USD",
-          "price": 66.91,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 64.42,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the regional banks industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$8.1B",
-            "P/E (trailing)": "12.34",
-            "Forward P/E": "9.33",
-            "Price / book": "0.83",
+            "Market cap": "$7.7B",
+            "P/E (trailing)": "11.80",
+            "Forward P/E": "8.92",
+            "Price / book": "0.79",
             "Operating margin": "56.86%",
             "Net margin": "36.01%",
             "Return on equity": "6.50%",
             "Debt / equity": "0.28",
-            "Dividend yield": "3.80%",
-            "Price change, Jan\u2013Dec 2026": "-3.0%",
+            "Dividend yield": "3.97%",
+            "Price change, Jan\u2013Dec 2026": "-6.7%",
             "2026 trading range": "$63.20 \u2013 $77.20",
             "Beta (5Y)": "0.65"
           },
@@ -7428,7 +7428,7 @@
             },
             {
               "date": "2026-12",
-              "close": 66.91
+              "close": 64.42
             }
           ],
           "headlines": []
@@ -7438,20 +7438,20 @@
           "name": "Company 251",
           "sector": "Financials \u00b7 Multi-Sector Holdings",
           "currency": "USD",
-          "price": 95.42,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the multi-sector holdings industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 86.19,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the multi-sector holdings industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$8.6B",
-            "P/E (trailing)": "15.40",
-            "Forward P/E": "8.78",
-            "Price / book": "2.26",
+            "Market cap": "$7.7B",
+            "P/E (trailing)": "13.85",
+            "Forward P/E": "7.87",
+            "Price / book": "2.03",
             "Operating margin": "11.93%",
             "Net margin": "7.75%",
             "Return on equity": "9.50%",
             "Debt / equity": "0.79",
-            "Dividend yield": "2.38%",
-            "Price change, Jan\u2013Dec 2026": "+24.5%",
+            "Dividend yield": "2.65%",
+            "Price change, Jan\u2013Dec 2026": "+12.4%",
             "2026 trading range": "$64.50 \u2013 $106.79",
             "Beta (5Y)": "0.81"
           },
@@ -7502,7 +7502,7 @@
             },
             {
               "date": "2026-12",
-              "close": 95.42
+              "close": 86.19
             }
           ],
           "headlines": []
@@ -7512,20 +7512,20 @@
           "name": "Company 337",
           "sector": "Financials \u00b7 Life & Health Insurance",
           "currency": "USD",
-          "price": 283.17,
-          "asOf": "2026-12-09",
-          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the life & health insurance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-09.",
+          "price": 262.31,
+          "asOf": "2026-12-11",
+          "description": "A U.S.-listed mid-sized company (S&P MidCap 400 member) in the life & health insurance industry, part of the Financials sector. Company name and ticker are hidden; all figures are real and current as of 2026-12-11.",
           "metrics": {
-            "Market cap": "$8.6B",
-            "P/E (trailing)": "11.13",
-            "Forward P/E": "10.56",
-            "Price / book": "3.04",
+            "Market cap": "$8.0B",
+            "P/E (trailing)": "10.37",
+            "Forward P/E": "9.83",
+            "Price / book": "2.83",
             "Operating margin": "31.10%",
             "Net margin": "22.52%",
             "Return on equity": "31.18%",
             "Debt / equity": "0.62",
-            "Dividend yield": "1.70%",
-            "Price change, Jan\u2013Dec 2026": "+7.7%",
+            "Dividend yield": "1.83%",
+            "Price change, Jan\u2013Dec 2026": "-0.3%",
             "2026 trading range": "$230.09 \u2013 $327.28",
             "Beta (5Y)": "0.82"
           },
@@ -7576,7 +7576,7 @@
             },
             {
               "date": "2026-12",
-              "close": 283.17
+              "close": 262.31
             }
           ],
           "headlines": []
