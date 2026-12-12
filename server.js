@@ -35,6 +35,11 @@ const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY || "";
 const ANTHROPIC_MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5-20250929";
 const ANTHROPIC_MAX_TOKENS = parseInt(process.env.ANTHROPIC_MAX_TOKENS || "1024", 10);
 const FORCE_CONDITION = (process.env.FORCE_CONDITION || "").trim(); // "", "ai", or "noai"
+// Fixed participant links per arm: https://<site>/?g=<code>. Codes are server-side only (override with env vars).
+const LINK_CODES = {
+  [(process.env.LINK_CODE_AI || "a8fdda5").trim()]: "ai",
+  [(process.env.LINK_CODE_NOAI || "n8eb51d").trim()]: "noai"
+};
 // DEMO ONLY: when ALLOW_DEMO_CONDITION=1, a link with ?demo=ai or ?demo=noai picks the condition.
 // Leave unset for the real study so participants cannot choose their condition.
 const ALLOW_DEMO_CONDITION = ["1", "true", "yes", "on"].includes((process.env.ALLOW_DEMO_CONDITION || "").trim().toLowerCase());
@@ -166,9 +171,12 @@ app.post("/api/session", async (req, res) => {
   try {
     const pid = (req.body && req.body.pid ? String(req.body.pid) : "").slice(0, 200);
     const demo = req.body && req.body.demo ? String(req.body.demo) : "";
-    const asg = (ALLOW_DEMO_CONDITION && (demo === "ai" || demo === "noai"))
-      ? { condition: demo, via: "demo" }
-      : await assignCondition(pid || null);
+    const linkCode = req.body && req.body.g ? String(req.body.g).trim().slice(0, 64) : "";
+    const asg = (linkCode && LINK_CODES[linkCode])
+      ? { condition: LINK_CODES[linkCode], via: "link" }
+      : (ALLOW_DEMO_CONDITION && (demo === "ai" || demo === "noai"))
+        ? { condition: demo, via: "demo" }
+        : await assignCondition(pid || null);
     const sessionId = crypto.randomUUID();
     const poolEasy = seededShuffle(STOCKS.easy, sessionId + "-easy");
     const poolHard = seededShuffle(STOCKS.hard, sessionId + "-hard");
@@ -604,6 +612,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.listen(PORT, () => {
   console.log(`\nEquity study running:  http://localhost:${PORT}`);
   console.log(`Admin dashboard:       http://localhost:${PORT}/admin.html  (token: ADMIN_TOKEN in .env)`);
+  console.log(`Arm links: AI -> /?g=${Object.keys(LINK_CODES).find((k) => LINK_CODES[k] === "ai")}  |  No-AI -> /?g=${Object.keys(LINK_CODES).find((k) => LINK_CODES[k] === "noai")}`);
   console.log(`Demo links (?demo=ai / ?demo=noai): ${ALLOW_DEMO_CONDITION ? "ENABLED" : "disabled"}`);
   console.log(`AI condition ready:    ${ANTHROPIC_API_KEY ? "yes (key set), model=" + ANTHROPIC_MODEL : "NO — set ANTHROPIC_API_KEY in .env"}`);
   if (FORCE_CONDITION) console.log(`FORCE_CONDITION active: every participant -> "${FORCE_CONDITION}"`);

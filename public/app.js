@@ -34,7 +34,7 @@
   async function init() {
     show("screen-loading");
     try {
-      var r = await post("/api/session", { pid: getPid(), demo: new URLSearchParams(location.search).get("demo") || null });
+      var r = await post("/api/session", { pid: getPid(), demo: new URLSearchParams(location.search).get("demo") || null, g: new URLSearchParams(location.search).get("g") || null });
       if (!r.ok) throw new Error("session");
       var d = await r.json();
       S.sessionId = d.sessionId; S.condition = d.condition; S.config = d.config; S.pool = d.pool; S.examples = d.examples;
