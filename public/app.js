@@ -14,7 +14,7 @@
   };
 
   function $(id) { return document.getElementById(id); }
-  var SCREENS = ["screen-loading","screen-consent","screen-presurvey","screen-instructions","screen-examples","screen-comprehension","screen-planner","screen-predict","screen-workspace","screen-survey","screen-done","screen-message"];
+  var SCREENS = ["screen-loading","screen-consent","screen-presurvey","screen-instructions","screen-examples","screen-comprehension","screen-beliefs","screen-planner","screen-predict","screen-workspace","screen-survey","screen-done","screen-message"];
   function show(id) {
     SCREENS.forEach(function (s) {
       var el = $(s);
@@ -292,7 +292,10 @@
   /* ---------- flow branch after comprehension ---------- */
   function maxRounds() { return S.config.maxRounds || S.config.maxTasks || 6; }
   function startAfterComprehension() {
-    if (S.config.choiceMode === "queue") { renderPlanner(); show("screen-planner"); }
+    if (S.config.choiceMode === "queue") {
+      if (S.config.beliefs && S.config.beliefs.questions && S.config.beliefs.questions.length) { renderBeliefs(); show("screen-beliefs"); }
+      else { renderPlanner(); show("screen-planner"); }
+    }
     else startRounds();
   }
 
@@ -585,6 +588,18 @@
       if (r.missing.length) { toast("Please answer every question marked *."); return; }
       post("/api/presurvey", { sessionId:S.sessionId, answers:r.answers });
       renderInstructions(); show("screen-instructions");
+    };
+  }
+  function renderBeliefs() {
+    var bs = S.config.beliefs;
+    $("beliefs-title").textContent = bs.title; $("beliefs-intro").textContent = bs.intro || "";
+    $("btn-beliefs").textContent = bs.submitLabel || "Continue →";
+    $("beliefs-questions").innerHTML = questionsHtml(bs.questions);
+    $("btn-beliefs").onclick = function(){
+      var r = collectAnswers(bs.questions);
+      if (r.missing.length) { toast("Please answer every question marked *."); return; }
+      post("/api/beliefs", { sessionId:S.sessionId, answers:r.answers });
+      renderPlanner(); show("screen-planner");
     };
   }
   function renderSurvey() {

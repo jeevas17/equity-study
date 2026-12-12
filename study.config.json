@@ -392,5 +392,32 @@
     "hint": "Give your honest best guess. The 30-minute timer starts after you continue.",
     "invalidMsg": "Please enter a whole number between 0 and {max}.",
     "submitLabel": "Start the 30-minute session →"
+  },
+  "beliefs": {
+    "title": "Before you choose your tasks",
+    "intro": "Two quick questions. There are no right or wrong answers.",
+    "submitLabel": "Continue →",
+    "questions": [
+      {
+        "id": "diff_task_a",
+        "type": "scale",
+        "required": true,
+        "label": "How difficult do you think Task A (one company: recommend BUY or HOLD / SELL) is?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Very easy",
+        "maxLabel": "Very difficult"
+      },
+      {
+        "id": "diff_task_b",
+        "type": "scale",
+        "required": true,
+        "label": "How difficult do you think Task B (three companies: pick the one with the highest predicted return) is?",
+        "min": 1,
+        "max": 7,
+        "minLabel": "Very easy",
+        "maxLabel": "Very difficult"
+      }
+    ]
   }
 }

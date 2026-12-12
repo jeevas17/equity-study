@@ -177,7 +177,7 @@ app.post("/api/session", async (req, res) => {
       consent: null,
       comprehension: { attempts: 0, passed: false },
       plan: null, rounds: [], startedAt: null,
-      submissions: [], survey: null, presurvey: null,
+      submissions: [], survey: null, presurvey: null, beliefs: null,
       finishedAt: null, completionCode: null,
       events: [{ t: Date.now(), type: "session_created", payload: { condition: asg.condition, via: asg.via, pid: pid || null } }],
       aiMessages: [],
@@ -346,6 +346,21 @@ app.post("/api/presurvey", async (req, res) => {
       if (!rec.presurvey) {
         rec.presurvey = { answers: answers || {}, at: Date.now() };
         rec.events.push({ t: Date.now(), type: "presurvey_submitted", payload: null });
+        await writeSession(rec);
+      }
+    });
+    res.json({ ok: true });
+  } catch { res.status(400).json({ error: "bad session" }); }
+});
+
+app.post("/api/beliefs", async (req, res) => {
+  const { sessionId, answers } = req.body || {};
+  try {
+    await withSession(sessionId, async () => {
+      const rec = await readSession(sessionId);
+      if (!rec.beliefs) {
+        rec.beliefs = { answers: answers || {}, at: Date.now() };
+        rec.events.push({ t: Date.now(), type: "beliefs_submitted", payload: answers || {} });
         await writeSession(rec);
       }
     });
@@ -538,6 +553,8 @@ function summaryRow(r) {
     sessionDurationMs: r.startedAt && r.finishedAt ? r.finishedAt - r.startedAt : "",
     ...Object.fromEntries(((CONFIG.presurvey && CONFIG.presurvey.questions) || []).filter((q) => q.type !== "text")
       .map((q) => ["pre_" + q.id, (r.presurvey && r.presurvey.answers && r.presurvey.answers[q.id] != null) ? r.presurvey.answers[q.id] : ""])),
+    ...Object.fromEntries(((CONFIG.beliefs && CONFIG.beliefs.questions) || [])
+      .map((q) => ["belief_" + q.id, (r.beliefs && r.beliefs.answers && r.beliefs.answers[q.id] != null) ? r.beliefs.answers[q.id] : ""])),
     ...Object.fromEntries(((CONFIG.survey && CONFIG.survey.questions) || []).filter((q) => q.type !== "text")
       .map((q) => ["post_" + q.id, ans[q.id] ?? ""])),
     pointsEarned: r.score ? r.score.points : "", pointsRaw: r.score ? r.score.rawPoints : "",
