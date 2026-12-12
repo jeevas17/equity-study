@@ -285,3 +285,6 @@ textarea:focus, select:focus { outline: 2px solid rgba(47,91,234,.35); border-co
 .comp-fb { font-size: 13.5px; margin-top: 4px; line-height: 1.45; }
 .comp-fb.ok { color: #0b6a4b; }
 .comp-fb.no { color: #a12a2a; }
+
+.short-input{width:100%;box-sizing:border-box;padding:10px 12px;font:inherit;border:1px solid #d6d9e0;border-radius:8px;background:#fff}
+.short-input:focus{outline:2px solid #2f5fe3;outline-offset:0;border-color:#2f5fe3}

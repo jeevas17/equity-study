@@ -344,9 +344,29 @@
   },
   "presurvey": {
     "title": "Before we begin",
-    "intro": "A few quick questions about your background. There are no right or wrong answers.",
+    "intro": "A few quick questions about you. There are no right or wrong answers.",
     "submitLabel": "Continue →",
     "questions": [
+      {
+        "id": "name",
+        "type": "short",
+        "required": true,
+        "label": "Your full name",
+        "autocomplete": "name"
+      },
+      {
+        "id": "email",
+        "type": "email",
+        "required": true,
+        "label": "Your email address (we will use it only to contact you about the bonus payment)",
+        "autocomplete": "email"
+      },
+      {
+        "id": "section",
+        "type": "short",
+        "required": true,
+        "label": "Your class section"
+      },
       {
         "id": "fam_equity_research",
         "type": "scale",

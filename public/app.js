@@ -558,6 +558,9 @@
         return '<div class="sq">'+lab+'<div class="choice-list">'+q.options.map(function(o,oi){
           return '<label><input type="radio" name="'+q.id+'" value="'+esc(o)+'">'+esc(o)+'</label>'; }).join("")+'</div></div>';
       }
+      if (q.type === "short" || q.type === "email") {
+        return '<div class="sq">'+lab+'<input class="short-input" type="'+(q.type==="email"?"email":"text")+'" data-sid="'+q.id+'" autocomplete="'+(q.autocomplete||"off")+'" maxlength="200"></div>';
+      }
       if (q.type === "number") {
         return '<div class="sq">'+lab+'<input type="number" data-sid="'+q.id+'" min="'+(q.min!=null?q.min:"")+'" max="'+(q.max!=null?q.max:"")+'" step="1"></div>';
       }
@@ -571,6 +574,7 @@
       if (q.type === "scale") { var sel = document.querySelector('input[name="'+q.id+'"]:checked'); if (sel) v = parseInt(sel.value,10); }
       else if (q.type === "choice") { var c = document.querySelector('input[name="'+q.id+'"]:checked'); if (c) v = c.value; }
       else if (q.type === "number") { var n = document.querySelector('input[data-sid="'+q.id+'"]'); if (n && n.value !== "") { v = Number(n.value); if (isNaN(v) || (q.min!=null && v<q.min) || (q.max!=null && v>q.max)) { bad.push(q); v = null; } } }
+      else if (q.type === "short" || q.type === "email") { var si = document.querySelector('input[data-sid="'+q.id+'"]'); if (si && si.value.trim()) { v = si.value.trim(); if (q.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { bad.push(q); v = null; } } }
       else { var ta = document.querySelector('textarea[data-sid="'+q.id+'"]'); if (ta && ta.value.trim()) v = ta.value.trim(); }
       if (v !== null) answers[q.id] = v; else if (q.required) missing.push(q);
     });
@@ -583,7 +587,7 @@
     $("presurvey-questions").innerHTML = questionsHtml(ps.questions);
     $("btn-presurvey").onclick = async function(){
       var r = collectAnswers(ps.questions);
-      if (r.bad.length) { toast("Please enter a valid value."); return; }
+      if (r.bad.length) { toast(r.bad[0].type === "email" ? "Please enter a valid email address." : "Please enter a valid value."); return; }
       if (r.missing.length) { toast("Please answer every question marked *."); return; }
       post("/api/presurvey", { sessionId:S.sessionId, answers:r.answers });
       renderInstructions(); show("screen-instructions");
