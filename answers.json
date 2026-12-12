@@ -1,5 +1,5 @@
 {
- "_README": "SERVER-ONLY answer key for immediate scoring (not served to participants). Built from analyst consensus as of the data date. Task A: BUY correct if the consensus rating is Buy or Strong Buy, SELL if Hold, Sell or Strong Sell. Task B: correct = company with the highest predicted return (analysts' average 12-month price target vs the price shown). Codes only, no real tickers.",
+ "_README": "SERVER-ONLY answer key for immediate scoring (not served to participants). Built from analyst consensus as of the data date. Task A: BUY correct if the consensus rating is Buy or Strong Buy, SELL if Hold, Sell or Strong Sell. Task B: correct = company with the highest predicted return = (mean 12-month price target - price shown) / price shown, i.e. largest gain or smallest loss. Codes only, no real tickers.",
  "asOf": "2026-12-09",
  "easy": {
   "easy-a01": {
