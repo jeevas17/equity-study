@@ -49,7 +49,7 @@
       "You are paid <strong>for each task you complete correctly</strong>, so choose the task and pace that let you do your best work. You may <strong>finish early</strong> at any round. A task you start but do not finish before time runs out costs 5 points.",
       "<strong>How answers are scored:</strong> your answers are checked against <strong>professional analysts' consensus forecasts</strong> (as of the data date; you will not see them). <strong>Task A:</strong> Recommend BUY is correct if the consensus rating is Buy or Strong Buy; Recommend HOLD / SELL if it is Hold, Sell or Strong Sell. <strong>Task B:</strong> the correct choice is the company with the highest predicted return = (analysts' average 12-month price target − current price) ÷ current price: the largest expected gain, or the smallest expected loss if all three are expected to fall.",
       "<strong>Every task you plan counts:</strong> each task in your plan that is answered <strong>incorrectly</strong> or <strong>not finished</strong> before the 30 minutes run out <strong>subtracts 5 points</strong>. So plan only tasks you expect to finish. Your total can never go below 0.",
-      "Each point is worth <strong>$0.50</strong>. When you finish, <strong>10% of participants are selected at random</strong> (drawn immediately). If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus shortly after the study. Every participant has the same chance of being selected, so do every task as if it will be paid.",
+      "Each point is worth <strong>$0.50</strong>. After the study, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus shortly after the study. Every participant has the same chance of being selected, so do every task as if it will be paid.",
       "AI_NOTE"
     ],
     "bodyQueue": [
@@ -82,7 +82,7 @@
       "- <strong>Task B:</strong> the correct choice is the company with the <strong>highest predicted return</strong>, where <strong>predicted return = (analysts' average 12-month price target − current price) ÷ current price</strong>. Highest means the <strong>largest expected gain</strong>, or the <strong>smallest expected loss</strong> if all three are expected to fall.",
       "## Payment",
       "- Each point is worth <strong>$0.50</strong>.",
-      "- When you finish, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus.",
+      "- After the study, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus.",
       "- You see your result <strong>immediately</strong> at the end. Do every task as if it will be paid.",
       "## Help during the tasks",
       "AI_NOTE"
