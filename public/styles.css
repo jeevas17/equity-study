@@ -274,3 +274,5 @@ textarea:focus, select:focus { outline: 2px solid rgba(47,91,234,.35); border-co
 .instr-h { font-size: 16px; margin: 22px 0 8px; color: var(--accent, #2f5bea); }
 .instr-list { margin: 0 0 6px 0; padding-left: 20px; }
 .instr-list li { margin: 6px 0; line-height: 1.5; }
+
+.reco-help { font-size: 13px; color: var(--muted); margin: 8px 0 14px; line-height: 1.5; }

@@ -89,8 +89,8 @@
       html += '<div class="ex-block"><div class="ex-head easy">' + esc(ex.taskAHeading || "Example — Task A") + '</div>' +
         '<p class="ex-note">' + (ex.taskANote || "") + '</p>' + stockCard(X.easy, {}) +
         '<div class="response preview-disabled"><div class="reco-buttons">' +
-          '<button type="button" class="reco buy" disabled>BUY</button>' +
-          '<button type="button" class="reco sell" disabled>SELL</button></div>' +
+          '<button type="button" class="reco buy" disabled>'+esc(S.config.tasks.easy.buyLabel||"BUY")+'</button>' +
+          '<button type="button" class="reco sell" disabled>'+esc(S.config.tasks.easy.sellLabel||"SELL")+'</button></div>' + (S.config.tasks.easy.recoHelp ? '<div class="reco-help">'+S.config.tasks.easy.recoHelp+'</div>' : '') +
           '<label class="fld">Rationale for your recommendation</label>' +
           '<textarea disabled placeholder="You would type your reasoning here."></textarea></div></div>';
     }
@@ -406,9 +406,9 @@
     return '<div class="section-title">Company data</div>'+stockCard(c,{}) +
       '<div class="response"><h3>'+esc(t.decisionLabel)+'</h3><div class="prompt">'+esc(t.prompt)+'</div>' +
       '<div class="reco-buttons">' +
-        '<button type="button" class="reco buy '+(d.decision==="BUY"?"active":"")+'" data-reco="BUY">BUY</button>' +
-        '<button type="button" class="reco sell '+(d.decision==="SELL"?"active":"")+'" data-reco="SELL">SELL</button>' +
-      '</div>' +
+        '<button type="button" class="reco buy '+(d.decision==="BUY"?"active":"")+'" data-reco="BUY">'+esc(t.buyLabel||"BUY")+'</button>' +
+        '<button type="button" class="reco sell '+(d.decision==="SELL"?"active":"")+'" data-reco="SELL">'+esc(t.sellLabel||"SELL")+'</button>' +
+      '</div>' + (t.recoHelp ? '<div class="reco-help">'+t.recoHelp+'</div>' : '') +
       '<label class="fld">'+esc(t.rationaleLabel)+'</label>' +
       '<textarea id="rationale" placeholder="'+esc(t.rationalePlaceholder)+'">'+esc(d.rationale)+'</textarea>' +
       '<div class="counter"><span id="charcount">0</span> characters</div>'+submitRow()+'</div>';
