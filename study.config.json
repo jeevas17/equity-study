@@ -328,12 +328,12 @@
     "body": [
       "Your recommendations have been submitted and scored against analysts' consensus forecasts.",
       "Each correct task earns its points; each task in your plan that was wrong or not finished in time subtracts 5 points (your total cannot go below 0).",
-      "Each point is worth $0.50. 10% of participants are selected at random for payment; selected participants receive $0.50 for every point they earned as a bonus shortly after the study.",
+      "Each point is worth $0.50. 10% of participants are selected at random for payment; selected participants receive $0.50 for every point they earned as a bonus. Bonuses are calculated and paid within about one week.",
       "You may now close this window."
     ],
     "showCompletionCode": true,
     "resultTemplate": "Your result: {points} points ({correct} correct, {wrong} wrong, {unfinished} unfinished).",
-    "selectedTemplate": "You were selected for payment: you will receive a bonus of ${usd}.",
+    "selectedTemplate": "You were selected for payment: your bonus of ${usd} will be paid within about one week.",
     "notSelectedTemplate": "You were not selected for the bonus payment this time."
   },
   "presurvey": {
