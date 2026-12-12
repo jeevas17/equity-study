@@ -445,7 +445,7 @@
     var body = '<div class="desc">'+esc(c.description)+'</div>'+metricsHtml(c.metrics)+priceChart(c.priceHistory, opts.range) +
       (c.headlines&&c.headlines.length ? '<ul class="headlines">'+c.headlines.map(function(h){return "<li>"+esc(h)+"</li>";}).join("")+'</ul>' : "");
     var pick = "", picked = opts.picked === c.ticker;
-    if (opts.selectable) pick = '<div class="pick-row"><input type="radio" name="pick" '+(picked?"checked":"")+'/> Choose '+esc(c.ticker)+' to invest in</div>';
+    if (opts.selectable) pick = '<div class="pick-row"><input type="radio" name="pick" '+(picked?"checked":"")+'/> Recommend '+esc(c.name || c.ticker)+'</div>';
     var cls = "stock"+(opts.selectable?" selectable":"")+(picked?" picked":"");
     return '<div class="'+cls+'" data-ticker="'+esc(c.ticker)+'">'+head+body+pick+'</div>';
   }
@@ -624,7 +624,7 @@
     var c = S.config.completion;
     $("done-title").textContent = c.title;
     $("done-body").innerHTML = c.body.map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("");
-    if (score && c.resultTemplate) {
+    if (score && c.resultTemplate && c.showResult !== false) {
       var t = c.resultTemplate.replace("{points}", score.points).replace("{correct}", score.nCorrect).replace("{wrong}", score.nWrong).replace("{unfinished}", score.nUnfinished);
       if (c.showSelection) t += " " + (score.selectedForPayment ? (c.selectedTemplate||"").replace("{usd}", Number(score.bonusUSD).toFixed(2)) : (c.notSelectedTemplate||""));
       $("done-body").innerHTML = "<p><strong>"+esc(t)+"</strong></p>" + $("done-body").innerHTML;

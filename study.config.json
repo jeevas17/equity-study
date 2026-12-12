@@ -335,7 +335,8 @@
     "resultTemplate": "Your result: {points} points ({correct} correct, {wrong} wrong, {unfinished} unfinished).",
     "selectedTemplate": "You were selected for payment: your bonus of ${usd} will be paid within about one week.",
     "notSelectedTemplate": "You were not selected for the bonus payment this time.",
-    "showSelection": false
+    "showSelection": false,
+    "showResult": false
   },
   "presurvey": {
     "title": "Before we begin",
