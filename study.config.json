@@ -384,6 +384,16 @@
         "max": 7,
         "minLabel": "Do not trust at all",
         "maxLabel": "Trust completely"
+      },
+      {
+        "id": "risk_general",
+        "type": "scale",
+        "required": true,
+        "label": "In general, how willing are you to take risks?",
+        "min": 0,
+        "max": 10,
+        "minLabel": "Not at all willing",
+        "maxLabel": "Very willing"
       }
     ]
   },
