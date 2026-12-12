@@ -60,22 +60,45 @@
   }
 
   /* ---------- instructions ---------- */
-  function renderInstructions() {
-    var i = S.config.instructions;
-    $("instr-title").textContent = i.title;
+  function instrPages() {
+    var pages = [[]];
+    S.config.instructions.body.forEach(function(p){ if (p === "---PAGE---") pages.push([]); else pages[pages.length-1].push(p); });
+    return pages.filter(function(pg){ return pg.length; });
+  }
+  function instrHtml(lines) {
     var html = "", inList = false;
-    i.body.forEach(function(p){
+    lines.forEach(function(p){
       if (p.indexOf("## ") === 0) { if (inList) { html += "</ul>"; inList = false; } html += '<h3 class="instr-h">'+p.slice(3)+'</h3>'; }
       else if (p.indexOf("- ") === 0) { if (!inList) { html += '<ul class="instr-list">'; inList = true; } html += "<li>"+p.slice(2)+"</li>"; }
       else { if (inList) { html += "</ul>"; inList = false; } html += "<p>"+p+"</p>"; }
     });
     if (inList) html += "</ul>";
-    $("instr-body").innerHTML = html;
-    $("btn-begin").textContent = i.beginLabel;
+    return html;
+  }
+  function renderInstructions(page) {
+    var i = S.config.instructions, pages = instrPages(), n = pages.length;
+    page = Math.max(0, Math.min(page || 0, n - 1)); S.instrPage = page;
+    S.instrTimes = S.instrTimes || {};
+    S.instrEnteredAt = Date.now();
+    $("instr-title").textContent = i.title + (n > 1 ? "" : "");
+    $("instr-body").innerHTML = instrHtml(pages[page]);
+    $("instr-page").textContent = n > 1 ? ("Page " + (page + 1) + " of " + n) : "";
+    var back = $("btn-instr-back");
+    back.textContent = i.backLabel || "← Back";
+    back.classList.toggle("hidden", page === 0);
+    back.onclick = function(){ leaveInstrPage(); renderInstructions(page - 1); window.scrollTo(0, 0); };
+    $("btn-begin").textContent = page < n - 1 ? (i.nextLabel || "Next →") : i.beginLabel;
     $("btn-begin").onclick = function(){
+      leaveInstrPage();
+      if (page < n - 1) { renderInstructions(page + 1); window.scrollTo(0, 0); return; }
       if (S.examples && (S.examples.easy || S.examples.hard)) { renderExamples(); show("screen-examples"); }
       else { renderComprehension(); show("screen-comprehension"); }
     };
+  }
+  function leaveInstrPage() {
+    var ms = Date.now() - (S.instrEnteredAt || Date.now());
+    S.instrTimes[S.instrPage] = (S.instrTimes[S.instrPage] || 0) + ms;
+    logEvent("instructions_page", { page: S.instrPage + 1, ms: ms });
   }
 
   /* ---------- examples preview ---------- */
@@ -120,19 +143,42 @@
         }).join("") + '</div>';
     }).join("");
     $("btn-comp").onclick = submitComprehension;
+    S.compChecked = false;
+    $("btn-comp-back").textContent = c.backLabel || "← Back to instructions";
+    $("btn-comp-back").onclick = function(){ logEvent("comprehension_back", {}); var n = instrPages().length; renderInstructions(n - 1); show("screen-instructions"); };
   }
   function submitComprehension() {
-    var c = S.config.comprehension, correct = 0, answered = 0;
+    var c = S.config.comprehension, correct = 0, answered = 0, answers = [];
+    if (S.compChecked) { startAfterComprehension(); return; }
     c.questions.forEach(function(q, qi){
       var sel = document.querySelector('input[name="cq'+qi+'"]:checked');
-      if (sel) { answered++; if (parseInt(sel.value,10) === q.answer) correct++; }
+      var v = sel ? parseInt(sel.value,10) : null; answers.push(v);
+      if (sel) { answered++; if (v === q.answer) correct++; }
     });
     if (answered < c.questions.length) { toast("Please answer every question."); return; }
     var passed = correct === c.questions.length;
-    post("/api/comprehension", { sessionId:S.sessionId, correctCount:correct, total:c.questions.length, passed:passed });
-    if (passed) { startAfterComprehension(); }
-    else { var e = $("comp-error"); e.textContent = c.retryLabel; e.classList.remove("hidden"); }
+    post("/api/comprehension", { sessionId:S.sessionId, correctCount:correct, total:c.questions.length, passed:passed, answers:answers });
+    if (passed && !c.alwaysShowFeedback) { startAfterComprehension(); return; }
+    // show feedback: mark each question, reveal the correct answer, then let them continue
+    S.compChecked = true;
+    c.questions.forEach(function(q, qi){
+      var box = document.querySelectorAll("#comp-questions .comp-q")[qi];
+      box.querySelectorAll("input").forEach(function(inp){ inp.disabled = true; });
+      var labels = box.querySelectorAll("label");
+      labels[q.answer].classList.add("comp-right");
+      var ok = answers[qi] === q.answer;
+      if (!ok && answers[qi] != null) labels[answers[qi]].classList.add("comp-wrong");
+      var fb = document.createElement("div");
+      fb.className = "comp-fb " + (ok ? "ok" : "no");
+      fb.innerHTML = (ok ? (c.correctMark || "✓ Correct.") : (c.wrongMark || "✗ Not quite. The correct answer is highlighted in green.")) + (q.explain ? " " + q.explain : "");
+      box.appendChild(fb);
+    });
+    var e = $("comp-error");
+    e.textContent = passed ? "" : (c.feedbackNote || "");
+    e.classList.toggle("hidden", passed);
+    $("btn-comp").textContent = c.continueLabel || "Continue →";
   }
+
 
   /* ---------- planner ---------- */
   function nextStimulus(type, occurrence) {

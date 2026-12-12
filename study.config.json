@@ -64,6 +64,7 @@
       "- <strong>Hold</strong>: the stock is expected to do <strong>about as well as the market</strong>. Not a reason to buy; investors who own it can keep it.",
       "- <strong>Sell</strong> (or Strong Sell): the stock is expected to do <strong>worse than the market</strong>.",
       "- In Task A, Hold and Sell are grouped together as one choice, <strong>HOLD / SELL</strong>, meaning \"not a buy\".",
+      "---PAGE---",
       "## How it works",
       "- First, choose <strong>how many tasks</strong> you will do (1 to 6).",
       "- Then choose <strong>Task A or Task B for each task</strong>, in the order you will do them.",
@@ -74,6 +75,7 @@
       "- <strong>Task B:</strong> +20 points if correct.",
       "- <strong>−5 points</strong> for every task in your plan that is <strong>wrong</strong> or <strong>not finished</strong> before time runs out. So plan only tasks you expect to finish.",
       "- Your total can never go below 0.",
+      "---PAGE---",
       "## What counts as correct",
       "- Answers are checked against <strong>professional analysts' consensus forecasts</strong> for each company, as of the data date. You will <strong>not</strong> see these forecasts.",
       "- <strong>Task A:</strong> <strong>Recommend BUY</strong> is correct if the analysts' consensus rating is <strong>Buy</strong> or <strong>Strong Buy</strong>. <strong>Recommend HOLD / SELL</strong> is correct if it is <strong>Hold</strong>, <strong>Sell</strong> or <strong>Strong Sell</strong>.",
@@ -87,7 +89,9 @@
     ],
     "aiNoteAI": "An <strong>AI research assistant</strong> is available in the panel on the right during every task. You may use it as much or as little as you like.",
     "aiNoteNoAI": "Please rely on the information provided and your own judgment. No AI assistant is available in this session.",
-    "beginLabel": "Continue →"
+    "beginLabel": "Continue →",
+    "nextLabel": "Next →",
+    "backLabel": "← Back"
   },
   "examples": {
     "title": "What the two tasks look like",
@@ -100,8 +104,8 @@
   },
   "comprehension": {
     "title": "Quick check",
-    "intro": "Please answer these questions so we know the instructions were clear. You must answer all of them correctly to continue.",
-    "mustPass": true,
+    "intro": "Please answer these questions to check the instructions are clear. If you get any wrong, we will show you the correct answers before you continue.",
+    "mustPass": false,
     "retryLabel": "Some answers were not correct. Please review the instructions and try again.",
     "submitLabel": "Check my answers",
     "questions": [
@@ -113,7 +117,8 @@
           "40 points",
           "The same as Task A"
         ],
-        "answer": 1
+        "answer": 1,
+        "explain": "Task B pays 20 points if correct, twice Task A's 10 points."
       },
       {
         "q": "What happens if a task in your plan is answered incorrectly or not finished before time runs out?",
@@ -123,7 +128,8 @@
           "Only wrong answers lose points; unfinished tasks cost nothing",
           "You lose all your points"
         ],
-        "answer": 1
+        "answer": 1,
+        "explain": "Every task in your plan that is wrong or not finished before time runs out costs 5 points."
       },
       {
         "q": "When do you see the company's data for a task?",
@@ -133,7 +139,8 @@
           "You never see it",
           "Only for Task A"
         ],
-        "answer": 1
+        "answer": 1,
+        "explain": "You see a company's data only when you start that task, after your plan is locked."
       },
       {
         "q": "In Task A, when is \"Recommend BUY\" counted as correct?",
@@ -143,7 +150,8 @@
           "If the company is profitable",
           "If you write a long rationale"
         ],
-        "answer": 1
+        "answer": 1,
+        "explain": "\"Recommend BUY\" is correct if the analysts' consensus rating is Buy or Strong Buy; otherwise \"Recommend HOLD / SELL\" is correct."
       },
       {
         "q": "How is the bonus paid?",
@@ -153,9 +161,15 @@
           "Only the 10% best performers are paid",
           "There is no bonus"
         ],
-        "answer": 1
+        "answer": 1,
+        "explain": "Each point is worth $0.50, and 10% of participants are selected at random to receive that bonus."
       }
-    ]
+    ],
+    "alwaysShowFeedback": false,
+    "continueLabel": "I understand — continue →",
+    "feedbackNote": "Please read the correct answers (in green) carefully. These rules decide your points and payment.",
+    "correctMark": "✓ Correct.",
+    "wrongMark": "✗ Not quite. The correct answer is highlighted in green."
   },
   "chooser": {
     "title": "Choose your task",

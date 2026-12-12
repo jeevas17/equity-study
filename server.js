@@ -215,13 +215,14 @@ app.post("/api/consent", async (req, res) => {
 
 // comprehension attempt (records each attempt + whether passed)
 app.post("/api/comprehension", async (req, res) => {
-  const { sessionId, correctCount, total, passed } = req.body || {};
+  const { sessionId, correctCount, total, passed, answers } = req.body || {};
   try {
     await withSession(sessionId, async () => {
       const rec = await readSession(sessionId);
       rec.comprehension.attempts += 1;
       if (passed) rec.comprehension.passed = true;
-      rec.events.push({ t: Date.now(), type: "comprehension_attempt", payload: { correctCount, total, passed: !!passed, attempt: rec.comprehension.attempts } });
+      rec.events.push({ t: Date.now(), type: "comprehension_attempt", payload: { correctCount, total, passed: !!passed, attempt: rec.comprehension.attempts, answers: Array.isArray(answers) ? answers.slice(0, 20) : null } });
+      if (rec.comprehension.attempts === 1) rec.comprehension.firstCorrect = Number(correctCount) || 0;
       await writeSession(rec);
     });
     res.json({ ok: true });
@@ -518,6 +519,7 @@ function summaryRow(r) {
     consent: r.consent ? r.consent.agreed : "",
     comprehensionAttempts: r.comprehension ? r.comprehension.attempts : "",
     comprehensionPassed: r.comprehension ? r.comprehension.passed : "",
+    comprehensionFirstCorrect: (r.comprehension && r.comprehension.firstCorrect != null) ? r.comprehension.firstCorrect : "",
     createdAt: new Date(r.createdAt).toISOString(),
     plannedN: plan.length, plannedEasy: pE, plannedHard: pH,
     countFirstChoice: (r.countHistory && r.countHistory.length) ? r.countHistory[0].n : "",

@@ -276,3 +276,12 @@ textarea:focus, select:focus { outline: 2px solid rgba(47,91,234,.35); border-co
 .instr-list li { margin: 6px 0; line-height: 1.5; }
 
 .reco-help { font-size: 13px; color: var(--muted); margin: 8px 0 14px; line-height: 1.5; }
+
+/* instruction pages + quick-check feedback */
+.instr-nav { display: flex; align-items: center; gap: 12px; }
+.instr-page { color: var(--muted); font-size: 13px; margin-left: auto; margin-right: 6px; }
+.comp-q label.comp-right { border-color: #12805c; background: #e8f6ef; }
+.comp-q label.comp-wrong { border-color: #c23a3a; background: #fbecec; }
+.comp-fb { font-size: 13.5px; margin-top: 4px; line-height: 1.45; }
+.comp-fb.ok { color: #0b6a4b; }
+.comp-fb.no { color: #a12a2a; }
