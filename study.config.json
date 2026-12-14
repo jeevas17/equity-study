@@ -17,14 +17,15 @@
     "unit": "points",
     "pointValue": 0.5,
     "paymentProbability": 0.1,
-    "bonusRule": "Each point = $0.50. Scoring is immediate at the end of the session; 10% of participants are randomly selected (drawn at the end of the session) and receive $0.50 per point earned.",
+    "bonusRule": "Each point = €0.50. 10% of participants are randomly selected after the study and receive €0.50 per point earned, paid as Amazon vouchers.",
     "floorAtZero": true,
     "penaltyRule": "Every task in the participant's plan that is answered incorrectly OR not completed before time runs out costs points: 5 points for a Task A, 10 points for a Task B (a task counts as completed only if the participant submitted it before the timer ended). Total points cannot go below 0.",
     "analystComparison": "Answers are scored against analyst consensus (mean price targets) as of the data date; consensus is never shown to participants.",
     "wrongPenaltyEasy": 5,
     "wrongPenaltyHard": 10,
     "uncompletedPenaltyEasy": 5,
-    "uncompletedPenaltyHard": 10
+    "uncompletedPenaltyHard": 10,
+    "bonusCurrency": "EUR"
   },
   "consent": {
     "title": "Consent to Participate",
@@ -33,7 +34,7 @@
       "You will act as an equity research analyst. You will have up to 30 minutes to complete a set of research tasks that you choose and submit written recommendations.",
       "Your answers will be scored against professional analysts' consensus forecasts for each company. Your payment depends on the number and accuracy of the tasks you complete, and your result is calculated as soon as you finish.",
       "Each task answered correctly earns points (10 for Task A, 20 for Task B). Each task in your plan that is answered incorrectly or not finished in time subtracts points: 5 for a Task A, 10 for a Task B. Your total cannot go below 0.",
-      "Each point is worth $0.50. After the study, 10% of participants are selected at random; if you are selected, you receive $0.50 for every point you earned as a bonus.",
+      "Each point is worth €0.50. After the study, 10% of participants are selected at random; if you are selected, you receive €0.50 for every point you earned as a bonus, paid in the form of Amazon vouchers.",
       "Participation is voluntary and you may stop at any time. Your responses are recorded for research purposes and stored without your name attached to the analysis.",
       "By clicking “I agree” you confirm that you are at least 18 years old and consent to take part."
     ],
@@ -51,7 +52,7 @@
       "You are paid <strong>for each task you complete correctly</strong>, so choose the task and pace that let you do your best work. You may <strong>finish early</strong> at any round. A task you start but do not finish before time runs out costs points (5 for a Task A, 10 for a Task B).",
       "<strong>How answers are scored:</strong> your answers are checked against <strong>professional analysts' consensus forecasts</strong> (as of the data date; you will not see them). <strong>Task A:</strong> Recommend BUY is correct if the consensus rating is Buy or Strong Buy; Recommend HOLD / SELL if it is Hold, Sell or Strong Sell. <strong>Task B:</strong> the correct choice is the company with the highest predicted return = (analysts' average 12-month price target − current price) ÷ current price: the largest expected gain, or the smallest expected loss if all three are expected to fall.",
       "<strong>Every task you plan counts:</strong> each task in your plan that is answered <strong>incorrectly</strong> or <strong>not finished</strong> before the 30 minutes run out <strong>subtracts points</strong> (5 for a Task A, 10 for a Task B). So plan only tasks you expect to finish. Your total can never go below 0.",
-      "Each point is worth <strong>$0.50</strong>. After the study, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus shortly after the study. Every participant has the same chance of being selected, so do every task you choose as if it will be paid.",
+      "Each point is worth <strong>€0.50</strong>. After the study, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>€0.50 for every point</strong> you earned as a bonus (Amazon vouchers) shortly after the study. Every participant has the same chance of being selected, so do every task you choose as if it will be paid.",
       "AI_NOTE"
     ],
     "bodyQueue": [
@@ -83,8 +84,8 @@
       "- <strong>Task A:</strong> <strong>Recommend BUY</strong> is correct if the analysts' consensus rating (their 12-month view of the stock) is <strong>Buy</strong> or <strong>Strong Buy</strong>. <strong>Recommend HOLD / SELL</strong> is correct if it is <strong>Hold</strong>, <strong>Sell</strong> or <strong>Strong Sell</strong>.",
       "- <strong>Task B:</strong> the correct choice is the company with the <strong>highest predicted return</strong>, where <strong>predicted return = (analysts' average 12-month price target − current price) ÷ current price</strong>. Highest means the <strong>largest expected gain</strong>, or the <strong>smallest expected loss</strong> if all three are expected to fall.",
       "## Payment",
-      "- Each point is worth <strong>$0.50</strong>.",
-      "- After the study, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>$0.50 for every point</strong> you earned as a bonus.",
+      "- Each point is worth <strong>€0.50</strong>.",
+      "- After the study, <strong>10% of participants are selected at random</strong>. If you are selected, you receive <strong>€0.50 for every point</strong> you earned as a bonus, paid <strong>in the form of Amazon vouchers</strong>.",
       "- Do every task you choose as if it will be paid.",
       "## Help during the tasks",
       "AI_NOTE"
@@ -158,13 +159,13 @@
       {
         "q": "How is the bonus paid?",
         "options": [
-          "Every participant receives $0.50 per point",
-          "10% of participants are selected at random, and each of them receives $0.50 per point they earned",
+          "Every participant receives €0.50 per point",
+          "10% of participants are selected at random, and each of them receives €0.50 per point they earned",
           "Only the 10% best performers are paid",
           "There is no bonus"
         ],
         "answer": 1,
-        "explain": "Each point is worth $0.50, and 10% of participants are selected at random to receive that bonus."
+        "explain": "Each point is worth €0.50, and 10% of participants are selected at random to receive that bonus, paid as Amazon vouchers."
       }
     ],
     "alwaysShowFeedback": false,
@@ -201,7 +202,7 @@
     "slotPrompt": "Choose Task A or Task B",
     "unsetHint": "Choose Task A or Task B for the {k} remaining task(s).",
     "changeCountLabel": "← Change the number of tasks",
-    "potentialBonusLabel": "(= ${usd} bonus if you are selected for payment)"
+    "potentialBonusLabel": "(= €{usd} bonus if you are selected for payment)"
   },
   "tasks": {
     "easy": {
@@ -332,12 +333,12 @@
     "body": [
       "Your recommendations have been submitted and scored against analysts' consensus forecasts.",
       "Each correct task earns its points; each task in your plan that was wrong or not finished in time subtracts points (5 for a Task A, 10 for a Task B; your total cannot go below 0).",
-      "Each point is worth $0.50. 10% of participants will be selected at random for the bonus; selected participants receive $0.50 for every point they earned. We will contact you about bonus payments within about one week.",
+      "Each point is worth €0.50. 10% of participants will be selected at random for the bonus; selected participants receive €0.50 for every point they earned, paid in the form of Amazon vouchers. We will contact you about bonus payments within about one week.",
       "You may now close this window."
     ],
     "showCompletionCode": false,
     "resultTemplate": "Your result: {points} points ({correct} correct, {wrong} wrong, {unfinished} unfinished).",
-    "selectedTemplate": "You were selected for payment: your bonus of ${usd} will be paid within about one week.",
+    "selectedTemplate": "You were selected for payment: your bonus of €{usd} will be paid in the form of Amazon vouchers within about one week.",
     "notSelectedTemplate": "You were not selected for the bonus payment this time.",
     "showSelection": false,
     "showResult": false

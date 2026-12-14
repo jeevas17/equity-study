@@ -569,7 +569,7 @@ function summaryRow(r) {
       .map((q) => ["post_" + q.id, ans[q.id] ?? ""])),
     pointsEarned: r.score ? r.score.points : "", pointsRaw: r.score ? r.score.rawPoints : "",
     nCorrect: r.score ? r.score.nCorrect : "", nWrong: r.score ? r.score.nWrong : "", nUnfinished: r.score ? r.score.nUnfinished : "",
-    selectedForPayment: r.score ? r.score.selectedForPayment : "", bonusUSD: r.score ? r.score.bonusUSD : "",
+    selectedForPayment: r.score ? r.score.selectedForPayment : "", bonusEUR: r.score ? r.score.bonusUSD : "",
     completionCode: r.completionCode || ""
   };
 }
