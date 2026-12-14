@@ -79,7 +79,7 @@
       "- Your total can never go below 0.",
       "---PAGE---",
       "## What counts as correct",
-      "- Answers are checked against <strong>professional analysts' consensus forecasts</strong> for each company, <strong>looking 12 months ahead from 11 December 2026</strong> (the date of all the data you will see). You will <strong>not</strong> see these forecasts.",
+      "- Answers are checked against <strong>professional analysts' consensus forecasts</strong> for each company, <strong>looking 12 months ahead from 11 December 2026</strong>. All prices and figures you will see are as of that date. You will <strong>not</strong> see these forecasts.",
       "- <strong>Task A:</strong> <strong>Recommend BUY</strong> is correct if the analysts' consensus rating (their 12-month view of the stock) is <strong>Buy</strong> or <strong>Strong Buy</strong>. <strong>Recommend HOLD / SELL</strong> is correct if it is <strong>Hold</strong>, <strong>Sell</strong> or <strong>Strong Sell</strong>.",
       "- <strong>Task B:</strong> the correct choice is the company with the <strong>highest predicted return</strong>, where <strong>predicted return = (analysts' average 12-month price target − current price) ÷ current price</strong>. Highest means the <strong>largest expected gain</strong>, or the <strong>smallest expected loss</strong> if all three are expected to fall.",
       "## Payment",
