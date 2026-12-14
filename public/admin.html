@@ -79,6 +79,8 @@
     <div class="panel">
       <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
         <a class="btn" id="dl-csv">Download summary CSV</a>
+        <a class="btn" id="dl-tasks">Download tasks CSV (decisions &amp; reasons)</a>
+        <a class="btn" id="dl-ai">Download AI chats CSV</a>
         <a class="btn secondary" id="dl-json">Download full JSON</a>
         <button class="btn secondary" id="refresh">Refresh</button>
       </div>
@@ -113,7 +115,7 @@ async function boot(){
     var s = await fetch(api("/api/stats"));
     if (s.status === 401) { alert("Invalid token"); return; }
     q("gate").classList.add("hidden"); q("dash").classList.remove("hidden");
-    q("dl-csv").href = api("/api/export.csv"); q("dl-json").href = api("/api/export.json");
+    q("dl-csv").href = api("/api/export.csv"); q("dl-tasks").href = api("/api/export_tasks.csv"); q("dl-ai").href = api("/api/export_ai.csv"); q("dl-json").href = api("/api/export.json");
     await loadControl(); await loadData();
   } catch(e){ alert("Could not connect"); }
 }

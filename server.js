@@ -586,6 +586,71 @@ app.get("/api/export.csv", async (req, res) => {
 });
 
 const chosenOf = (r) => ((r.plan && r.plan.length) ? r.plan : (r.rounds || []));
+// ---------- per-task and AI-chat exports (one row per task / per AI message) ----------
+function personCols(r) {
+  const a = (r.presurvey && r.presurvey.answers) || {};
+  return { sessionId: r.sessionId, name: a.name || "", email: a.email || "", section: a.section || "", condition: r.condition, assignedVia: r.assignedVia || "" };
+}
+const iso = (t) => (t ? new Date(t).toISOString() : "");
+function sendCsv(res, rows, filename, header) {
+  const h = rows.length ? Object.keys(rows[0]) : header;
+  const lines = [h.join(",")];
+  for (const r of rows) lines.push(h.map((k) => csvCell(r[k])).join(","));
+  res.setHeader("content-type", "text/csv");
+  res.setHeader("content-disposition", 'attachment; filename="' + filename + '"');
+  res.send(lines.join("\n"));
+}
+app.get("/api/export_tasks.csv", async (req, res) => {
+  if (!checkToken(req, res)) return;
+  const out = [];
+  for (const r of await loadAllSessions()) {
+    const plan = chosenOf(r);
+    if (!plan.length) continue;
+    const scored = r.score || (r.finishedAt ? scoreSession(r) : null);
+    const starts = {};
+    (r.events || []).forEach((e) => { if (e.type === "task_started" && e.payload && starts[e.payload.index] == null) starts[e.payload.index] = e.t; });
+    plan.forEach((p, i) => {
+      const sub = (r.submissions || []).find((s) => s.index === i);
+      const pt = scored && scored.perTask ? scored.perTask.find((x) => x.index === i) : null;
+      const key = p.type === "hard" ? ANSWERS.hard[p.stimulusId] : ANSWERS.easy[p.stimulusId];
+      const t0 = starts[i], t1 = sub ? sub.at : null;
+      const aiN = (r.aiMessages || []).filter((m) => m.role === "user" && m.stimulusId === p.stimulusId).length;
+      const label = (d) => (p.type === "easy" ? (d === "BUY" ? "BUY" : d === "SELL" ? "HOLD/SELL" : (d || "")) : (d || ""));
+      out.push({
+        ...personCols(r),
+        taskNumber: i + 1, taskType: p.type === "hard" ? "B" : "A", stimulusId: p.stimulusId,
+        companiesShown: p.type === "hard" ? ((STIM.get(p.stimulusId) || {}).data || { companies: [] }).companies.map((c) => c.ticker).join(" | ") : ((STIM.get(p.stimulusId) || {}).data || {}).ticker || "",
+        decision: sub && !sub.auto ? label(sub.decision) : "",
+        reason: sub && !sub.auto ? (sub.rationale || "") : "",
+        correctAnswer: key ? label(key.correct) : "",
+        outcome: pt ? pt.outcome : (sub && !sub.auto ? "submitted (not yet scored)" : (r.finishedAt ? "unfinished" : "not reached")),
+        points: pt ? pt.delta : "",
+        aiQuestionsDuringTask: r.condition === "ai" ? aiN : "",
+        startedAt: iso(t0), submittedAt: iso(t1),
+        secondsOnTask: t0 && t1 ? Math.round((t1 - t0) / 1000) : "",
+        autoSubmittedAtTimeout: sub ? !!sub.auto : ""
+      });
+    });
+  }
+  sendCsv(res, out, "equity_study_tasks.csv", ["sessionId","name","email","section","condition","assignedVia","taskNumber","taskType","stimulusId","companiesShown","decision","reason","correctAnswer","outcome","points","aiQuestionsDuringTask","startedAt","submittedAt","secondsOnTask","autoSubmittedAtTimeout"]);
+});
+app.get("/api/export_ai.csv", async (req, res) => {
+  if (!checkToken(req, res)) return;
+  const out = [];
+  for (const r of await loadAllSessions()) {
+    const plan = chosenOf(r);
+    let last = null;
+    (r.aiMessages || []).forEach((m) => {
+      if (m.role === "user") last = m;
+      const ctx = m.role === "user" ? m : (last || {});
+      const idx = plan.findIndex((p) => p.stimulusId === ctx.stimulusId);
+      out.push({ ...personCols(r), time: iso(m.t), taskNumber: idx >= 0 ? idx + 1 : "", taskType: ctx.taskType === "hard" ? "B" : ctx.taskType === "easy" ? "A" : "", stimulusId: ctx.stimulusId || "", role: m.role === "user" ? "participant" : "AI", message: m.content || "" });
+    });
+  }
+  sendCsv(res, out, "equity_study_ai_chats.csv", ["sessionId","name","email","section","condition","assignedVia","time","taskNumber","taskType","stimulusId","role","message"]);
+});
+
+
 app.get("/api/stats", async (req, res) => {
   if (!checkToken(req, res)) return;
   const rows = await loadAllSessions();
