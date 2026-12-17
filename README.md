@@ -201,3 +201,18 @@ data/                One JSON per participant (git-ignored)
 .env.example         Copy to .env and fill in
 DEPLOY.md            Put it on a public URL (Render) for online recruiting
 ```
+
+
+## Within-subject version (two rounds)
+
+Set the Render environment variable `STUDY_CONFIG=study.within.config.json` to run the two-round design:
+
+- Two rounds of 15 minutes, with **different companies** in each round.
+- The AI assistant is available in **one** round; the order (AI first / AI second) is randomised per participant and balanced.
+- Each round: round intro → difficulty ratings → choose number and type of tasks → predict points → 15-minute timer.
+- Each round is scored separately (floored at 0); the total is the sum.
+- One participant link for everyone: `https://equity-study.onrender.com` (the `?g=` links are not needed; the order is random).
+- Demo links (only while `ALLOW_DEMO_CONDITION` is on): `?demo=ai_first` and `?demo=noai_first`.
+- Exports: the summary has `order` and `r1_*` / `r2_*` columns per round (AI on/off, tasks, share of B, prediction, difficulty ratings, points); the task and AI-chat exports have `round` and `aiAvailable`.
+
+Without `STUDY_CONFIG`, the app runs the original between-subjects study unchanged.

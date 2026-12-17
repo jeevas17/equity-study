@@ -49,7 +49,12 @@ const ASSIGN_FILE = path.join(DATA_DIR, "_assignments.json");
 const CONTROL_FILE = path.join(DATA_DIR, "_control.json");
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
-const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "study.config.json"), "utf8"));
+// STUDY_CONFIG selects the study file (default: the original between-subjects study).
+// Set STUDY_CONFIG=study.within.config.json for the two-round within-subject design.
+const CONFIG_FILE = (process.env.STUDY_CONFIG || "study.config.json").trim();
+const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, CONFIG_FILE), "utf8"));
+const WITHIN = CONFIG.design === "within";
+const N_ROUNDS = WITHIN ? (CONFIG.roundsCount || 2) : 1;
 const STOCKS = JSON.parse(fs.readFileSync(path.join(__dirname, "stocks.json"), "utf8"));
 // Server-only answer key (analyst-consensus based) for immediate scoring. Never sent to participants.
 let ANSWERS = { easy: {}, hard: {} };
@@ -70,8 +75,19 @@ function scoreSession(rec) {
     return { index: i, type: p.type, stimulusId: p.stimulusId, decision: sub.decision, correctAnswer: key ? key.correct : null, outcome: ok ? "correct" : "wrong", delta: ok ? pay : -pen };
   });
   const rawPoints = points;
-  if (pm.floorAtZero !== false) points = Math.max(0, points);
-  return { points, rawPoints, nCorrect, nWrong, nUnfinished, perTask, bonusIfSelectedUSD: +(points * (pm.pointValue || 0)).toFixed(2), scoredAt: Date.now() };
+  let rounds = null;
+  if (rec.design === "within" && Array.isArray(rec.roundsW)) {
+    // each round is scored on its own and floored at 0; the total is the sum of the round totals
+    rounds = rec.roundsW.map((rw) => {
+      const tasks = perTask.filter((t) => rw.plan && t.index >= rw.startIndex && t.index < rw.startIndex + rw.plan.length);
+      const raw = tasks.reduce((n, t) => n + t.delta, 0);
+      return { round: rw.round, ai: rw.ai, rawPoints: raw, points: pm.floorAtZero !== false ? Math.max(0, raw) : raw,
+        nCorrect: tasks.filter((t) => t.outcome === "correct").length, nWrong: tasks.filter((t) => t.outcome === "wrong").length,
+        nUnfinished: tasks.filter((t) => t.outcome === "unfinished").length, planned: !!rw.plan };
+    });
+    points = rounds.reduce((n, r) => n + r.points, 0);
+  } else if (pm.floorAtZero !== false) points = Math.max(0, points);
+  return { points, rawPoints, nCorrect, nWrong, nUnfinished, perTask, rounds, bonusIfSelectedUSD: +(points * (pm.pointValue || 0)).toFixed(2), scoredAt: Date.now() };
 }
 
 // stimulus lookup by id
@@ -125,6 +141,17 @@ async function balanced() {
   return cond;
 }
 
+// within design: balance the AI order (ai_first / noai_first) across participants
+async function balancedOrder() {
+  let a = {};
+  try { a = JSON.parse(await fsp.readFile(ASSIGN_FILE, "utf8")); } catch {}
+  const x = a.ai_first || 0, y = a.noai_first || 0;
+  const order = x < y ? "ai_first" : y < x ? "noai_first" : (Math.random() < 0.5 ? "ai_first" : "noai_first");
+  a[order] = (a[order] || 0) + 1;
+  await fsp.writeFile(ASSIGN_FILE, JSON.stringify(a, null, 2));
+  return order;
+}
+
 // Precedence: env FORCE_CONDITION > pid map > one-shot (consumed) > sticky > balanced
 async function assignCondition(pid) {
   if (FORCE_CONDITION === "ai" || FORCE_CONDITION === "noai") return { condition: FORCE_CONDITION, via: "env" };
@@ -141,15 +168,16 @@ async function assignCondition(pid) {
 
 function resolvedConfig(condition) {
   const c = JSON.parse(JSON.stringify(CONFIG));
-  const note = condition === "ai" ? c.instructions.aiNoteAI : c.instructions.aiNoteNoAI;
+  const note = condition === "within" ? (c.instructions.aiNoteWithin || c.instructions.aiNoteAI) : condition === "ai" ? c.instructions.aiNoteAI : c.instructions.aiNoteNoAI;
   const src = c.choiceMode === "queue" ? c.instructions.bodyQueue : c.instructions.bodyRounds;
   c.instructions.body = (src || []).map((b) => (b === "AI_NOTE" ? note : b));
   delete c.instructions.bodyRounds;
   delete c.instructions.bodyQueue;
   delete c.instructions.aiNoteAI;
   delete c.instructions.aiNoteNoAI;
+  delete c.instructions.aiNoteWithin;
   // strip AI-only survey items in the no-AI condition
-  if (condition !== "ai" && c.survey && Array.isArray(c.survey.questions))
+  if (condition !== "ai" && condition !== "within" && c.survey && Array.isArray(c.survey.questions))
     c.survey.questions = c.survey.questions.filter((q) => !q.aiOnly);
   c.hasAI = condition === "ai";
   return c;
@@ -172,7 +200,15 @@ app.post("/api/session", async (req, res) => {
     const pid = (req.body && req.body.pid ? String(req.body.pid) : "").slice(0, 200);
     const demo = req.body && req.body.demo ? String(req.body.demo) : "";
     const linkCode = req.body && req.body.g ? String(req.body.g).trim().slice(0, 64) : "";
-    const asg = (linkCode && LINK_CODES[linkCode])
+    let order = null;
+    if (WITHIN) {
+      // AI order: demo link (?demo=ai_first / ?demo=noai_first) if enabled, else FORCE_ORDER, else balanced random
+      const forced = (process.env.FORCE_ORDER || "").trim();
+      order = (ALLOW_DEMO_CONDITION && (demo === "ai_first" || demo === "noai_first")) ? demo
+        : (forced === "ai_first" || forced === "noai_first") ? forced : await balancedOrder();
+    }
+    const asg = WITHIN ? { condition: "within", via: (ALLOW_DEMO_CONDITION && demo === order) ? "demo" : "balanced" }
+      : (linkCode && LINK_CODES[linkCode])
       ? { condition: LINK_CODES[linkCode], via: "link" }
       : (ALLOW_DEMO_CONDITION && (demo === "ai" || demo === "noai"))
         ? { condition: demo, via: "demo" }
@@ -191,6 +227,8 @@ app.post("/api/session", async (req, res) => {
       finishedAt: null, completionCode: null,
       events: [{ t: Date.now(), type: "session_created", payload: { condition: asg.condition, via: asg.via, pid: pid || null } }],
       aiMessages: [],
+      ...(WITHIN ? { design: "within", order, currentRound: 0,
+        roundsW: Array.from({ length: N_ROUNDS }, (_, k) => ({ round: k + 1, ai: order === "ai_first" ? k === 0 : k === 1, plan: null, startIndex: null })) } : {}),
       poolOrder: { easy: poolEasy.map((x) => x.id), hard: poolHard.map((x) => x.id) },
       meta: { userAgent: (req.headers["user-agent"] || "").slice(0, 400) }
     };
@@ -198,6 +236,8 @@ app.post("/api/session", async (req, res) => {
     res.json({
       sessionId,
       condition: asg.condition,
+      design: WITHIN ? "within" : "between",
+      rounds: WITHIN ? Array.from({ length: N_ROUNDS }, (_, k) => ({ round: k + 1, ai: order === "ai_first" ? k === 0 : k === 1 })) : null,
       demo: asg.via === "demo",
       demoRequestedButDisabled: !ALLOW_DEMO_CONDITION && !!(req.body && req.body.demo),
       config: resolvedConfig(asg.condition),
@@ -241,7 +281,7 @@ app.post("/api/comprehension", async (req, res) => {
 
 // commit the planned queue and start the timed session
 app.post("/api/plan", async (req, res) => {
-  const { sessionId, plan, plannedCount, countHistory } = req.body || {};
+  const { sessionId, plan, plannedCount, countHistory, round } = req.body || {};
   if (!sessionId || !Array.isArray(plan) || !plan.length) return res.status(400).json({ error: "plan required" });
   const max = CONFIG.maxTasks || 4;
   const clean = plan.slice(0, max)
@@ -251,6 +291,21 @@ app.post("/api/plan", async (req, res) => {
   try {
     await withSession(sessionId, async () => {
       const rec = await readSession(sessionId);
+      if (rec.design === "within") {
+        const rw = rec.roundsW[(Number(round) || 1) - 1];
+        if (!rw || rw.plan) return; // unknown or already committed round
+        rec.plan = rec.plan || [];
+        rw.plan = clean; rw.startIndex = rec.plan.length; rw.plannedCount = Number(plannedCount) || clean.length;
+        rw.countHistory = Array.isArray(countHistory) ? countHistory.slice(0, 50).map((c) => ({ n: Number(c && c.n) || null, t: Number(c && c.t) || null })) : [];
+        rw.startedAt = Date.now();
+        rec.plan = rec.plan.concat(clean);
+        rec.currentRound = rw.round;
+        if (!rec.startedAt) rec.startedAt = Date.now();
+        rec.events.push({ t: Date.now(), type: "plan_committed", payload: { round: rw.round, ai: rw.ai, plan: clean, n: clean.length, startIndex: rw.startIndex } });
+        rec.events.push({ t: Date.now(), type: "round_start", payload: { round: rw.round, ai: rw.ai, durationSeconds: CONFIG.durationSeconds } });
+        await writeSession(rec);
+        return;
+      }
       if (rec.plan) return; // already committed
       rec.plan = clean;
       rec.plannedCount = Number(plannedCount) || clean.length;
@@ -331,12 +386,22 @@ app.post("/api/task_submit", async (req, res) => {
 });
 
 app.post("/api/prediction", async (req, res) => {
-  const { sessionId, predictedPoints, maxPoints } = req.body || {};
+  const { sessionId, predictedPoints, maxPoints, round } = req.body || {};
   const v = Number(predictedPoints);
   if (!Number.isFinite(v)) return res.status(400).json({ error: "prediction required" });
   try {
     await withSession(sessionId, async () => {
       const rec = await readSession(sessionId);
+      if (rec.design === "within") {
+        const rw = rec.roundsW[(Number(round) || 1) - 1];
+        if (rw && !rw.prediction) {
+          rw.prediction = { predictedPoints: v, maxPoints: Number(maxPoints) || null, at: Date.now() };
+          rw.workStartedAt = Date.now();
+          rec.events.push({ t: Date.now(), type: "prediction_submitted", payload: { round: rw.round, predictedPoints: v, maxPoints: Number(maxPoints) || null } });
+          await writeSession(rec);
+        }
+        return;
+      }
       if (!rec.prediction) {
         rec.prediction = { predictedPoints: v, maxPoints: Number(maxPoints) || null, at: Date.now() };
         rec.workStartedAt = Date.now();
@@ -364,10 +429,19 @@ app.post("/api/presurvey", async (req, res) => {
 });
 
 app.post("/api/beliefs", async (req, res) => {
-  const { sessionId, answers } = req.body || {};
+  const { sessionId, answers, round } = req.body || {};
   try {
     await withSession(sessionId, async () => {
       const rec = await readSession(sessionId);
+      if (rec.design === "within") {
+        const rw = rec.roundsW[(Number(round) || 1) - 1];
+        if (rw && !rw.beliefs) {
+          rw.beliefs = { answers: answers || {}, at: Date.now() };
+          rec.events.push({ t: Date.now(), type: "beliefs_submitted", payload: { round: rw.round, answers: answers || {} } });
+          await writeSession(rec);
+        }
+        return;
+      }
       if (!rec.beliefs) {
         rec.beliefs = { answers: answers || {}, at: Date.now() };
         rec.events.push({ t: Date.now(), type: "beliefs_submitted", payload: answers || {} });
@@ -436,7 +510,9 @@ app.post("/api/chat", async (req, res) => {
   if (!sessionId || !Array.isArray(messages)) return res.status(400).json({ error: "sessionId and messages required" });
   let rec;
   try { rec = await readSession(sessionId); } catch { return res.status(400).json({ error: "bad session" }); }
-  if (rec.condition !== "ai") return res.status(403).json({ error: "AI not available in this condition" });
+  // AI is available in the AI condition (between design), or in the AI round of the within design
+  const aiRound = rec.design === "within" ? (rec.roundsW || []).find((rw) => rw.ai && rw.plan && rw.plan.some((p) => p.stimulusId === stimulusId)) : null;
+  if (rec.design === "within" ? !aiRound : rec.condition !== "ai") return res.status(403).json({ error: "AI not available in this round" });
   if (!ANTHROPIC_API_KEY) return res.status(500).json({ error: "Server is missing ANTHROPIC_API_KEY. Set it in .env." });
 
   const clean = messages
@@ -476,7 +552,7 @@ app.post("/api/chat", async (req, res) => {
     await withSession(sessionId, async () => {
       const rr = await readSession(sessionId);
       rr.aiMessages.push(
-        { t: started, role: "user", content: userTurn, taskType: taskType || null, stimulusId: stimulusId || null },
+        { t: started, role: "user", content: userTurn, taskType: taskType || null, stimulusId: stimulusId || null, round: aiRound ? aiRound.round : null },
         { t: Date.now(), role: "assistant", content: text, latencyMs, usage: data.usage || null, model: data.model || ANTHROPIC_MODEL }
       );
       rr.events.push({ t: Date.now(), type: "ai_exchange", payload: { latencyMs, usage: data.usage || null, stimulusId: stimulusId || null } });
@@ -570,8 +646,42 @@ function summaryRow(r) {
     pointsEarned: r.score ? r.score.points : "", pointsRaw: r.score ? r.score.rawPoints : "",
     nCorrect: r.score ? r.score.nCorrect : "", nWrong: r.score ? r.score.nWrong : "", nUnfinished: r.score ? r.score.nUnfinished : "",
     selectedForPayment: r.score ? r.score.selectedForPayment : "", bonusEUR: r.score ? r.score.bonusUSD : "",
-    completionCode: r.completionCode || ""
+    completionCode: r.completionCode || "",
+    ...(WITHIN ? withinCols(r) : {})
   };
+}
+// within design: one block of columns per round (r1_..., r2_...)
+function withinCols(r) {
+  const out = { design: r.design || "between", order: r.order || "" };
+  const easyPay = CONFIG.payment.easyCorrect, hardPay = easyPay * CONFIG.payment.hardMultiplier;
+  const scored = r.score || (r.design === "within" && r.finishedAt ? scoreSession(r) : null);
+  for (let k = 0; k < N_ROUNDS; k++) {
+    const rw = (r.roundsW || [])[k] || {}, pre = "r" + (k + 1) + "_";
+    const plan = rw.plan || [];
+    const nB = plan.filter((p) => p.type === "hard").length, nA = plan.length - nB;
+    const sc = scored && scored.rounds ? scored.rounds[k] : null;
+    const idx = new Set(plan.map((_, i) => rw.startIndex + i));
+    const stims = new Set(plan.map((p) => p.stimulusId));
+    Object.assign(out, {
+      [pre + "ai"]: rw.ai == null ? "" : (rw.ai ? 1 : 0),
+      [pre + "plannedN"]: plan.length || "", [pre + "plannedHard"]: plan.length ? nB : "",
+      [pre + "plannedHardShare"]: plan.length ? +(nB / plan.length).toFixed(3) : "",
+      [pre + "plannedSequence"]: plan.map((p) => (p.type === "hard" ? "B" : "A")).join("-"),
+      [pre + "maxPotentialPay"]: plan.length ? nA * easyPay + nB * hardPay : "",
+      [pre + "predictedPoints"]: rw.prediction ? rw.prediction.predictedPoints : "",
+      [pre + "predictedShareOfMax"]: (rw.prediction && rw.prediction.maxPoints) ? +(rw.prediction.predictedPoints / rw.prediction.maxPoints).toFixed(3) : "",
+      ...Object.fromEntries(((CONFIG.beliefs && CONFIG.beliefs.questions) || []).map((q) => [pre + "belief_" + q.id, (rw.beliefs && rw.beliefs.answers && rw.beliefs.answers[q.id] != null) ? rw.beliefs.answers[q.id] : ""])),
+      [pre + "completedN"]: (r.submissions || []).filter((s) => idx.has(s.index) && !s.auto).length,
+      [pre + "aiQuestions"]: (r.aiMessages || []).filter((m) => m.role === "user" && stims.has(m.stimulusId)).length,
+      [pre + "points"]: sc ? sc.points : "", [pre + "pointsRaw"]: sc ? sc.rawPoints : "",
+      [pre + "nCorrect"]: sc ? sc.nCorrect : "", [pre + "nWrong"]: sc ? sc.nWrong : "", [pre + "nUnfinished"]: sc ? sc.nUnfinished : ""
+    });
+  }
+  return out;
+}
+function roundOf(r, index) {
+  const rw = (r.roundsW || []).find((x) => x.plan && index >= x.startIndex && index < x.startIndex + x.plan.length);
+  return rw || null;
 }
 
 app.get("/api/export.csv", async (req, res) => {
@@ -616,8 +726,10 @@ app.get("/api/export_tasks.csv", async (req, res) => {
       const t0 = starts[i], t1 = sub ? sub.at : null;
       const aiN = (r.aiMessages || []).filter((m) => m.role === "user" && m.stimulusId === p.stimulusId).length;
       const label = (d) => (p.type === "easy" ? (d === "BUY" ? "BUY" : d === "SELL" ? "HOLD/SELL" : (d || "")) : (d || ""));
+      const rw = roundOf(r, i);
       out.push({
         ...personCols(r),
+        ...(WITHIN ? { order: r.order || "", round: rw ? rw.round : "", aiAvailable: rw ? (rw.ai ? 1 : 0) : "", taskInRound: rw ? i - rw.startIndex + 1 : "" } : {}),
         taskNumber: i + 1, taskType: p.type === "hard" ? "B" : "A", stimulusId: p.stimulusId,
         companiesShown: p.type === "hard" ? ((STIM.get(p.stimulusId) || {}).data || { companies: [] }).companies.map((c) => c.ticker).join(" | ") : ((STIM.get(p.stimulusId) || {}).data || {}).ticker || "",
         decision: sub && !sub.auto ? label(sub.decision) : "",
@@ -625,7 +737,7 @@ app.get("/api/export_tasks.csv", async (req, res) => {
         correctAnswer: key ? label(key.correct) : "",
         outcome: pt ? pt.outcome : (sub && !sub.auto ? "submitted (not yet scored)" : (r.finishedAt ? "unfinished" : "not reached")),
         points: pt ? pt.delta : "",
-        aiQuestionsDuringTask: r.condition === "ai" ? aiN : "",
+        aiQuestionsDuringTask: (r.condition === "ai" || (rw && rw.ai)) ? aiN : "",
         startedAt: iso(t0), submittedAt: iso(t1),
         secondsOnTask: t0 && t1 ? Math.round((t1 - t0) / 1000) : "",
         autoSubmittedAtTimeout: sub ? !!sub.auto : ""
@@ -644,7 +756,8 @@ app.get("/api/export_ai.csv", async (req, res) => {
       if (m.role === "user") last = m;
       const ctx = m.role === "user" ? m : (last || {});
       const idx = plan.findIndex((p) => p.stimulusId === ctx.stimulusId);
-      out.push({ ...personCols(r), time: iso(m.t), taskNumber: idx >= 0 ? idx + 1 : "", taskType: ctx.taskType === "hard" ? "B" : ctx.taskType === "easy" ? "A" : "", stimulusId: ctx.stimulusId || "", role: m.role === "user" ? "participant" : "AI", message: m.content || "" });
+      const rw = idx >= 0 ? roundOf(r, idx) : null;
+      out.push({ ...personCols(r), ...(WITHIN ? { round: rw ? rw.round : "" } : {}), time: iso(m.t), taskNumber: idx >= 0 ? idx + 1 : "", taskType: ctx.taskType === "hard" ? "B" : ctx.taskType === "easy" ? "A" : "", stimulusId: ctx.stimulusId || "", role: m.role === "user" ? "participant" : "AI", message: m.content || "" });
     });
   }
   sendCsv(res, out, "equity_study_ai_chats.csv", ["sessionId","name","email","section","condition","assignedVia","time","taskNumber","taskType","stimulusId","role","message"]);
@@ -678,6 +791,7 @@ app.listen(PORT, () => {
   console.log(`\nEquity study running:  http://localhost:${PORT}`);
   console.log(`Admin dashboard:       http://localhost:${PORT}/admin.html  (token: ADMIN_TOKEN in .env)`);
   console.log(`Arm links: AI -> /?g=${Object.keys(LINK_CODES).find((k) => LINK_CODES[k] === "ai")}  |  No-AI -> /?g=${Object.keys(LINK_CODES).find((k) => LINK_CODES[k] === "noai")}`);
+  console.log(`Study file: ${CONFIG_FILE}  (design: ${WITHIN ? "within-subject, " + N_ROUNDS + " rounds of " + CONFIG.durationSeconds / 60 + " min" : "between-subjects"})`);
   console.log(`Demo links (?demo=ai / ?demo=noai): ${ALLOW_DEMO_CONDITION ? "ENABLED" : "disabled"}`);
   console.log(`AI condition ready:    ${ANTHROPIC_API_KEY ? "yes (key set), model=" + ANTHROPIC_MODEL : "NO — set ANTHROPIC_API_KEY in .env"}`);
   if (FORCE_CONDITION) console.log(`FORCE_CONDITION active: every participant -> "${FORCE_CONDITION}"`);

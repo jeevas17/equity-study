@@ -10,11 +10,15 @@
     drafts: {},           // index -> {decision, rationale}
     submittedIdx: {},     // index -> true
     aiHistory: [], aiBusy: false,
-    endTime: null, timerId: null, finished: false
+    endTime: null, timerId: null, finished: false,
+    design: "between", rounds: null, r: 0, offset: 0, usedPrev: { easy: 0, hard: 0 }, aiSetup: false
   };
+  function W() { return S.design === "within"; }
+  function rnum() { return S.r + 1; }
+  function fillR(t) { return String(t == null ? "" : t).replace(/\{r\}/g, rnum()).replace(/\{R\}/g, S.rounds ? S.rounds.length : 1).replace(/\{minutes\}/g, Math.round(S.config.durationSeconds / 60)); }
 
   function $(id) { return document.getElementById(id); }
-  var SCREENS = ["screen-loading","screen-consent","screen-presurvey","screen-instructions","screen-examples","screen-comprehension","screen-beliefs","screen-planner","screen-predict","screen-workspace","screen-survey","screen-done","screen-message"];
+  var SCREENS = ["screen-loading","screen-consent","screen-presurvey","screen-instructions","screen-examples","screen-comprehension","screen-round","screen-beliefs","screen-planner","screen-predict","screen-workspace","screen-survey","screen-done","screen-message"];
   function show(id) {
     SCREENS.forEach(function (s) {
       var el = $(s);
@@ -38,10 +42,11 @@
       if (!r.ok) throw new Error("session");
       var d = await r.json();
       S.sessionId = d.sessionId; S.condition = d.condition; S.config = d.config; S.pool = d.pool; S.examples = d.examples;
+      S.design = d.design || "between"; S.rounds = d.rounds || null;
       if (d.demo || d.demoRequestedButDisabled) {
         var tag = document.createElement("div");
         tag.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:9999;padding:6px 10px;border-radius:8px;font:600 12px Arial,sans-serif;color:#fff;background:" + (d.demo ? "#5a2ea6" : "#b3261e");
-        tag.textContent = d.demo ? ("DEMO · " + (d.condition === "ai" ? "AI version" : "No-AI version")) : "Demo links are switched off on the server (ALLOW_DEMO_CONDITION) · randomly assigned: " + (d.condition === "ai" ? "AI" : "No-AI");
+        tag.textContent = d.demo ? ("DEMO · " + (W() ? (S.rounds[0].ai ? "AI in round 1" : "AI in round 2") : (d.condition === "ai" ? "AI version" : "No-AI version"))) : "Demo links are switched off on the server (ALLOW_DEMO_CONDITION) · randomly assigned: " + (d.condition === "ai" ? "AI" : "No-AI");
         document.body.appendChild(tag);
       }
       renderConsent(); show("screen-consent");
@@ -184,7 +189,7 @@
     var arr = S.pool[type]; return arr[occurrence % arr.length].id;
   }
   function reassignStimuli() {
-    var cE = 0, cH = 0;
+    var cE = S.usedPrev.easy, cH = S.usedPrev.hard;
     S.queue.forEach(function(it){
       if (it.type === "easy") { it.stimulusId = nextStimulus("easy", cE++); }
       else if (it.type === "hard") { it.stimulusId = nextStimulus("hard", cH++); }
@@ -195,12 +200,12 @@
   function renderPlanner() {
     var p = S.config.planner;
     S.countHistory = S.countHistory || [];
-    $("count-title").textContent = p.countTitle; $("count-help").innerHTML = p.countHelp;
-    $("count-note").textContent = p.countNote || "";
+    $("count-title").textContent = fillR(p.countTitle); $("count-help").innerHTML = fillR(p.countHelp);
+    $("count-note").textContent = fillR(p.countNote || "");
     var html = ""; for (var n = 1; n <= maxPlan(); n++) html += '<button type="button" data-n="'+n+'">'+n+'</button>';
     $("count-buttons").innerHTML = html;
     $("count-buttons").querySelectorAll("[data-n]").forEach(function(b){ b.onclick = function(){ chooseCount(+b.getAttribute("data-n")); }; });
-    $("plan-title").textContent = p.title;
+    $("plan-title").textContent = fillR(p.title);
     $("btn-start").textContent = p.startLabel; $("btn-start").onclick = startSession;
     $("btn-change-count").textContent = p.changeCountLabel;
     $("btn-change-count").onclick = function(){
@@ -248,9 +253,9 @@
   }
   async function startSession() {
     if (!S.queue.length || S.queue.some(function(it){ return !it.type; })) return;
-    if (!confirm(S.config.planner.startConfirm)) return;
+    if (!confirm(fillR(S.config.planner.startConfirm))) return;
     reassignStimuli();
-    await post("/api/plan", { sessionId:S.sessionId, plannedCount: S.queue.length, countHistory: S.countHistory || [],
+    await post("/api/plan", { sessionId:S.sessionId, round: rnum(), plannedCount: S.queue.length, countHistory: S.countHistory || [],
       plan: S.queue.map(function(it){ return {type:it.type, stimulusId:it.stimulusId}; }) });
     if (S.config.prediction) { renderPrediction(); show("screen-predict"); return; }
     beginWork();
@@ -259,8 +264,8 @@
     var pr = S.config.prediction;
     var maxPts = S.queue.reduce(function(n, it){ return n + pay(it.type); }, 0);
     var nA = S.queue.filter(function(it){ return it.type === "easy"; }).length, nB = S.queue.length - nA;
-    function fill(t){ return t.replace("{n}", S.queue.length).replace("{a}", nA).replace("{b}", nB).replace("{max}", maxPts); }
-    $("predict-title").textContent = pr.title;
+    function fill(t){ return fillR(t).replace("{n}", S.queue.length).replace("{a}", nA).replace("{b}", nB).replace("{max}", maxPts); }
+    $("predict-title").textContent = fillR(pr.title);
     $("predict-intro").innerHTML = fill(pr.intro);
     $("predict-plan").innerHTML = S.queue.map(function(it, i){
       return '<div class="qitem '+it.type+'"><span class="num">'+(i+1)+'</span><div><div class="qname">'+esc(S.config.tasks[it.type].shortLabel)+'</div>' +
@@ -269,12 +274,12 @@
     $("predict-label").innerHTML = fill(pr.label);
     $("predict-hint").textContent = fill(pr.hint || "");
     var inp = $("predict-input"); inp.max = maxPts; inp.value = "";
-    $("btn-predict").textContent = pr.submitLabel;
+    $("btn-predict").textContent = fillR(pr.submitLabel); $("btn-predict").disabled = false;
     $("btn-predict").onclick = async function(){
       var v = inp.value === "" ? NaN : Number(inp.value);
       if (isNaN(v) || v < 0 || v > maxPts || Math.floor(v) !== v) { toast(fill(pr.invalidMsg || "Please enter a whole number between 0 and {max}.")); return; }
       $("btn-predict").disabled = true;
-      await post("/api/prediction", { sessionId:S.sessionId, predictedPoints:v, maxPoints:maxPts });
+      await post("/api/prediction", { sessionId:S.sessionId, round: rnum(), predictedPoints:v, maxPoints:maxPts });
       beginWork();
     };
   }
@@ -282,8 +287,11 @@
     // workspace setup
     $("ws-title").textContent = S.config.studyTitle;
     if (S.config.hasAI) { $("workarea").classList.add("with-ai"); $("ai-panel").classList.remove("hidden"); setupAI(); }
+    else { $("workarea").classList.remove("with-ai"); $("ai-panel").classList.add("hidden"); }
+    S.finished = false; S.submittedIdx = {}; S.drafts = {}; S.taskIndex = -1;
     show("screen-workspace");
     S.endTime = Date.now() + S.config.durationSeconds * 1000;
+    S.timedOut = false; S.roundEnded = false;
     tick(); S.timerId = setInterval(tick, 250);
     loadTask(0);
   }
@@ -291,12 +299,43 @@
   /* ---------- flow branch after comprehension ---------- */
   function maxRounds() { return S.config.maxRounds || S.config.maxTasks || 6; }
   function startAfterComprehension() {
+    if (W()) { startRound(0); return; }
     if (S.config.choiceMode === "queue") {
       if (S.config.beliefs && S.config.beliefs.questions && S.config.beliefs.questions.length) { renderBeliefs(); show("screen-beliefs"); }
       else { renderPlanner(); show("screen-planner"); }
     }
     else startRounds();
   }
+
+  /* ---------- within design: rounds with and without AI ---------- */
+  function startRound(k) {
+    S.r = k; S.queue = []; S.countHistory = []; S.taskIndex = -1;
+    S.config.hasAI = !!S.rounds[k].ai;
+    var w = S.config.within || {}, ri = w.roundIntro || {};
+    $("round-kicker").textContent = fillR(ri.kicker || "Round {r} of {R}");
+    $("round-title").textContent = fillR(S.config.hasAI ? ri.titleAI : ri.titleNoAI);
+    var paras = (k > 0 && ri.afterRound1 ? [ri.afterRound1] : []).concat(S.config.hasAI ? (ri.bodyAI || []) : (ri.bodyNoAI || []));
+    $("round-body").innerHTML = paras.map(function(p){ return "<p>" + fillR(p) + "</p>"; }).join("");
+    $("btn-round").textContent = fillR(ri.continueLabel || "Continue →");
+    $("btn-round").onclick = function(){
+      logEvent("round_intro_seen", { round: rnum(), ai: S.config.hasAI });
+      if (S.config.beliefs && S.config.beliefs.questions && S.config.beliefs.questions.length) { renderBeliefs(); show("screen-beliefs"); }
+      else { renderPlanner(); show("screen-planner"); }
+    };
+    show("screen-round");
+    window.scrollTo(0, 0);
+  }
+  function endRound() {
+    if (S.roundEnded) return;
+    S.roundEnded = true;
+    clearInterval(S.timerId);
+    logEvent("round_end", { round: rnum() });
+    S.queue.forEach(function(it){ if (it.type) S.usedPrev[it.type] = (S.usedPrev[it.type] || 0) + 1; });
+    S.offset += S.queue.length;
+    if (S.r < S.rounds.length - 1) { S.roundEnded = false; startRound(S.r + 1); }
+    else goToSurvey();
+  }
+  function gi(i) { return S.offset + i; }   // global task index (across rounds)
 
   /* ---------- rounds mode ---------- */
   async function startRounds() {
@@ -346,7 +385,7 @@
   }
   function afterTaskSubmitted(i) {
     if (S.config.choiceMode === "queue") {
-      if (i < S.queue.length - 1) loadTask(i + 1); else goToSurvey();
+      if (i < S.queue.length - 1) loadTask(i + 1); else if (W()) endRound(); else goToSurvey();
     } else {
       S.roundIndex = i + 1;
       if (S.roundIndex >= maxRounds()) goToSurvey(); else showChooser();
@@ -360,18 +399,18 @@
     el.textContent = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
     el.classList.toggle("warn", remain <= S.config.warnAtSeconds && remain > 60);
     el.classList.toggle("crit", remain <= 60);
-    if (remain <= 0 && !S.finished) { clearInterval(S.timerId); onTimeout(); }
+    if (remain <= 0 && !S.finished && !S.timedOut) { clearInterval(S.timerId); S.timedOut = true; onTimeout(); }
   }
   function onTimeout() {
     logEvent("timeout", { taskIndex:S.taskIndex });
     // auto-submit whatever is in the current task, then go to survey
     if (S.taskIndex >= 0 && !S.submittedIdx[S.taskIndex]) {
       var it = S.queue[S.taskIndex], d = S.drafts[S.taskIndex] || {decision:null, rationale:""};
-      post("/api/task_submit", { sessionId:S.sessionId, index:S.taskIndex, type:it.type, stimulusId:it.stimulusId, decision:d.decision, rationale:d.rationale||"", auto:true });
+      post("/api/task_submit", { sessionId:S.sessionId, index:gi(S.taskIndex), type:it.type, stimulusId:it.stimulusId, decision:d.decision, rationale:d.rationale||"", auto:true });
       S.submittedIdx[S.taskIndex] = true;
     }
-    toast("Time is up.");
-    goToSurvey();
+    toast(W() && S.r < S.rounds.length - 1 ? "Time is up for this round." : "Time is up.");
+    if (W()) endRound(); else goToSurvey();
   }
 
   /* ---------- task execution ---------- */
@@ -384,7 +423,7 @@
     S.taskIndex = i;
     if (!S.drafts[i]) S.drafts[i] = { decision:null, rationale:"" };
     var it = S.queue[i], t = S.config.tasks[it.type];
-    if (S.config.choiceMode === "queue") $("ws-progress").textContent = "Task " + (i + 1) + " of " + S.queue.length;
+    if (S.config.choiceMode === "queue") $("ws-progress").textContent = (W() ? "Round " + rnum() + " of " + S.rounds.length + " · " : "") + "Task " + (i + 1) + " of " + S.queue.length + (W() ? (S.config.hasAI ? " · AI assistant on" : " · no AI assistant") : "");
     else $("ws-progress").textContent = "Round " + (i + 1) + " of up to " + maxRounds();
     var banner = $("task-banner");
     banner.style.display = "";
@@ -394,8 +433,9 @@
     else $("task-content").innerHTML = renderHard(it);
     wireResponse(i, it);
     if (S.config.hasAI) { $("workarea").classList.add("with-ai"); $("ai-panel").classList.remove("hidden"); resetAIForTask(it); }
+    else { $("workarea").classList.remove("with-ai"); $("ai-panel").classList.add("hidden"); }
     document.querySelector(".main").scrollTop = 0;
-    logEvent("task_started", { index:i, type:it.type, stimulusId:it.stimulusId });
+    logEvent("task_started", { index:gi(i), round: W() ? rnum() : null, type:it.type, stimulusId:it.stimulusId });
   }
 
   /* Price chart: one neutral colour, labelled axes, % change since the first month.
@@ -473,7 +513,7 @@
   }
   function submitRow() {
     var label;
-    if (S.config.choiceMode === "queue") label = (S.taskIndex === S.queue.length - 1) ? "Submit & finish" : "Submit & next task →";
+    if (S.config.choiceMode === "queue") label = (S.taskIndex === S.queue.length - 1) ? (W() && S.r < S.rounds.length - 1 ? "Submit & finish round " + rnum() : "Submit & finish") : "Submit & next task →";
     else label = (S.roundIndex >= maxRounds() - 1) ? "Submit (final round) →" : "Submit & choose next task →";
     return '<div class="submit-row"><button type="button" id="btn-submit" class="btn big">' + label + '</button>' +
       '<span class="note">You cannot return to this task after submitting.</span></div>';
@@ -499,12 +539,13 @@
     if (!d.decision) { toast(it.type==="easy" ? "Please choose BUY or SELL." : "Please choose one company."); return; }
     if (!d.rationale.trim()) { toast("Please write a rationale before submitting."); return; }
     S.submittedIdx[i] = true;
-    post("/api/task_submit", { sessionId:S.sessionId, index:i, type:it.type, stimulusId:it.stimulusId, decision:d.decision, rationale:d.rationale, auto:false });
+    post("/api/task_submit", { sessionId:S.sessionId, index:gi(i), type:it.type, stimulusId:it.stimulusId, decision:d.decision, rationale:d.rationale, auto:false });
     afterTaskSubmitted(i);
   }
 
   /* ---------- AI panel ---------- */
   function setupAI() {
+    if (S.aiSetup) return; S.aiSetup = true;
     $("ai-title").textContent = S.config.assistant.panelTitle;
     var ta = $("ai-text"); ta.placeholder = S.config.assistant.inputPlaceholder;
     ta.addEventListener("keydown", function(e){ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); sendAI(); } });
@@ -595,13 +636,13 @@
   }
   function renderBeliefs() {
     var bs = S.config.beliefs;
-    $("beliefs-title").textContent = bs.title; $("beliefs-intro").textContent = bs.intro || "";
+    $("beliefs-title").textContent = fillR(bs.title); $("beliefs-intro").textContent = fillR(bs.intro || "");
     $("btn-beliefs").textContent = bs.submitLabel || "Continue →";
     $("beliefs-questions").innerHTML = questionsHtml(bs.questions);
     $("btn-beliefs").onclick = function(){
       var r = collectAnswers(bs.questions);
       if (r.missing.length) { toast("Please answer every question marked *."); return; }
-      post("/api/beliefs", { sessionId:S.sessionId, answers:r.answers });
+      post("/api/beliefs", { sessionId:S.sessionId, round: W() ? rnum() : null, answers:r.answers });
       renderPlanner(); show("screen-planner");
     };
   }
