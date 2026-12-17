@@ -15,7 +15,12 @@
   };
   function W() { return S.design === "within"; }
   function rnum() { return S.r + 1; }
-  function fillR(t) { return String(t == null ? "" : t).replace(/\{r\}/g, rnum()).replace(/\{R\}/g, S.rounds ? S.rounds.length : 1).replace(/\{minutes\}/g, Math.round(S.config.durationSeconds / 60)); }
+  function fillR(t) { return String(t == null ? "" : t).replace(/\{r\}/g, rnum()).replace(/\{R\}/g, S.rounds ? S.rounds.length : 1).replace(/\{minutes\}/g, Math.round(S.config.durationSeconds / 60)).replace(/\{ai\}/g, aiReminder()); }
+  function aiReminder() {
+    if (!W()) return "";
+    var w = S.config.within || {};
+    return '<span class="ai-reminder ' + (S.config.hasAI ? 'on' : 'off') + '">' + (S.config.hasAI ? (w.aiReminderAI || "") : (w.aiReminderNoAI || "")) + '</span>';
+  }
 
   function $(id) { return document.getElementById(id); }
   var SCREENS = ["screen-loading","screen-consent","screen-presurvey","screen-instructions","screen-examples","screen-comprehension","screen-round","screen-beliefs","screen-planner","screen-predict","screen-workspace","screen-survey","screen-done","screen-message"];
@@ -221,7 +226,7 @@
     var prev = S.queue || []; S.queue = [];
     for (var i = 0; i < n; i++) S.queue.push({ type: prev[i] ? prev[i].type : null, stimulusId: null });
     var p = S.config.planner;
-    $("plan-help").innerHTML = p.help.replace("{n}", n);
+    $("plan-help").innerHTML = fillR(p.help).replace("{n}", n);
     $("plan-step-count").classList.add("hidden"); $("plan-step-queue").classList.remove("hidden");
     drawQueue();
   }

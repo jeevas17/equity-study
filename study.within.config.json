@@ -190,7 +190,7 @@
   },
   "planner": {
     "title": "Round {r}: plan your tasks",
-    "help": "You chose <strong>{n}</strong> task(s). For each one, choose <strong>Task A</strong> (+10 points if correct, −5 if wrong or unfinished) or <strong>Task B</strong> (+20 points if correct, −10 if wrong or unfinished). You will complete them in this order. You will not see any company until you start each task. Your plan is locked once you start. Each correct task earns its points; each task that is wrong or not finished in time subtracts points (5 for a Task A, 10 for a Task B).",
+    "help": "{ai}You chose <strong>{n}</strong> task(s). For each one, choose <strong>Task A</strong> (+10 points if correct, −5 if wrong or unfinished) or <strong>Task B</strong> (+20 points if correct, −10 if wrong or unfinished). You will complete them in this order. You will not see any company until you start each task. Your plan is locked once you start. Each correct task earns its points; each task that is wrong or not finished in time subtracts points (5 for a Task A, 10 for a Task B).",
     "addEasy": "+ Add Task A (10 points)",
     "addHard": "+ Add Task B (20 points)",
     "emptyHint": "Your queue is empty. Add at least one task to begin.",
@@ -198,7 +198,7 @@
     "startLabel": "Lock my plan →",
     "startConfirm": "Lock this plan? You won't be able to change the number or type of tasks afterwards. Every task in the plan that is wrong or not finished in time costs points (5 for a Task A, 10 for a Task B).",
     "countTitle": "Round {r}: how many tasks will you do?",
-    "countHelp": "You have <strong>{minutes} minutes</strong> in this round. As a guide, a task typically takes about 3 to 4 minutes. How many tasks do you want to complete in that time? You can choose between 1 and 6. Each task is either a <strong>Task A</strong> (single stock, +10 points if correct, −5 if wrong or unfinished) or a <strong>Task B</strong> (choose 1 of 3, +20 points if correct, −10 if wrong or unfinished) — you will choose the type of each task on the next screen.",
+    "countHelp": "{ai}You have <strong>{minutes} minutes</strong> in this round. As a guide, a task typically takes about 3 to 4 minutes. How many tasks do you want to complete in that time? You can choose between 1 and 6. Each task is either a <strong>Task A</strong> (single stock, +10 points if correct, −5 if wrong or unfinished) or a <strong>Task B</strong> (choose 1 of 3, +20 points if correct, −10 if wrong or unfinished) — you will choose the type of each task on the next screen.",
     "countNote": "Every task you plan counts: a wrong answer, or a task not finished within the {minutes} minutes, subtracts points: 5 for a Task A, 10 for a Task B.",
     "slotUnsetLabel": "Not chosen yet",
     "slotPrompt": "Choose Task A or Task B",
@@ -426,7 +426,7 @@
   },
   "prediction": {
     "title": "Round {r}: your plan is set",
-    "intro": "You will do <strong>{n}</strong> task(s): <strong>{a}</strong> × Task A and <strong>{b}</strong> × Task B, in this order. If every task is correct you would earn <strong>{max} points</strong>. Each task that is wrong or not finished in time subtracts points (5 for a Task A, 10 for a Task B), and your total cannot go below 0.",
+    "intro": "{ai}You will do <strong>{n}</strong> task(s): <strong>{a}</strong> × Task A and <strong>{b}</strong> × Task B, in this order. If every task is correct you would earn <strong>{max} points</strong>. Each task that is wrong or not finished in time subtracts points (5 for a Task A, 10 for a Task B), and your total cannot go below 0.",
     "label": "How many points do you expect to end up with in this round, after any penalties? (a whole number from 0 to {max})",
     "hint": "Give your honest best guess. The {minutes}-minute timer for this round starts after you continue.",
     "invalidMsg": "Please enter a whole number between 0 and {max}.",
@@ -476,6 +476,8 @@
         "In this round: choose how many tasks you will do and which type, predict your points, and then the <strong>{minutes}-minute</strong> timer starts."
       ],
       "continueLabel": "Start round {r} →"
-    }
+    },
+    "aiReminderAI": "Remember: in this round you have the AI research assistant, available in the panel on the right during every task.",
+    "aiReminderNoAI": "Remember: in this round there is no AI assistant. You work with the information provided and your own judgment."
   }
 }
