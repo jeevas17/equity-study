@@ -477,7 +477,7 @@
       ],
       "continueLabel": "Start round {r} →"
     },
-    "aiReminderAI": "Remember: in this round you have the AI research assistant, available in the panel on the right during every task.",
-    "aiReminderNoAI": "Remember: in this round there is no AI assistant. You work with the information provided and your own judgment."
+    "aiReminderAI": "<strong>In this round, you have access to the AI assistant</strong>, in the panel on the right during every task.",
+    "aiReminderNoAI": "<strong>In this round, you do NOT have access to the AI assistant.</strong> Use the information provided and your own judgment."
   }
 }
