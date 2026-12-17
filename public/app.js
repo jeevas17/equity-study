@@ -641,7 +641,7 @@
   }
   function renderBeliefs() {
     var bs = S.config.beliefs;
-    $("beliefs-title").textContent = fillR(bs.title); $("beliefs-intro").textContent = fillR(bs.intro || "");
+    $("beliefs-title").textContent = fillR(bs.title); $("beliefs-intro").innerHTML = fillR(bs.intro || "");
     $("btn-beliefs").textContent = bs.submitLabel || "Continue →";
     $("beliefs-questions").innerHTML = questionsHtml(bs.questions);
     $("btn-beliefs").onclick = function(){

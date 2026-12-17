@@ -434,7 +434,7 @@
   },
   "beliefs": {
     "title": "Before you plan round {r}",
-    "intro": "Two quick questions. There are no right or wrong answers.",
+    "intro": "{ai}Two quick questions. There are no right or wrong answers.",
     "submitLabel": "Continue →",
     "questions": [
       {
