@@ -205,7 +205,7 @@ DEPLOY.md            Put it on a public URL (Render) for online recruiting
 
 ## Within-subject version (two rounds)
 
-Set the Render environment variable `STUDY_CONFIG=study.within.config.json` to run the two-round design:
+The app now runs the two-round design by default:
 
 - Two rounds of 15 minutes, with **different companies** in each round.
 - The AI assistant is available in **one** round; the order (AI first / AI second) is randomised per participant and balanced.
@@ -215,4 +215,4 @@ Set the Render environment variable `STUDY_CONFIG=study.within.config.json` to r
 - Demo links (only while `ALLOW_DEMO_CONDITION` is on): `?demo=ai_first` and `?demo=noai_first`.
 - Exports: the summary has `order` and `r1_*` / `r2_*` columns per round (AI on/off, tasks, share of B, prediction, difficulty ratings, points); the task and AI-chat exports have `round` and `aiAvailable`.
 
-Without `STUDY_CONFIG`, the app runs the original between-subjects study unchanged.
+To run the original between-subjects study again, set the Render environment variable `STUDY_CONFIG=study.config.json`.

@@ -49,9 +49,9 @@ const ASSIGN_FILE = path.join(DATA_DIR, "_assignments.json");
 const CONTROL_FILE = path.join(DATA_DIR, "_control.json");
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
-// STUDY_CONFIG selects the study file (default: the original between-subjects study).
-// Set STUDY_CONFIG=study.within.config.json for the two-round within-subject design.
-const CONFIG_FILE = (process.env.STUDY_CONFIG || "study.config.json").trim();
+// STUDY_CONFIG selects the study file. Default: the two-round within-subject design.
+// Set STUDY_CONFIG=study.config.json to run the original between-subjects study.
+const CONFIG_FILE = (process.env.STUDY_CONFIG || "study.within.config.json").trim();
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, CONFIG_FILE), "utf8"));
 const WITHIN = CONFIG.design === "within";
 const N_ROUNDS = WITHIN ? (CONFIG.roundsCount || 2) : 1;
